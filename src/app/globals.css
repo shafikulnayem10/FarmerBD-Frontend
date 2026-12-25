@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2e7d32;
+  --color-primary-soft: #e8f5e9;
+  --color-accent: #f9a825;
+  --color-danger: #c62828;
+  --color-warning: #ef6c00;
+  --color-info: #1565c0;
+  --color-text: #1b1f1d;
+  --color-muted: #5f6b65;
+  --color-border: #d7ded9;
+  --color-bg: #fafbf9;
+
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
