@@ -2,10 +2,13 @@
 
 // Temporary page to test login. The real design comes with issue #2.
 import { useState } from "react";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/lib/auth";
+import { useLanguage } from "@/lib/language";
 
 export default function LoginPage() {
   const { status, user, error, login, logout, refresh } = useAuth();
+  const { t } = useLanguage();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -17,7 +20,7 @@ export default function LoginPage() {
     try {
       await login(String(form.get("email")), String(form.get("password")));
     } catch (caught) {
-      setMessage(caught instanceof Error ? caught.message : "Login failed");
+      setMessage(caught instanceof Error ? caught.message : t("Login failed", "লগইন হয়নি"));
     } finally {
       setBusy(false);
     }
@@ -28,40 +31,43 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex max-w-sm flex-col gap-4 p-6">
-      <h1 className="text-2xl font-bold">Login</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">{t("Login", "লগইন")}</h1>
+        <LanguageToggle />
+      </div>
 
-      {status === "loading" && <p className="text-muted">Checking your session...</p>}
+      {status === "loading" && <p className="text-muted">{t("Checking your session...", "সেশন যাচাই হচ্ছে...")}</p>}
 
       {status === "error" && (
         <>
           <p className="text-danger">{error}</p>
-          <button className={button} onClick={refresh}>Try again</button>
-          <button className={button} onClick={logout}>Log out</button>
+          <button className={button} onClick={refresh}>{t("Try again", "আবার চেষ্টা করুন")}</button>
+          <button className={button} onClick={logout}>{t("Log out", "লগ আউট")}</button>
         </>
       )}
 
       {status === "authed" && user && (
         <>
           <p>
-            Logged in as <strong>{user.fullName}</strong> ({user.role})
+            {t("Logged in as", "লগইন আছেন:")} <strong>{user.fullName}</strong> ({user.role})
           </p>
-          <button className={button} onClick={logout}>Log out</button>
+          <button className={button} onClick={logout}>{t("Log out", "লগ আউট")}</button>
         </>
       )}
 
       {status === "guest" && (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <label className="flex flex-col gap-1">
-            Email
+            {t("Email", "ইমেইল")}
             <input className={input} name="email" type="email" autoComplete="email" required />
           </label>
           <label className="flex flex-col gap-1">
-            Password
+            {t("Password", "পাসওয়ার্ড")}
             <input className={input} name="password" type="password" autoComplete="current-password" required />
           </label>
           {message && <p className="text-danger">{message}</p>}
           <button className={button} type="submit" disabled={busy}>
-            {busy ? "Please wait..." : "Log in"}
+            {busy ? t("Please wait...", "অপেক্ষা করুন...") : t("Log in", "লগ ইন")}
           </button>
         </form>
       )}
