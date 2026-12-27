@@ -1,14 +1,17 @@
 "use client";
 
 // Temporary page to test login. The real design comes with issue #2.
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import { useAuth } from "@/lib/auth";
+import { ROLE_HOME, useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
 export default function LoginPage() {
   const { status, user, error, login, logout, refresh } = useAuth();
   const { t } = useLanguage();
+  const router = useRouter();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -18,7 +21,8 @@ export default function LoginPage() {
     setBusy(true);
     setMessage("");
     try {
-      await login(String(form.get("email")), String(form.get("password")));
+      const loggedIn = await login(String(form.get("email")), String(form.get("password")));
+      router.push(ROLE_HOME[loggedIn.role]);
     } catch (caught) {
       setMessage(caught instanceof Error ? caught.message : t("Login failed", "লগইন হয়নি"));
     } finally {
@@ -51,6 +55,9 @@ export default function LoginPage() {
           <p>
             {t("Logged in as", "লগইন আছেন:")} <strong>{user.fullName}</strong> ({user.role})
           </p>
+          <Link href={ROLE_HOME[user.role]} className={`${button} text-center`}>
+            {t("Open my page", "আমার পেজ খুলুন")}
+          </Link>
           <button className={button} onClick={logout}>{t("Log out", "লগ আউট")}</button>
         </>
       )}
