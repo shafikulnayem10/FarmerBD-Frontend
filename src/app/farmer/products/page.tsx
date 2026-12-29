@@ -12,7 +12,7 @@ import { useDebounce } from "@/lib/useDebounce";
 const PAGE_SIZE = 10;
 const FILTERS = ["", "ACTIVE", "DRAFT", "OUT_OF_STOCK", "ARCHIVED"] as const;
 const MAIN_BUTTON =
-  "flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-primary to-primary-deep px-6 font-semibold text-white";
+  "flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-primary hover:bg-primary-deep px-6 font-semibold text-white";
 
 export default function FarmerProductsPage() {
   const { t } = useLanguage();
@@ -33,7 +33,7 @@ export default function FarmerProductsPage() {
   if (noProductsYet) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-8 text-center">
-        <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-linear-to-br from-primary-soft to-[#8fd8a6] text-primary">
+        <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-primary-soft text-primary">
           <LuLeaf className="h-9 w-9" aria-hidden />
         </span>
         <h2 className="mt-6 text-xl font-bold">{t("No products yet", "এখনো কোনো পণ্য নেই")}</h2>
@@ -115,7 +115,7 @@ export default function FarmerProductsPage() {
             type="button"
             disabled={page <= 1 || loading}
             onClick={() => setPage(page - 1)}
-            className="min-h-11 rounded-full border border-border bg-white px-4 disabled:opacity-50"
+            className="min-h-11 rounded-control border border-border bg-white px-4 disabled:opacity-50"
           >
             {t("Previous", "আগের")}
           </button>
@@ -126,7 +126,7 @@ export default function FarmerProductsPage() {
             type="button"
             disabled={page >= meta.totalPages || loading}
             onClick={() => setPage(page + 1)}
-            className="min-h-11 rounded-full border border-border bg-white px-4 disabled:opacity-50"
+            className="min-h-11 rounded-control border border-border bg-white px-4 disabled:opacity-50"
           >
             {t("Next", "পরের")}
           </button>

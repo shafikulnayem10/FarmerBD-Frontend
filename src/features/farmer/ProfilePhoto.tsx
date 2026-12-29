@@ -52,7 +52,7 @@ export function ProfilePhoto({ url, onSaved }: Readonly<ProfilePhotoProps>) {
 
   return (
     <div className="flex items-center gap-4">
-      <span className="flex h-[88px] w-[88px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-primary-soft to-[#8fd8a6] text-primary">
+      <span className="flex h-[88px] w-[88px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-primary">
         {url ? (
           <Image src={url} alt={t("Farm photo", "খামারের ছবি")} width={88} height={88} className="h-full w-full object-cover" />
         ) : (
@@ -60,7 +60,7 @@ export function ProfilePhoto({ url, onSaved }: Readonly<ProfilePhotoProps>) {
         )}
       </span>
       <div className="flex flex-col items-start gap-2">
-        <label className="flex min-h-9 cursor-pointer items-center rounded-full border border-primary bg-white px-3 text-sm font-semibold text-primary focus-within:ring-2 focus-within:ring-primary">
+        <label className="flex min-h-9 cursor-pointer items-center rounded-control border border-primary bg-white px-3 text-sm font-semibold text-primary focus-within:ring-2 focus-within:ring-primary">
           {uploading ? t("Uploading...", "আপলোড হচ্ছে...") : t("Upload photo", "ছবি আপলোড")}
           <input type="file" accept={TYPES.join(",")} onChange={upload} disabled={uploading} className="sr-only" />
         </label>

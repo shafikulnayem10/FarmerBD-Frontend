@@ -92,7 +92,7 @@ export default function StockPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
-      <div className="rounded-card border border-border bg-linear-to-br from-sun-soft to-white p-3">
+      <div className="rounded-card border border-border bg-sun-soft p-3">
         <p className="text-sm text-muted">{t("Current stock", "বর্তমান স্টক")}</p>
         <p className="text-2xl font-bold">
           {item.availableQuantity} {unit}
@@ -114,7 +114,7 @@ export default function StockPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="min-h-11 rounded-full bg-linear-to-r from-primary to-primary-deep font-semibold text-white disabled:opacity-60"
+          className="min-h-11 rounded-control bg-primary hover:bg-primary-deep font-semibold text-white disabled:opacity-60"
         >
           {isSubmitting ? t("Updating...", "আপডেট হচ্ছে...") : t("Update stock", "স্টক আপডেট করুন")}
         </button>

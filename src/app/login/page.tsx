@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { Logo } from "@/components/Logo";
 import { ROLE_HOME, useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -35,6 +36,7 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex max-w-sm flex-col gap-4 p-6">
+      <Logo size={64} />
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">{t("Login", "লগইন")}</h1>
         <LanguageToggle />
