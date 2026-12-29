@@ -1,10 +1,9 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [main]
   push:
-    branches: [main]
+    branches: ["**"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,3 +27,54 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+
+  auto-merge:
+    name: Open and merge pull request
+    needs: check
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Open the pull request, merge it, close finished issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          open=$(gh pr list --base main --head "$BRANCH" --state open --json number --jq length)
+          if [ "$open" = "0" ]; then
+            title=$(git log origin/main..HEAD --no-merges --reverse --pretty=%s | head -n 1)
+            if [ -z "$title" ]; then
+              echo "No new commits compared with main"
+              exit 0
+            fi
+            body=$(git log origin/main..HEAD --no-merges --reverse --pretty='- %s')
+            gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
+          fi
+
+          case "$BRANCH" in
+            wip/*)
+              echo "wip branch: pull request stays open"
+              exit 0
+              ;;
+          esac
+
+          # Merge only the commit that was just checked
+          gh pr merge "$BRANCH" --merge --match-head-commit "$GITHUB_SHA" ||
+            { sleep 10; gh pr merge "$BRANCH" --merge --match-head-commit "$GITHUB_SHA"; }
+
+          # A merge made by the bot does not start CI on main by itself
+          gh workflow run ci.yml --ref main
+
+          # Close the issues named with "Closes #N" in this branch's commits
+          for n in $(git log origin/main..HEAD --no-merges --pretty=%B |
+            grep -oiE '(close[sd]?|fix(es|ed)?|resolve[sd]?):? +#[0-9]+' |
+            grep -oE '[0-9]+' | sort -u); do
+            gh issue close "$n" --reason completed || echo "Could not close #$n"
+          done
