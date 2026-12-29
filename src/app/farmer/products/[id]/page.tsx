@@ -13,7 +13,7 @@ import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
 
 const LINK_BUTTON =
-  "flex min-h-11 items-center justify-center rounded-full border border-primary bg-white font-semibold text-primary";
+  "flex min-h-11 items-center justify-center rounded-control border border-primary bg-white font-semibold text-primary";
 
 export default function EditProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -159,7 +159,7 @@ export default function EditProductPage() {
       {notice && !notice.isError && (
         <div
           role="status"
-          className="fixed inset-x-4 bottom-24 z-10 rounded-card border border-border bg-white p-4 font-semibold shadow-[0_8px_24px_rgba(8,87,58,0.18)] md:left-auto md:w-[328px]"
+          className="fixed inset-x-4 bottom-24 z-10 rounded-card border border-border bg-white p-4 font-semibold shadow-[0_8px_24px_rgba(15,33,5,0.16)] md:left-auto md:w-[328px]"
         >
           {notice.text}
         </div>

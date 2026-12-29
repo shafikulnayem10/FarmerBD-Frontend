@@ -16,7 +16,7 @@ export function LanguageToggle() {
   }, [lang]);
 
   return (
-    <div className="inline-flex rounded-full border border-border bg-white p-1 text-sm">
+    <div className="inline-flex rounded-full bg-muted-soft p-1 text-sm">
       {OPTIONS.map((option) => (
         <button
           key={option.value}

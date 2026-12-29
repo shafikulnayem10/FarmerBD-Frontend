@@ -17,7 +17,7 @@ import { useLanguage } from "@/lib/language";
 import { BD_LOCATIONS } from "@/lib/locations";
 
 const INPUT =
-  "w-full min-h-11 rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 aria-invalid:border-danger aria-invalid:focus:ring-danger/15";
+  "w-full min-h-11 rounded-control border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 aria-invalid:border-danger aria-invalid:focus:ring-danger/15";
 
 function Field({
   label,
@@ -122,9 +122,9 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
       {children}
 
       {/* Section 1: Basic Farm Details */}
-      <section className="rounded-xl border border-border bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-card border border-border bg-white p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5 border-b border-border/70 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex h-8 w-8 items-center justify-center rounded-control bg-primary/10 text-primary">
             <LuSprout className="h-4 w-4" aria-hidden />
           </div>
           <div>
@@ -189,9 +189,9 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
       </section>
 
       {/* Section 2: Location */}
-      <section className="rounded-xl border border-border bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-card border border-border bg-white p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5 border-b border-border/70 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex h-8 w-8 items-center justify-center rounded-control bg-primary/10 text-primary">
             <LuMapPin className="h-4 w-4" aria-hidden />
           </div>
           <div>
@@ -252,14 +252,14 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
       {errors.root && (
         <div
           role="alert"
-          className="rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 text-sm font-medium text-danger"
+          className="rounded-control border border-danger/30 bg-danger/5 px-4 py-3 text-sm font-medium text-danger"
         >
           {errors.root.message}
         </div>
       )}
 
       {/* Sticky Action Bar */}
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-3 border-t border-border bg-white/95 px-4 py-3.5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between md:bottom-4 md:mx-0 md:rounded-xl md:border md:px-6 md:shadow-sm">
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-3 border-t border-border bg-white/95 px-4 py-3.5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between md:bottom-4 md:mx-0 md:rounded-card md:border md:px-6">
         <p className="hidden text-xs text-gray-500 sm:block">
           {isDirty
             ? t("You have unsaved changes.", "আপনার কিছু পরিবর্তন এখনো সেভ করা হয়নি।")
@@ -269,7 +269,7 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-primary to-primary-deep px-8 text-sm font-semibold text-white shadow-xs transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-primary hover:bg-primary-deep px-8 text-sm font-semibold text-white transition-all active:scale-[0.99] disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -289,7 +289,7 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
       {saved && (
         <div
           role="status"
-          className="fixed inset-x-4 bottom-24 z-20 flex items-center gap-3 rounded-xl border border-border bg-white p-4 text-sm font-semibold text-gray-900 shadow-[0_8px_24px_rgba(8,87,58,0.18)] md:bottom-24 md:left-auto md:right-6 md:w-80"
+          className="fixed inset-x-4 bottom-24 z-20 flex items-center gap-3 rounded-card border border-border bg-white p-4 text-sm font-semibold text-gray-900 shadow-[0_8px_24px_rgba(15,33,5,0.16)] md:bottom-24 md:left-auto md:right-6 md:w-80"
         >
           <LuCircleCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden />
           {t("Profile saved successfully.", "প্রোফাইল সফলভাবে সেভ হয়েছে।")}

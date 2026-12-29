@@ -43,7 +43,7 @@ export function ConfirmDialog(props: Readonly<ConfirmDialogProps>) {
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="min-h-11 flex-1 rounded-full border border-primary font-semibold text-primary disabled:opacity-60"
+          className="min-h-11 flex-1 rounded-control border border-primary font-semibold text-primary disabled:opacity-60"
         >
           {t("Cancel", "বাতিল")}
         </button>
@@ -51,7 +51,7 @@ export function ConfirmDialog(props: Readonly<ConfirmDialogProps>) {
           type="button"
           onClick={onConfirm}
           disabled={busy}
-          className={`min-h-11 flex-1 rounded-full font-semibold text-white disabled:opacity-60 ${danger ? "bg-danger" : "bg-primary"}`}
+          className={`min-h-11 flex-1 rounded-control font-semibold text-white disabled:opacity-60 ${danger ? "bg-danger" : "bg-primary"}`}
         >
           {confirmLabel}
         </button>

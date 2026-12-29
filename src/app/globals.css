@@ -3,63 +3,60 @@
 
 
 :root {
-  --background: #f3faf5;
-  --foreground: #14261c;
+  --background: #f7f8f4;
+  --foreground: #17210f;
   --surface: #ffffff;
-  --muted: #52645a;
-  --border: #d8e8dc;
+  --muted: #5b6653;
+  --border: #e3e8dd;
 
-  --accent: #0f7a45;
+  --accent: #33700a;
   --accent-foreground: #ffffff;
-  --success: #0f7a45;
+  --success: #33700a;
   --success-foreground: #ffffff;
-  --warning: #b45309;
+  --warning: #8f540a;
   --warning-foreground: #ffffff;
-  --danger: #c4213f;
+  --danger: #b42a37;
   --danger-foreground: #ffffff;
 
-  --field-radius: 0.75rem;
-  --field-border: #d8e8dc;
+  --field-radius: 10px;
+  --field-border: #e3e8dd;
   --field-border-width: 1px;
 }
 
 
+/* FarmerBD design V2: greens taken from the logo (docs/design/FarmerBD_UI_Design_V2.fig) */
 @theme {
-  --color-primary: #0f7a45;
-  --color-primary-deep: #08573a;
-  --color-primary-soft: #e3f6ea;
-  --color-sun: #ffc23c;
-  --color-sun-soft: #fff1cc;
-  --color-mango: #c2540a;
-  --color-mango-deep: #96400a;
-  --color-river: #1668c4;
-  --color-river-deep: #0e478f;
-  --color-brinjal: #6d3fc0;
-  --color-brinjal-deep: #4a2786;
-  --color-brinjal-soft: #efe8fc;
-  --color-info: #1565c0;
-  --color-info-soft: #e2effd;
-  --color-warning-soft: #ffead6;
-  --color-danger-soft: #fde7ec;
-  --color-text: #14261c;
-  --color-bg: #f3faf5;
+  --color-primary: #33700a;
+  --color-primary-deep: #1a3a0c;
+  --color-primary-soft: #ecf3e2;
+  --color-sun: #e9a820;
+  --color-sun-soft: #fcf1d6;
+  /* One brand for every role. The old names stay so existing classes keep working. */
+  --color-mango: #33700a;
+  --color-mango-deep: #1a3a0c;
+  --color-river: #33700a;
+  --color-river-deep: #1a3a0c;
+  --color-brinjal: #33700a;
+  --color-brinjal-deep: #1a3a0c;
+  --color-brinjal-soft: #ecf3e2;
+  --color-info: #1f5c94;
+  --color-info-soft: #e7f0f8;
+  --color-warning-soft: #fbeedb;
+  --color-danger-soft: #fbe9ea;
+  --color-muted-soft: #eef1e9;
+  --color-text: #17210f;
+  --color-bg: #f7f8f4;
 
   --font-sans: "Hind Siliguri", system-ui, sans-serif;
 
-  --radius-control: 12px;
-  --radius-card: 18px;
-  --radius-panel: 28px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
 }
 
-/* One header colour for each role: put data-role on the layout */
-[data-role="common"]      { --role-from: #08573a; --role-to: #0c7c62; }
-[data-role="farmer"]      { --role-from: #08573a; --role-to: #0f7a45; }
-[data-role="buyer"]       { --role-from: #96400a; --role-to: #c2540a; }
-[data-role="transporter"] { --role-from: #0e478f; --role-to: #1668c4; }
-[data-role="admin"]       { --role-from: #4a2786; --role-to: #6d3fc0; }
-
+/* Dark header, the same for every role */
 .role-header {
-  background: linear-gradient(90deg, var(--role-from), var(--role-to));
+  background: #1a3a0c;
   color: #ffffff;
 }
 
