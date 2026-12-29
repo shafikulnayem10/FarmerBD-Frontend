@@ -1,24 +1,69 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+
+
+:root {
+  --background: #f3faf5;
+  --foreground: #14261c;
+  --surface: #ffffff;
+  --muted: #52645a;
+  --border: #d8e8dc;
+
+  --accent: #0f7a45;
+  --accent-foreground: #ffffff;
+  --success: #0f7a45;
+  --success-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --danger: #c4213f;
+  --danger-foreground: #ffffff;
+
+  --field-radius: 0.75rem;
+  --field-border: #d8e8dc;
+  --field-border-width: 1px;
+}
+
 
 @theme {
-  --color-primary: #2e7d32;
-  --color-primary-soft: #e8f5e9;
-  --color-accent: #f9a825;
-  --color-danger: #c62828;
-  --color-warning: #ef6c00;
+  --color-primary: #0f7a45;
+  --color-primary-deep: #08573a;
+  --color-primary-soft: #e3f6ea;
+  --color-sun: #ffc23c;
+  --color-sun-soft: #fff1cc;
+  --color-mango: #c2540a;
+  --color-mango-deep: #96400a;
+  --color-river: #1668c4;
+  --color-river-deep: #0e478f;
+  --color-brinjal: #6d3fc0;
+  --color-brinjal-deep: #4a2786;
+  --color-brinjal-soft: #efe8fc;
   --color-info: #1565c0;
-  --color-text: #1b1f1d;
-  --color-muted: #5f6b65;
-  --color-border: #d7ded9;
-  --color-bg: #fafbf9;
+  --color-info-soft: #e2effd;
+  --color-warning-soft: #ffead6;
+  --color-danger-soft: #fde7ec;
+  --color-text: #14261c;
+  --color-bg: #f3faf5;
 
   --font-sans: "Hind Siliguri", system-ui, sans-serif;
 
-  --radius-control: 8px;
-  --radius-card: 12px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
+}
+
+/* One header colour for each role: put data-role on the layout */
+[data-role="common"]      { --role-from: #08573a; --role-to: #0c7c62; }
+[data-role="farmer"]      { --role-from: #08573a; --role-to: #0f7a45; }
+[data-role="buyer"]       { --role-from: #96400a; --role-to: #c2540a; }
+[data-role="transporter"] { --role-from: #0e478f; --role-to: #1668c4; }
+[data-role="admin"]       { --role-from: #4a2786; --role-to: #6d3fc0; }
+
+.role-header {
+  background: linear-gradient(90deg, var(--role-from), var(--role-to));
+  color: #ffffff;
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--background);
+  color: var(--foreground);
 }
