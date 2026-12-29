@@ -19,7 +19,8 @@ import {
   LuWallet,
 } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNavbar } from "@/components/SiteNavbar";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -69,7 +70,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   // ["", "farmer", section, id, subPage]
   const parts = pathname.split("/");
   let backHref: string | null = null;
-  if (parts.length > 4) backHref = parts.slice(0, 4).join("/"); // back to the product
+  if (parts.length > 4) backHref = parts.slice(0, 4).join("/");
   else if (parts.length > 3) backHref = `/farmer/${section}`;
   else if (FROM_MORE.includes(section)) backHref = "/farmer/more";
 
@@ -81,62 +82,75 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
 
   const hideTabs = section === "profile" || Boolean(productPage);
 
-  const sideRow = "flex items-center gap-3 rounded-control px-3 py-2 text-left text-sm font-medium";
-  // The dashboard home has a dark header on phones; every other page has a white one.
+  const sideRow = "flex items-center gap-3 rounded-control border-l-4 px-3 py-2 text-left text-sm";
+  const sideIdle = "border-transparent font-medium hover:bg-primary-soft";
   const isHome = section === "";
 
   return (
-    <div className={`min-h-screen md:pb-0 md:pl-[232px] ${hideTabs ? "" : "pb-20"}`}>
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-[232px] flex-col gap-1 overflow-y-auto bg-primary-deep p-4 text-white md:flex">
-        <Link href="/farmer" className="mb-3 flex items-center gap-2 py-2 font-bold">
-          <Logo onDark />
-          FarmerBD Farmer
-        </Link>
-        <nav className="flex flex-col gap-1">
-          {sideLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={section === link.key ? "page" : undefined}
-              className={`${sideRow} ${section === link.key ? "bg-white/15 font-semibold" : "hover:bg-white/10"}`}
-            >
-              <link.icon className={`h-5 w-5 shrink-0 ${section === link.key ? "text-sun" : ""}`} aria-hidden />
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <button type="button" onClick={logout} className={`${sideRow} hover:bg-white/10`}>
-          <LuLogOut className="h-5 w-5 shrink-0" aria-hidden />
-          {t("Log out", "লগ আউট")}
-        </button>
-      </aside>
+    <div className={`flex min-h-screen flex-col ${hideTabs ? "" : "pb-16 md:pb-0"}`}>
+      <SiteNavbar className="hidden md:block" />
 
-      <header className={`flex h-14 items-center gap-3 px-4 md:h-16 md:border-b md:border-border md:bg-white md:px-8 md:text-text ${
-          isHome ? "bg-primary-deep text-white" : "border-b border-border bg-white text-text"
-        }`}>
-        {backHref && (
-          <Link href={backHref} className="flex items-center gap-1 py-2 font-semibold md:text-primary">
-            <LuChevronLeft className="h-5 w-5" aria-hidden />
-            <span className="sr-only md:not-sr-only">{t("Back", "ফিরে যান")}</span>
-          </Link>
-        )}
-        <h1 className="min-w-0 flex-1 truncate text-lg font-semibold md:text-xl md:font-bold">
-          {title}
-        </h1>
-        <LanguageToggle />
-        {isHome && (
-          <Link
-            href="/notifications"
-            aria-label={t("Notifications", "নোটিফিকেশন")}
-            className="flex h-11 w-11 items-center justify-center md:hidden"
+      <div className="flex flex-1">
+        {/* Desktop sidebar */}
+        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-[232px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-border bg-white p-4 md:flex">
+          <p className="mb-2 px-3 text-xs font-bold text-muted">{t("FARMER MENU", "কৃষক মেনু")}</p>
+          <nav className="flex flex-col gap-1">
+            {sideLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={section === link.key ? "page" : undefined}
+                className={`${sideRow} ${
+                  section === link.key ? "border-primary bg-primary-soft font-semibold text-primary" : sideIdle
+                }`}
+              >
+                <link.icon className="h-5 w-5 shrink-0" aria-hidden />
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <button type="button" onClick={logout} className={`${sideRow} ${sideIdle}`}>
+            <LuLogOut className="h-5 w-5 shrink-0" aria-hidden />
+            {t("Log out", "লগ আউট")}
+          </button>
+          <p className="mt-auto px-3 pt-4 text-xs text-muted">{t("FarmerBD workspace", "FarmerBD ওয়ার্কস্পেস")}</p>
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          
+          <header
+            className={`flex h-14 items-center gap-3 px-4 md:mx-auto md:h-auto md:w-full md:max-w-[1280px] md:border-b-0 md:bg-transparent! md:px-8 md:pt-6 md:text-text ${
+              isHome ? "bg-primary-deep text-white" : "border-b border-border bg-white text-text"
+            }`}
           >
-            <LuBell className="h-6 w-6" aria-hidden />
-          </Link>
-        )}
-      </header>
+            {backHref && (
+              <Link href={backHref} className="flex items-center gap-1 py-2 font-semibold md:text-primary">
+                <LuChevronLeft className="h-5 w-5" aria-hidden />
+                <span className="sr-only md:not-sr-only">{t("Back", "ফিরে যান")}</span>
+              </Link>
+            )}
+            <h1 className="min-w-0 flex-1 truncate text-lg font-semibold md:text-xl md:font-bold">
+              {title}
+            </h1>
+            <div className="md:hidden">
+              <LanguageToggle />
+            </div>
+            {isHome && (
+              <Link
+                href="/notifications"
+                aria-label={t("Notifications", "নোটিফিকেশন")}
+                className="flex h-11 w-11 items-center justify-center md:hidden"
+              >
+                <LuBell className="h-6 w-6" aria-hidden />
+              </Link>
+            )}
+          </header>
 
-      <main className="mx-auto w-full max-w-[1280px] p-4 md:p-8">{children}</main>
+          <main className="mx-auto w-full max-w-[1280px] flex-1 p-4 md:p-8">{children}</main>
+        </div>
+      </div>
+
+      <SiteFooter />
 
       {/* Phone bottom tabs */}
       <nav
