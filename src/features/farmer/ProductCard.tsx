@@ -13,7 +13,7 @@ export const PRODUCT_STATUS: Record<ProductStatus, { en: string; bn: string; sty
   ARCHIVED: { en: "ARCHIVED", bn: "আর্কাইভ", style: "bg-bg text-muted" },
 };
 
-const UNITS: Record<ProductUnit, { en: string; bn: string }> = {
+export const UNITS: Record<ProductUnit, { en: string; bn: string }> = {
   KG: { en: "KG", bn: "কেজি" },
   MAUND: { en: "Maund", bn: "মণ" },
   DOZEN: { en: "Dozen", bn: "ডজন" },

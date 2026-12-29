@@ -15,7 +15,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
-// Pages opened from the "More" tab on a phone
+
 const FROM_MORE = ["profile", "subscription", "reports", "password"];
 
 export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -63,8 +63,13 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   if (pathname.split("/").length > 3) backHref = `/farmer/${section}`;
   else if (FROM_MORE.includes(section)) backHref = "/farmer/more";
 
-  // Form pages have their own Save bar, so the phone tabs are hidden there
-  const hideTabs = section === "profile";
+ 
+  const productPage = section === "products" ? pathname.split("/")[3] : undefined;
+  let title = titles[section] ?? "FarmerBD";
+  if (productPage) title = productPage === "new" ? t("Add product", "পণ্য যোগ করুন") : t("Edit product", "পণ্য সম্পাদনা");
+
+ 
+  const hideTabs = section === "profile" || Boolean(productPage);
 
   const sideRow = "rounded-control px-3 py-2 text-left text-sm font-medium";
 
@@ -93,7 +98,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
         </button>
       </aside>
 
-      {/* Top bar: green on a phone, white on desktop */}
+     
       <header className="flex h-14 items-center gap-3 bg-linear-to-r from-primary-deep to-primary px-4 text-white md:h-16 md:border-b md:border-border md:bg-white md:bg-none md:px-8 md:text-text">
         {backHref && (
           <Link href={backHref} className="flex items-center gap-1 py-2 font-semibold md:text-primary">
@@ -102,7 +107,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
           </Link>
         )}
         <h1 className="min-w-0 flex-1 truncate text-lg font-semibold md:text-xl md:font-bold">
-          {titles[section] ?? "FarmerBD"}
+          {title}
         </h1>
         <LanguageToggle />
         {section === "" && (
