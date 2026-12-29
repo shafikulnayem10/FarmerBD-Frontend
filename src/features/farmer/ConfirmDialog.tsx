@@ -8,17 +8,16 @@ interface ConfirmDialogProps {
   title: string;
   message: string;
   confirmLabel: string;
- 
   danger?: boolean;
   busy?: boolean;
   error?: string;
+  children?: React.ReactNode; 
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-
 export function ConfirmDialog(props: Readonly<ConfirmDialogProps>) {
-  const { open, title, message, confirmLabel, danger, busy, error, onConfirm, onCancel } = props;
+  const { open, title, message, confirmLabel, danger, busy, error, children, onConfirm, onCancel } = props;
   const { t } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -37,6 +36,7 @@ export function ConfirmDialog(props: Readonly<ConfirmDialogProps>) {
     >
       <h2 className="text-lg font-bold">{title}</h2>
       <p className="mt-2 text-sm text-muted">{message}</p>
+      {children}
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
       <div className="mt-4 flex gap-2">
         <button
