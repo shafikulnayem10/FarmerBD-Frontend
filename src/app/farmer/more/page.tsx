@@ -32,7 +32,7 @@ export default function FarmerMorePage() {
         <Link
           key={item.href}
           href={item.href}
-          className="flex min-h-[66px] items-center gap-3 rounded-card border border-border bg-white px-3 shadow-[0_4px_16px_rgba(8,87,58,0.08)] hover:border-primary"
+          className="flex min-h-[66px] items-center gap-3 rounded-card border border-border bg-white px-3 hover:border-primary"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-control bg-primary-soft text-primary">
             <item.icon className="h-5 w-5" aria-hidden />
@@ -44,7 +44,7 @@ export default function FarmerMorePage() {
       <button
         type="button"
         onClick={logout}
-        className="min-h-11 rounded-full border border-primary bg-white font-semibold text-primary hover:bg-primary-soft"
+        className="min-h-11 rounded-control border border-primary bg-white font-semibold text-primary hover:bg-primary-soft"
       >
         {t("Log out", "লগ আউট")}
       </button>

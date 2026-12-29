@@ -23,7 +23,7 @@ import { ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 
 const INPUT =
-  "w-full min-h-11 rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 aria-invalid:border-danger aria-invalid:focus:ring-danger/15";
+  "w-full min-h-11 rounded-control border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 aria-invalid:border-danger aria-invalid:focus:ring-danger/15";
 
 export interface Notice {
   text: string;
@@ -121,9 +121,9 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
   return (
     <form onSubmit={submit(false)} noValidate className="mx-auto flex w-full max-w-4xl flex-col gap-6 pb-8">
       {/* Section 1: Basic Information */}
-      <section className="rounded-xl border border-border bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-card border border-border bg-white p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5 border-b border-border/70 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex h-8 w-8 items-center justify-center rounded-control bg-primary/10 text-primary">
             <LuPackage className="h-4 w-4" aria-hidden />
           </div>
           <div>
@@ -172,9 +172,9 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
       </section>
 
       {/* Section 2: Pricing & Inventory */}
-      <section className="rounded-xl border border-border bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-card border border-border bg-white p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5 border-b border-border/70 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex h-8 w-8 items-center justify-center rounded-control bg-primary/10 text-primary">
             <LuTag className="h-4 w-4" aria-hidden />
           </div>
           <div>
@@ -254,9 +254,9 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
       </section>
 
       {/* Section 3: Harvest & Availability */}
-      <section className="rounded-xl border border-border bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-card border border-border bg-white p-5 sm:p-6">
         <div className="mb-5 flex items-center gap-2.5 border-b border-border/70 pb-3.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex h-8 w-8 items-center justify-center rounded-control bg-primary/10 text-primary">
             <LuCalendar className="h-4 w-4" aria-hidden />
           </div>
           <div>
@@ -287,11 +287,11 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
       {children}
 
       {/* Sticky Action Bar */}
-      <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-white/95 px-4 py-3.5 backdrop-blur-sm md:bottom-4 md:mx-0 md:rounded-xl md:border md:px-6 md:shadow-sm">
+      <div className="sticky bottom-0 z-10 -mx-4 border-t border-border bg-white/95 px-4 py-3.5 backdrop-blur-sm md:bottom-4 md:mx-0 md:rounded-card md:border md:px-6">
         {errors.root && (
           <p
             role="alert"
-            className="mb-3 rounded-lg border border-danger/30 bg-danger/5 px-3.5 py-2.5 text-sm font-medium text-danger"
+            className="mb-3 rounded-control border border-danger/30 bg-danger/5 px-3.5 py-2.5 text-sm font-medium text-danger"
           >
             {errors.root.message}
           </p>
@@ -300,7 +300,7 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary bg-white px-6 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 disabled:opacity-60 sm:min-w-40"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-primary bg-white px-6 text-sm font-semibold text-primary transition-colors hover:bg-primary/5 disabled:opacity-60 sm:min-w-40"
           >
             {isSubmitting ? (
               <LuLoaderCircle className="h-4 w-4 animate-spin" aria-hidden />
@@ -315,7 +315,7 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
               type="button"
               onClick={submit(true)}
               disabled={isSubmitting}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-linear-to-r from-primary to-primary-deep px-8 text-sm font-semibold text-white shadow-xs transition-all hover:opacity-95 active:scale-[0.99] disabled:opacity-60 sm:min-w-44"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-primary hover:bg-primary-deep px-8 text-sm font-semibold text-white transition-all active:scale-[0.99] disabled:opacity-60 sm:min-w-44"
             >
               {isSubmitting ? (
                 <LuLoaderCircle className="h-4 w-4 animate-spin" aria-hidden />

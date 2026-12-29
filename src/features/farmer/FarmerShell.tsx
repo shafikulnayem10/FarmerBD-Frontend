@@ -6,12 +6,20 @@ import {
   LuBell,
   LuChartColumn,
   LuChevronLeft,
+  LuFileText,
   LuHouse,
   LuLeaf,
+  LuLock,
+  LuLogOut,
   LuMenu,
+  LuMessageSquare,
   LuPackage,
+  LuTruck,
+  LuUser,
+  LuWallet,
 } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { Logo } from "@/components/Logo";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -46,15 +54,16 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   const activeTab = tabs.some((tab) => tab.key === section) ? section : "more";
 
   const sideLinks = [
-    { key: "", href: "/farmer", label: t("Overview", "সারসংক্ষেপ") },
-    ...["products", "orders", "analytics", "reports", "subscription", "profile"].map((key) => ({
-      key,
-      href: `/farmer/${key}`,
-      label: titles[key],
-    })),
-    { key: "notifications", href: "/notifications", label: t("Notifications", "নোটিফিকেশন") },
-    { key: "assistant", href: "/assistant", label: t("Assistant chat", "সহকারী চ্যাট") },
-    { key: "password", href: "/farmer/password", label: titles.password },
+    { key: "", href: "/farmer", icon: LuHouse, label: t("Overview", "সারসংক্ষেপ") },
+    { key: "products", href: "/farmer/products", icon: LuPackage, label: titles.products },
+    { key: "orders", href: "/farmer/orders", icon: LuTruck, label: titles.orders },
+    { key: "analytics", href: "/farmer/analytics", icon: LuChartColumn, label: titles.analytics },
+    { key: "reports", href: "/farmer/reports", icon: LuFileText, label: titles.reports },
+    { key: "subscription", href: "/farmer/subscription", icon: LuWallet, label: titles.subscription },
+    { key: "profile", href: "/farmer/profile", icon: LuUser, label: titles.profile },
+    { key: "notifications", href: "/notifications", icon: LuBell, label: t("Notifications", "নোটিফিকেশন") },
+    { key: "assistant", href: "/assistant", icon: LuMessageSquare, label: t("Assistant chat", "সহকারী চ্যাট") },
+    { key: "password", href: "/farmer/password", icon: LuLock, label: titles.password },
   ];
 
   // ["", "farmer", section, id, subPage]
@@ -72,14 +81,16 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
 
   const hideTabs = section === "profile" || Boolean(productPage);
 
-  const sideRow = "rounded-control px-3 py-2 text-left text-sm font-medium";
+  const sideRow = "flex items-center gap-3 rounded-control px-3 py-2 text-left text-sm font-medium";
+  // The dashboard home has a dark header on phones; every other page has a white one.
+  const isHome = section === "";
 
   return (
     <div className={`min-h-screen md:pb-0 md:pl-[232px] ${hideTabs ? "" : "pb-20"}`}>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-[232px] flex-col gap-1 overflow-y-auto bg-linear-to-b from-primary to-primary-deep p-4 text-white md:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-[232px] flex-col gap-1 overflow-y-auto bg-primary-deep p-4 text-white md:flex">
         <Link href="/farmer" className="mb-3 flex items-center gap-2 py-2 font-bold">
-          <LuLeaf className="h-6 w-6" aria-hidden />
+          <Logo onDark />
           FarmerBD Farmer
         </Link>
         <nav className="flex flex-col gap-1">
@@ -88,18 +99,22 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
               key={link.href}
               href={link.href}
               aria-current={section === link.key ? "page" : undefined}
-              className={`${sideRow} ${section === link.key ? "bg-white/20" : "hover:bg-white/10"}`}
+              className={`${sideRow} ${section === link.key ? "bg-white/15 font-semibold" : "hover:bg-white/10"}`}
             >
+              <link.icon className={`h-5 w-5 shrink-0 ${section === link.key ? "text-sun" : ""}`} aria-hidden />
               {link.label}
             </Link>
           ))}
         </nav>
         <button type="button" onClick={logout} className={`${sideRow} hover:bg-white/10`}>
+          <LuLogOut className="h-5 w-5 shrink-0" aria-hidden />
           {t("Log out", "লগ আউট")}
         </button>
       </aside>
 
-      <header className="flex h-14 items-center gap-3 bg-linear-to-r from-primary-deep to-primary px-4 text-white md:h-16 md:border-b md:border-border md:bg-white md:bg-none md:px-8 md:text-text">
+      <header className={`flex h-14 items-center gap-3 px-4 md:h-16 md:border-b md:border-border md:bg-white md:px-8 md:text-text ${
+          isHome ? "bg-primary-deep text-white" : "border-b border-border bg-white text-text"
+        }`}>
         {backHref && (
           <Link href={backHref} className="flex items-center gap-1 py-2 font-semibold md:text-primary">
             <LuChevronLeft className="h-5 w-5" aria-hidden />
@@ -110,7 +125,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
           {title}
         </h1>
         <LanguageToggle />
-        {section === "" && (
+        {isHome && (
           <Link
             href="/notifications"
             aria-label={t("Notifications", "নোটিফিকেশন")}
@@ -138,7 +153,13 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
               activeTab === tab.key ? "font-semibold text-primary" : "text-muted"
             }`}
           >
-            <tab.icon className="h-6 w-6" aria-hidden />
+            <span
+              className={`flex h-7 w-12 items-center justify-center rounded-full ${
+                activeTab === tab.key ? "bg-primary-soft" : ""
+              }`}
+            >
+              <tab.icon className="h-5 w-5" aria-hidden />
+            </span>
             {tab.label}
           </Link>
         ))}
