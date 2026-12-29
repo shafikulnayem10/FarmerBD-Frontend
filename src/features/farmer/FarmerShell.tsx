@@ -23,7 +23,6 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   const { user, logout } = useAuth();
   const pathname = usePathname();
 
-  
   const section = pathname.split("/")[2] ?? "";
 
   const titles: Record<string, string> = {
@@ -44,6 +43,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
     { key: "orders", href: "/farmer/orders", icon: LuPackage, label: t("Orders", "অর্ডার") },
     { key: "analytics", href: "/farmer/analytics", icon: LuChartColumn, label: t("Insights", "বিশ্লেষণ") },
     { key: "more", href: "/farmer/more", icon: LuMenu, label: t("More", "আরও") },
+    
   ];
   const activeTab = tabs.some((tab) => tab.key === section) ? section : "more";
 
@@ -63,10 +63,13 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   if (pathname.split("/").length > 3) backHref = `/farmer/${section}`;
   else if (FROM_MORE.includes(section)) backHref = "/farmer/more";
 
+  // Form pages have their own Save bar, so the phone tabs are hidden there
+  const hideTabs = section === "profile";
+
   const sideRow = "rounded-control px-3 py-2 text-left text-sm font-medium";
 
   return (
-    <div className="min-h-screen pb-20 md:pb-0 md:pl-[232px]">
+    <div className={`min-h-screen md:pb-0 md:pl-[232px] ${hideTabs ? "" : "pb-20"}`}>
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-[232px] flex-col gap-1 overflow-y-auto bg-linear-to-b from-primary to-primary-deep p-4 text-white md:flex">
         <Link href="/farmer" className="mb-3 flex items-center gap-2 py-2 font-bold">
@@ -116,7 +119,11 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
       <main className="mx-auto w-full max-w-[1280px] p-4 md:p-8">{children}</main>
 
       {/* Phone bottom tabs */}
-      <nav className="fixed inset-x-0 bottom-0 flex h-16 border-t border-border bg-white shadow-[0_-4px_16px_rgba(8,87,58,0.08)] md:hidden">
+      <nav
+        className={`fixed inset-x-0 bottom-0 h-16 border-t border-border bg-white shadow-[0_-4px_16px_rgba(8,87,58,0.08)] md:hidden ${
+          hideTabs ? "hidden" : "flex"
+        }`}
+      >
         {tabs.map((tab) => (
           <Link
             key={tab.href}

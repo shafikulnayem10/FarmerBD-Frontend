@@ -1,6 +1,7 @@
 "use client";
 
 import { ProfileForm } from "@/features/farmer/ProfileForm";
+import { ProfilePhoto } from "@/features/farmer/ProfilePhoto";
 import type { FarmerProfile, VerificationStatus } from "@/features/farmer/types";
 import { useApi } from "@/lib/useApi";
 import { useLanguage } from "@/lib/language";
@@ -28,7 +29,7 @@ export default function FarmerProfilePage() {
 
   if (!profile) {
     return (
-      <div role="status" className="mx-auto flex max-w-2xl animate-pulse flex-col gap-4">
+      <div role="status" className="flex max-w-[656px] animate-pulse flex-col gap-4">
         <span className="sr-only">{t("Loading your farm profile...", "খামারের প্রোফাইল লোড হচ্ছে...")}</span>
         {[1, 2, 3, 4].map((row) => (
           <div key={row} className="h-12 rounded-control bg-border" />
@@ -40,9 +41,9 @@ export default function FarmerProfilePage() {
   const status = STATUS[profile.verificationStatus];
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t("Farm profile", "খামারের প্রোফাইল")}</h1>
-      <span className={`self-start rounded-control border px-3 py-1 text-sm font-semibold ${status.style}`}>
+    <ProfileForm profile={profile} onSaved={setProfile}>
+      <ProfilePhoto url={profile.profileImageUrl} onSaved={setProfile} />
+      <span className={`self-start rounded-full border px-3 py-1 text-sm font-semibold ${status.style}`}>
         {t(status.en, status.bn)}
       </span>
       {!profile.profileComplete && (
@@ -50,7 +51,6 @@ export default function FarmerProfilePage() {
           {t("Add your farm name and district to complete your profile.", "প্রোফাইল সম্পূর্ণ করতে খামারের নাম ও জেলা দিন।")}
         </p>
       )}
-      <ProfileForm profile={profile} onSaved={setProfile} />
-    </div>
+    </ProfileForm>
   );
 }

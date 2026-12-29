@@ -5,16 +5,17 @@ const backendUrl = process.env.BACKEND_URL || "https://farmerbd-backend.onrender
 const nextConfig: NextConfig = {
   turbopack: {
     rules: {
-     
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+ 
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
+  },
   experimental: {
-    
     proxyTimeout: 120_000,
   },
   async rewrites() {
-    
     return {
       beforeFiles: [],
       afterFiles: [],
