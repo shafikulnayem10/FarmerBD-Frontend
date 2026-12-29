@@ -20,7 +20,7 @@ export default function FarmerMorePage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col gap-3">
-      <h1 className="text-2xl font-bold">{t("More", "আরও")}</h1>
+     
       {items.map((item) => (
         <Link key={item.href} href={item.href} className={row}>
           {item.label}
