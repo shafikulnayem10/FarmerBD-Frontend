@@ -24,14 +24,12 @@
 }
 
 
-/* FarmerBD design V2: greens taken from the logo (docs/design/FarmerBD_UI_Design_V2.fig) */
 @theme {
   --color-primary: #33700a;
   --color-primary-deep: #1a3a0c;
   --color-primary-soft: #ecf3e2;
   --color-sun: #e9a820;
   --color-sun-soft: #fcf1d6;
-  /* One brand for every role. The old names stay so existing classes keep working. */
   --color-mango: #33700a;
   --color-mango-deep: #1a3a0c;
   --color-river: #33700a;
@@ -54,7 +52,7 @@
   --radius-panel: 20px;
 }
 
-/* Dark header, the same for every role */
+
 .role-header {
   background: #1a3a0c;
   color: #ffffff;
@@ -63,4 +61,65 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0f140c;
+  --foreground: #eef2e9;
+  --surface: #171d13;
+  --overlay: #171d13;
+  --muted: #a8b39e;
+  --border: #2f3a28;
+  --accent: #3f8510;
+  --success: #3f8510;
+  --danger: #bd3445;
+  --field-background: #171d13;
+  --field-border: #2f3a28;
+
+  --color-primary: #3f8510;
+  --color-primary-deep: #1c2c14;
+  --color-primary-soft: #1f2e15;
+  --color-sun-soft: #33280d;
+  --color-info: #2569a8;
+  --color-info-soft: #132737;
+  --color-warning-soft: #36260f;
+  --color-danger-soft: #3a191d;
+  --color-muted-soft: #222a1d;
+  --color-text: #eef2e9;
+  --color-bg: #0f140c;
+}
+
+
+[data-theme="dark"] .bg-white { background-color: #171d13; }
+[data-theme="dark"] .bg-white\/95 { background-color: rgb(23 29 19 / 0.95); }
+[data-theme="dark"] .text-gray-900,
+[data-theme="dark"] .text-gray-700 { color: #eef2e9; }
+[data-theme="dark"] .text-gray-500,
+[data-theme="dark"] .text-gray-400 { color: #a8b39e; }
+
+
+[data-theme="dark"] .text-primary { color: #8fd15f; }
+[data-theme="dark"] .text-primary-deep { color: #d3ecc0; }
+[data-theme="dark"] .text-danger { color: #ff8f99; }
+[data-theme="dark"] .text-warning { color: #f2b563; }
+[data-theme="dark"] .text-info { color: #82bfee; }
+
+@media (min-width: 48rem) {
+  [data-theme="dark"] .md\:bg-white { background-color: #171d13; }
+  [data-theme="dark"] .md\:text-primary { color: #8fd15f; }
+}
+
+
+[data-theme="dark"] .logo-mark {
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 2px;
+}
+
+
+@media (max-width: 26rem) {
+  header a { white-space: nowrap; }
 }
