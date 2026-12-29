@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLanguage, type Lang } from "@/lib/language";
 
 const OPTIONS: { value: Lang; label: string }[] = [
@@ -16,20 +17,23 @@ export function LanguageToggle() {
   }, [lang]);
 
   return (
-    <div className="inline-flex rounded-full bg-muted-soft p-1 text-sm">
-      {OPTIONS.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          onClick={() => setLang(option.value)}
-          aria-pressed={lang === option.value}
-          className={`rounded-full px-3 py-1 font-semibold ${
-            lang === option.value ? "bg-primary text-white" : "text-muted"
-          }`}
-        >
-          {option.label}
-        </button>
-      ))}
+    <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+      <ThemeToggle />
+      <div className="inline-flex rounded-full bg-muted-soft p-1 text-sm">
+        {OPTIONS.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => setLang(option.value)}
+            aria-pressed={lang === option.value}
+            className={`rounded-full px-2 py-1 font-semibold sm:px-3 ${
+              lang === option.value ? "bg-primary text-white" : "text-muted"
+            }`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

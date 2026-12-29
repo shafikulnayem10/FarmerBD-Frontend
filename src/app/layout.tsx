@@ -11,9 +11,14 @@ export const metadata: Metadata = {
   description: "Fresh produce, straight from the farmer.",
 };
 
+const THEME_SCRIPT = `try{if(localStorage.getItem("farmerbd_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-screen antialiased">
         <AuthProvider>{children}</AuthProvider>
       </body>
