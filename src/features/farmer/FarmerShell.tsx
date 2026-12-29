@@ -15,7 +15,6 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
-
 const FROM_MORE = ["profile", "subscription", "reports", "password"];
 
 export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -43,7 +42,6 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
     { key: "orders", href: "/farmer/orders", icon: LuPackage, label: t("Orders", "অর্ডার") },
     { key: "analytics", href: "/farmer/analytics", icon: LuChartColumn, label: t("Insights", "বিশ্লেষণ") },
     { key: "more", href: "/farmer/more", icon: LuMenu, label: t("More", "আরও") },
-    
   ];
   const activeTab = tabs.some((tab) => tab.key === section) ? section : "more";
 
@@ -59,16 +57,19 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
     { key: "password", href: "/farmer/password", label: titles.password },
   ];
 
+  // ["", "farmer", section, id, subPage]
+  const parts = pathname.split("/");
   let backHref: string | null = null;
-  if (pathname.split("/").length > 3) backHref = `/farmer/${section}`;
+  if (parts.length > 4) backHref = parts.slice(0, 4).join("/"); // back to the product
+  else if (parts.length > 3) backHref = `/farmer/${section}`;
   else if (FROM_MORE.includes(section)) backHref = "/farmer/more";
 
- 
-  const productPage = section === "products" ? pathname.split("/")[3] : undefined;
+  const productPage = section === "products" ? parts[3] : undefined;
   let title = titles[section] ?? "FarmerBD";
   if (productPage) title = productPage === "new" ? t("Add product", "পণ্য যোগ করুন") : t("Edit product", "পণ্য সম্পাদনা");
+  if (productPage && parts[4] === "photos") title = t("Product photos", "পণ্যের ছবি");
+  if (productPage && parts[4] === "stock") title = t("Adjust stock", "স্টক বদলান");
 
- 
   const hideTabs = section === "profile" || Boolean(productPage);
 
   const sideRow = "rounded-control px-3 py-2 text-left text-sm font-medium";
@@ -98,7 +99,6 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
         </button>
       </aside>
 
-     
       <header className="flex h-14 items-center gap-3 bg-linear-to-r from-primary-deep to-primary px-4 text-white md:h-16 md:border-b md:border-border md:bg-white md:bg-none md:px-8 md:text-text">
         {backHref && (
           <Link href={backHref} className="flex items-center gap-1 py-2 font-semibold md:text-primary">

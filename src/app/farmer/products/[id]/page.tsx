@@ -12,6 +12,9 @@ import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
 
+const LINK_BUTTON =
+  "flex min-h-11 items-center justify-center rounded-full border border-primary bg-white font-semibold text-primary";
+
 export default function EditProductPage() {
   const { id } = useParams<{ id: string }>();
   const { t } = useLanguage();
@@ -26,7 +29,6 @@ export default function EditProductPage() {
 
   useEffect(() => setPendingNotice(null), []);
 
- 
   useEffect(() => {
     if (!notice || notice.isError) return;
     const timer = setTimeout(() => setNotice(null), 4000);
@@ -113,6 +115,14 @@ export default function EditProductPage() {
       )}
 
       <ProductForm categories={categories.data} product={item} onSave={save}>
+        <div className="grid grid-cols-2 gap-2">
+          <Link href={`/farmer/products/${id}/photos`} className={LINK_BUTTON}>
+            {t("Photos", "ছবি")}
+          </Link>
+          <Link href={`/farmer/products/${id}/stock`} className={LINK_BUTTON}>
+            {t("Stock", "স্টক")}
+          </Link>
+        </div>
         <p className="rounded-control bg-info-soft px-4 py-3 text-sm">
           {t("Current stock", "বর্তমান স্টক")}: {item.availableQuantity} {t(UNITS[item.unit].en, UNITS[item.unit].bn)}. {t("Status", "অবস্থা")}:{" "}
           {t(status.en, status.bn)}
