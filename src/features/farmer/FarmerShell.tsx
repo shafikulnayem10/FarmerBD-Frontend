@@ -84,7 +84,15 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   if (productPage && parts[4] === "photos") title = t("Product photos", "পণ্যের ছবি");
   if (productPage && parts[4] === "stock") title = t("Adjust stock", "স্টক বদলান");
 
-  const hideTabs = section === "profile" || section === "password" || Boolean(productPage);
+  const insightTitles: Record<string, string> = {
+    premium: t("Premium analytics", "প্রিমিয়াম বিশ্লেষণ"),
+    reviews: t("Reviews", "রিভিউ"),
+    demand: t("Demand & season", "চাহিদা ও মৌসুম"),
+  };
+  const insightPage = section === "analytics" ? parts[3] : undefined;
+  if (insightPage) title = insightTitles[insightPage] ?? title;
+
+  const hideTabs = section === "profile" || section === "password" || Boolean(productPage) || Boolean(insightPage);
 
   const sideRow = "flex items-center gap-3 rounded-control border-l-4 px-3 py-2 text-left text-sm";
   const sideIdle = "border-transparent font-medium hover:bg-primary-soft";
