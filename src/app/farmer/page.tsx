@@ -5,12 +5,14 @@ import Link from "next/link";
 import { LuTriangleAlert } from "react-icons/lu";
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
+import { StatTile } from "@/components/StatTile";
 import { AtAGlance, MyProfileCard, PendingOrders } from "@/features/farmer/DashboardDetails";
 import type { AnalyticsOverview } from "@/features/farmer/dashboardTypes";
 import type { FarmerOrder } from "@/features/farmer/orderTypes";
 import type { FarmerProfile, VerificationStatus } from "@/features/farmer/types";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
+import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
 
 const DashboardCharts = dynamic(() => import("@/features/farmer/DashboardCharts"), {
@@ -42,35 +44,30 @@ function StatCards({ overview, pendingOrders }: Readonly<{ overview: AnalyticsOv
   const { t } = useLanguage();
   const { sales, rating } = overview;
 
-  const card = "flex flex-col gap-1 rounded-card p-4 text-white";
-  const label = "text-xs opacity-90";
-  const value = "text-2xl font-bold";
-
   return (
     <div className="grid gap-3 md:grid-cols-3">
-      <div className={`${card} bg-primary`}>
-        <span className={label}>{t("Sales, 30 days", "৩০ দিনের বিক্রি")}</span>
-        <span className={value}>৳ {sales.revenue.toLocaleString("en-IN")}</span>
-        <span className={label}>{t("Completed orders", "সম্পন্ন অর্ডার")}</span>
-      </div>
-      <Link href="/farmer/orders" className={`${card} bg-warning`}>
-        <span className={label}>{t("Pending orders", "অপেক্ষমাণ অর্ডার")}</span>
-        <span className={value}>{pendingOrders}</span>
-        <span className={label}>
-          {pendingOrders > 0 ? t("Needs your action", "আপনার সিদ্ধান্ত দরকার") : t("Nothing waiting", "কিছু বাকি নেই")}
-        </span>
-      </Link>
-      <div className={`${card} bg-info`}>
-        <span className={label}>{t("Rating", "রেটিং")}</span>
-        <span className={value}>★ {rating.average === null ? "—" : rating.average.toFixed(1)}</span>
-        <span className={label}>
-          {rating.count} {t("reviews", "রিভিউ")}
-        </span>
-      </div>
+      <StatTile
+        tone="primary"
+        label={t("Sales, 30 days", "৩০ দিনের বিক্রি")}
+        value={formatMoney(sales.revenue, { whole: true })}
+        note={t("Completed orders", "সম্পন্ন অর্ডার")}
+      />
+      <StatTile
+        tone="warning"
+        href="/farmer/orders"
+        label={t("Pending orders", "অপেক্ষমাণ অর্ডার")}
+        value={pendingOrders}
+        note={pendingOrders > 0 ? t("Needs your action", "আপনার সিদ্ধান্ত দরকার") : t("Nothing waiting", "কিছু বাকি নেই")}
+      />
+      <StatTile
+        tone="info"
+        label={t("Rating", "রেটিং")}
+        value={`★ ${rating.average === null ? "—" : rating.average.toFixed(1)}`}
+        note={`${rating.count} ${t("reviews", "রিভিউ")}`}
+      />
     </div>
   );
 }
-
 
 function Figures({ district }: Readonly<{ district: string | null }>) {
   const { user } = useAuth();
