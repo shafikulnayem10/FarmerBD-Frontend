@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -88,21 +90,24 @@ export default function FarmerOrderPage() {
   const loadError = order.error || timeline.error;
   if (loadError) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{loadError}</p>
-        <button type="button" onClick={reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-        <Link href="/farmer/orders" className="font-semibold text-primary">
+      <ErrorState message={loadError} onRetry={reload}>
+        <Link href="/farmer/orders" className="flex min-h-11 items-center font-semibold text-primary">
           {t("Back to orders", "অর্ডারের তালিকায় ফিরুন")}
         </Link>
-      </div>
+      </ErrorState>
     );
   }
 
   const item = order.data;
   if (!item || item.id !== id || !timeline.data) {
-    return <p role="status" className="text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>;
+    return (
+      <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")} className="mx-auto flex w-full max-w-2xl flex-col gap-3">
+        <Skeleton className="h-7 w-1/2" />
+        <Skeleton className="h-24" />
+        <Skeleton className="h-40" />
+        <Skeleton className="h-28" />
+      </SkeletonGroup>
+    );
   }
 
   const status = ORDER_STATUS[item.status];

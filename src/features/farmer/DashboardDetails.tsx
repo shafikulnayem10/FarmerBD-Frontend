@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/Button";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import Link from "next/link";
 import { LuPackage } from "react-icons/lu";
 import type { AnalyticsOverview } from "@/features/farmer/dashboardTypes";
@@ -102,17 +104,17 @@ export function PendingOrders({ orders, loading, error, onRetry }: Readonly<Pend
         <p role="alert" className="text-sm text-danger">
           {error}
         </p>
-        <button
-          type="button"
-          onClick={onRetry}
-          className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white"
-        >
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
+        <Button size="small" onClick={onRetry}>
+          {t("Retry", "আবার চেষ্টা করুন")}
+        </Button>
       </div>
     );
   } else if (!orders || loading) {
-    content = <div className="h-16 animate-pulse rounded-card bg-border" />;
+    content = (
+      <SkeletonGroup label={t("Loading orders...", "অর্ডার লোড হচ্ছে...")}>
+        <Skeleton className="h-16" />
+      </SkeletonGroup>
+    );
   } else if (orders.length === 0) {
     content = <p className={`${CARD} text-sm text-muted`}>{t("No pending orders.", "কোনো অপেক্ষমাণ অর্ডার নেই।")}</p>;
   } else {

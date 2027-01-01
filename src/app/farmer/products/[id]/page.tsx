@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -73,28 +75,29 @@ export default function EditProductPage() {
   const error = product.error || categories.error;
   if (error) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{error}</p>
-        <button
-          type="button"
-          onClick={() => {
-            product.reload();
-            categories.reload();
-          }}
-          className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white"
-        >
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-        <Link href="/farmer/products" className="font-semibold text-primary">
+      <ErrorState
+        message={error}
+        onRetry={() => {
+          product.reload();
+          categories.reload();
+        }}
+      >
+        <Link href="/farmer/products" className="flex min-h-11 items-center font-semibold text-primary">
           {t("Back to products", "পণ্যের তালিকায় ফিরুন")}
         </Link>
-      </div>
+      </ErrorState>
     );
   }
 
   const item = product.data;
   if (!item || item.id !== id || !categories.data) {
-    return <p role="status" className="text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>;
+    return (
+      <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")} className="mx-auto flex w-full max-w-2xl flex-col gap-3">
+        {[1, 2, 3, 4, 5].map((row) => (
+          <Skeleton key={row} className="h-12" />
+        ))}
+      </SkeletonGroup>
+    );
   }
 
   const status = PRODUCT_STATUS[item.status];
