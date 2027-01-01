@@ -11,17 +11,29 @@ import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
 interface BuyerShellProps {
- 
+
   title?: { en: string; bn: string };
   backHref?: string;
+ 
+  desktopTitle?: boolean;
+  
+  cartIcon?: boolean;
   children: React.ReactNode;
 }
 
 
-export function BuyerShell({ title, backHref = "/marketplace", children }: Readonly<BuyerShellProps>) {
+export function BuyerShell({
+  title,
+  backHref = "/marketplace",
+  desktopTitle = true,
+  cartIcon = false,
+  children,
+}: Readonly<BuyerShellProps>) {
   const { t } = useLanguage();
   const { user } = useAuth();
   const pathname = usePathname();
+
+  const BarTitle = desktopTitle ? "h1" : "p";
 
   const tabs = [
     { href: "/marketplace", icon: LuHouse, label: t("Home", "হোম") },
@@ -36,16 +48,30 @@ export function BuyerShell({ title, backHref = "/marketplace", children }: Reado
       <SiteNavbar className="hidden md:block" />
 
       {title ? (
-        <header className="flex h-14 items-center gap-1 border-b border-border bg-white pl-1 pr-4 md:hidden">
+        <header className="flex h-14 items-center gap-1 border-b border-border bg-white px-3 md:hidden">
+          <Link href="/" aria-label="FarmerBD" className="flex min-h-11 shrink-0 items-center">
+            <Logo />
+          </Link>
           <Link
             href={backHref}
             aria-label={t("Back", "ফিরে যান")}
-            className="flex h-11 w-11 shrink-0 items-center justify-center"
+            className="flex h-11 w-10 shrink-0 items-center justify-center"
           >
             <LuChevronLeft className="h-6 w-6" aria-hidden />
           </Link>
-          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold">{t(title.en, title.bn)}</h1>
+          <BarTitle className="line-clamp-2 min-w-0 flex-1 text-lg font-semibold leading-tight">
+            {t(title.en, title.bn)}
+          </BarTitle>
           <LanguageToggle />
+          {cartIcon && (
+            <Link
+              href="/cart"
+              aria-label={t("Cart", "কার্ট")}
+              className="-mr-2 flex h-11 w-10 shrink-0 items-center justify-center"
+            >
+              <LuShoppingCart className="h-[22px] w-[22px]" aria-hidden />
+            </Link>
+          )}
         </header>
       ) : (
         <header className="flex h-14 items-center gap-2 bg-primary-deep px-4 text-white md:hidden">
@@ -67,7 +93,7 @@ export function BuyerShell({ title, backHref = "/marketplace", children }: Reado
       )}
 
       <main className="mx-auto w-full max-w-[1152px] flex-1 px-4 py-4 md:px-8 md:py-6">
-        {title && (
+        {title && desktopTitle && (
           <div className="mb-4 hidden items-center gap-4 md:flex">
             <Link href={backHref} className="flex min-h-11 items-center text-sm font-semibold text-primary">
               ← {t("Back", "ফিরে যান")}

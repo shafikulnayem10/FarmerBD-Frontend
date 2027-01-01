@@ -1,6 +1,5 @@
 export type ProductUnit = "KG" | "MAUND" | "DOZEN" | "PIECE" | "LITER";
 
-
 export interface PublicProduct {
   id: string;
   name: string;
@@ -28,7 +27,6 @@ export interface ProductFarmer {
   verified: boolean;
 }
 
-
 export interface PublicFarmer {
   id: string;
   farmName: string | null;
@@ -46,9 +44,24 @@ export interface PublicFarmer {
   ratingAvg: number | null;
 }
 
-
 export interface Category {
   id: string;
   name: string;
   slug: string;
+}
+
+export interface ProductDetails extends PublicProduct {
+  images: { id: string; url: string; thumbnailUrl: string; isPrimary: boolean }[];
+  /** averagePrice is null when there are fewer than 2 listings */
+  priceComparison: { averagePrice: number | null; listingCount: number };
+}
+
+export interface ProductReview {
+  id: string;
+  rating: number;
+  comment: string | null;
+  reviewer: string;
+  verifiedPurchase: boolean;
+  edited: boolean;
+  createdAt: string;
 }

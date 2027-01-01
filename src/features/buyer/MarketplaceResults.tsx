@@ -19,14 +19,13 @@ async function loadProducts(filters: Filters): Promise<ApiResult<PublicProduct[]
     if (filters[name]) query.set(name, filters[name]);
   }
   if (filters.category) {
-    
+  
     const category = (await getCategories()).find((item) => item.slug === filters.category);
     if (!category) return { data: [] };
     query.set("categoryId", category.id);
   }
   return serverGet<PublicProduct[]>(`/products?${query}`);
 }
-
 
 export async function MarketplaceResults({ filters }: Readonly<{ filters: Filters }>) {
   let result: ApiResult<PublicProduct[]>;
@@ -86,7 +85,9 @@ export async function MarketplaceResults({ filters }: Readonly<{ filters: Filter
           </li>
         ))}
       </ul>
-      {meta && meta.totalPages > 1 && <Pagination filters={filters} meta={meta} />}
+      {meta && meta.totalPages > 1 && (
+        <Pagination meta={meta} link={(page) => marketplaceLink(filters, { page })} />
+      )}
     </div>
   );
 }
