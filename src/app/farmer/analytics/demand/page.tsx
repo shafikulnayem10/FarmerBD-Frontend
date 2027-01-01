@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ErrorState } from "@/components/ErrorState";
-import { Card, Chips, Loading, PAGE, UpgradeCard, BarChart, useDemandLabel, useMonthNames } from "@/features/farmer/AnalyticsParts";
+import { Card, Chips, Loading, PAGE, PremiumLock, BarChart, useDemandLabel, useMonthNames } from "@/features/farmer/AnalyticsParts";
 import type { DemandInsight, SeasonInsight } from "@/features/farmer/analyticsTypes";
 import type { FarmerProduct } from "@/features/farmer/types";
 import { useLanguage } from "@/lib/language";
@@ -50,7 +50,7 @@ export default function FarmerDemandPage() {
   if (demand.code === "PREMIUM_REQUIRED") {
     return (
       <div className={PAGE}>
-        <UpgradeCard />
+        <PremiumLock />
       </div>
     );
   }

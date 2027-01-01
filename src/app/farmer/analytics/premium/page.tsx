@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { buttonClass } from "@/components/Button";
 import { ErrorState } from "@/components/ErrorState";
-import { Card, Chips, Loading, PAGE, UpgradeCard, BarChart, useDemandLabel, useMonthNames } from "@/features/farmer/AnalyticsParts";
+import { Card, Chips, Loading, PAGE, PremiumLock, BarChart, useDemandLabel, useMonthNames } from "@/features/farmer/AnalyticsParts";
 import type { PriceTrend, ProductInsight, Recommendations, SalesInsight } from "@/features/farmer/analyticsTypes";
 import type { FarmerProduct } from "@/features/farmer/types";
 import { useLanguage } from "@/lib/language";
@@ -91,7 +91,7 @@ export default function PremiumAnalyticsPage() {
   if (sales.code === "PREMIUM_REQUIRED") {
     return (
       <div className={PAGE}>
-        <UpgradeCard />
+        <PremiumLock />
       </div>
     );
   }
