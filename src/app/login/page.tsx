@@ -11,6 +11,7 @@ import { loginSchema } from "@/features/auth/schemas";
 import { ApiError } from "@/lib/api";
 import { ROLE_HOME, useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
+import { takeReturnPath } from "@/lib/returnPath";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -27,7 +28,7 @@ export default function LoginPage() {
     setFailure(null);
     try {
       const user = await login(values.email, values.password);
-      router.push(ROLE_HOME[user.role]);
+      router.push(takeReturnPath(user.id) ?? ROLE_HOME[user.role]);
     } catch (caught) {
       setFailure(caught instanceof ApiError ? caught : new ApiError("Login failed. Please try again.", 0));
     }

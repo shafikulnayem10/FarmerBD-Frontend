@@ -1,7 +1,7 @@
 "use client";
 
 
-import { createContext, useContext, useEffect } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { ApiError, onSessionExpired } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import type { AuthUser, Role } from "@/types/api";
@@ -32,6 +32,7 @@ interface AuthContextValue {
   logout: () => Promise<void>;
   
   refresh: () => void;
+  endedFor: string | null;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -55,7 +56,23 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   const { data, isPending, error, refetch } = authClient.useSession();
 
  
-  useEffect(() => onSessionExpired(() => void authClient.signOut()), []);
+  const [endedFor, setEndedFor] = useState<string | null>(null);
+  const lastId = useRef<string | null>(null);
+  const currentId = data?.user.backendId ?? null;
+
+  useEffect(() => {
+    if (currentId) lastId.current = currentId;
+  }, [currentId]);
+
+  useEffect(
+    () =>
+      onSessionExpired(() => {
+        const id = lastId.current;
+        if (id) setEndedFor(id);
+        void authClient.signOut();
+      }),
+    [],
+  );
 
   const user: AuthUser | null = data
     ? {
@@ -70,6 +87,7 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
 
   async function startSession(path: string, body: object) {
     const result = await send<{ user: AuthUser }>(path, body);
+    setEndedFor(null);
     await refetch();
     return result.user;
   }
@@ -84,9 +102,12 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       await send("/change-password/farmerbd", { currentPassword, newPassword });
     },
     logout: async () => {
+      lastId.current = null;
+      setEndedFor(null);
       await authClient.signOut();
     },
     refresh: () => void refetch(),
+    endedFor,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
