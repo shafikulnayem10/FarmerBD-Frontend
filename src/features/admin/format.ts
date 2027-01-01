@@ -12,6 +12,8 @@ export function useFormat() {
   const { lang } = useLanguage();
   const locale = lang === "bn" ? "bn-BD" : "en-IN";
 
+  const digits = (text: string) => (lang === "bn" ? text.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : text);
+  const monthName = (key: string) => MONTHS[lang][Number(key.slice(5, 7)) - 1];
   const number = (value: number | string, decimals = 0) =>
     Number(value).toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: 2 });
 
@@ -19,11 +21,13 @@ export function useFormat() {
     number,
     money: (value: number | string) => `৳ ${number(value, 2)}`,
     /** "2026-12" → "Dec" */
-    month: (key: string) => MONTHS[lang][Number(key.slice(5, 7)) - 1],
+    month: monthName,
     /** "2026-12-01" → "01 Dec 2026" */
-    date: (key: string) => {
-      const digits = (text: string) => (lang === "bn" ? text.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : text);
-      return `${digits(key.slice(8, 10))} ${MONTHS[lang][Number(key.slice(5, 7)) - 1]} ${digits(key.slice(0, 4))}`;
+    date: (key: string) => `${digits(key.slice(8, 10))} ${monthName(key)} ${digits(key.slice(0, 4))}`,
+    /** A moment in Bangladesh time: "23 Dec, 10:12" */
+    dateTime: (at: string) => {
+      const local = new Date(at).toLocaleString("sv-SE", { timeZone: "Asia/Dhaka" }); // "2026-12-23 10:12:00"
+      return `${digits(local.slice(8, 10))} ${monthName(local)}, ${digits(local.slice(11, 16))}`;
     },
   };
 }

@@ -15,6 +15,8 @@ export interface Column<T> {
   label: string;
   width: string;
   cell: (row: T) => ReactNode;
+  /** Never split a word, for names and order numbers. A narrow table then scrolls sideways. */
+  keepWords?: boolean;
 }
 
 interface DataTableProps<T> {
@@ -52,7 +54,7 @@ export function DataTable<T extends { id: string }>({ list, columns, emptyTitle,
     <>
       <div
         aria-busy={list.loading}
-        className={`md:overflow-hidden md:rounded-card md:border md:border-border md:bg-white ${list.loading ? "opacity-60" : ""}`}
+        className={`md:overflow-x-auto md:rounded-card md:border md:border-border md:bg-white ${list.loading ? "opacity-60" : ""}`}
       >
         <table className="block w-full text-left text-sm md:table">
           <thead className="hidden bg-muted-soft md:table-header-group">
@@ -71,7 +73,7 @@ export function DataTable<T extends { id: string }>({ list, columns, emptyTitle,
                 className="flex flex-col gap-1 rounded-card border border-border bg-white p-3.5 md:table-row md:rounded-none md:border-0 md:border-t"
               >
                 {columns.map((column, index) => (
-                  <td key={column.label} className="block [overflow-wrap:anywhere] md:table-cell [&_button]:whitespace-nowrap md:px-3 md:py-2.5">
+                  <td key={column.label} className={`block md:table-cell [&_button]:whitespace-nowrap md:px-3 md:py-2.5 ${column.keepWords ? "break-words" : "[overflow-wrap:anywhere]"}`}>
                     {index > 0 && <span className="mb-1 block text-[11px] text-muted md:hidden">{column.label}</span>}
                     {column.cell(row)}
                   </td>
