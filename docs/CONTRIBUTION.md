@@ -112,7 +112,7 @@ git add src/app/admin
 git commit -m "feat: add admin layout and dashboard" -m "Refs #39"
 ```
 
-Use `Refs #39` while the issue is not finished. Use `Closes #39` only when its whole checklist is done.
+Use `Refs #39` while the issue is not finished. Use `Closes #39` only when its whole checklist is done. See [Refs and Closes](#commit-messages-refs-and-closes).
 
 **Step 6. Push**
 
@@ -134,6 +134,59 @@ Each issue's checklist asks for one teammate review, so use `wip/` for your issu
 Watch the result in the **Actions** tab. A green tick means the checks passed.
 
 **Step 8. After the merge,** go back to Step 1 before you start the next work.
+
+### Commit messages: Refs and Closes
+
+GitHub Actions reads your commit messages. After your branch is merged into `main`, it closes the issues you marked as finished, so you do not close them by hand.
+
+Write the message in two parts. The first `-m` says what you did. The second `-m` names the issue.
+
+```powershell
+git commit -m "feat: what you did" -m "Refs #39"
+```
+
+Start the first part with `feat` (something new), `fix` (a bug), `docs` or `chore`.
+
+| You write | What happens after the merge | When to use it |
+|---|---|---|
+| `Refs #39` | The issue stays **open** | Only a part of the work is done |
+| `Closes #39` | The issue is **closed** | The whole checklist of the issue is done |
+
+**Examples**
+
+```powershell
+# a part of an issue
+git commit -m "feat: add admin layout" -m "Refs #39"
+
+# the last commit of an issue
+git commit -m "feat: add admin dashboard charts" -m "Closes #39"
+
+# a finished bug
+git commit -m "fix: send each role to its own page" -m "Closes #11"
+
+# two finished issues
+git commit -m "feat: add moderation and payment pages" -m "Closes #43, closes #44"
+
+# one issue finished, another one only started
+git commit -m "feat: add user list" -m "Closes #39. Refs #40"
+```
+
+**Be careful**
+
+- These words close an issue: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved`. Capital letters do not matter.
+- Write the word before **every** number. `Closes #43, #44` closes only #43.
+- The Action does not understand the sentence. `This does not close #39` still closes #39, and `fix: #11 part one` closes #11. For unfinished work write `Refs`.
+- Nothing is closed if the checks fail or the merge has a conflict. Fix it and push again.
+- On a `wip/` branch, the issue closes when you merge the pull request on GitHub.
+- Do not close an epic until all of its issues are closed.
+
+**Check your messages before you push:**
+
+```powershell
+git log origin/main..HEAD --pretty=%B
+```
+
+Closed an issue by mistake? Open it on GitHub and choose **Reopen issue**. Forgot to write `Closes`? Open the issue and choose **Close issue**.
 
 ## 5. How to build a page
 
@@ -199,7 +252,7 @@ The `<pre>` line only shows what the API returns. Replace it with the cards and 
 
 For a sidebar and bottom tabs, look at `src/features/farmer/FarmerShell.tsx`. For forms, look at `src/features/farmer/ProfileForm.tsx` and `profileSchema.ts`.
 
-**Already built, so reuse it:** `SiteNavbar`, `SiteFooter`, `LanguageToggle`, `ThemeToggle`, `Logo`, `RequireRole`, `useApi`, `useDebounce`, `useAuth`, `useLanguage`, `useTheme`.
+**Already built, so reuse it:** `Button`, `Input`, `Select`, `Textarea` (`Button.tsx` and `FormFields.tsx` in `src/components`), `SiteNavbar`, `SiteFooter`, `LanguageToggle`, `ThemeToggle`, `Logo`, `RequireRole`, `useApi`, `useDebounce`, `useAuth`, `useLanguage`, `useTheme`.
 
 ## 6. Rules
 
