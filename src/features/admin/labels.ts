@@ -33,6 +33,11 @@ export const REPORT_REASONS: Record<string, { en: string; bn: string }> = {
   OTHER: { en: "Other", bn: "অন্যান্য" },
 };
 
+export const PAYMENT_PURPOSES: Record<string, { en: string; bn: string }> = {
+  ORDER_CHECKOUT: { en: "Order checkout", bn: "অর্ডার চেকআউট" },
+  SUBSCRIPTION: { en: "Subscription", bn: "সাবস্ক্রিপশন" },
+};
+
 /** Every status the admin pages show. */
 export const STATUSES: Record<string, { en: string; bn: string; tone: BadgeTone }> = {
   ACTIVE: { en: "ACTIVE", bn: "চলমান", tone: "primary" },
@@ -64,5 +69,10 @@ export const STATUSES: Record<string, { en: string; bn: string; tone: BadgeTone 
   PAID: { en: "PAID", bn: "পরিশোধিত", tone: "primary" },
   FAILED: { en: "FAILED", bn: "ব্যর্থ", tone: "danger" },
   REFUND_PENDING: { en: "REFUND PENDING", bn: "রিফান্ড বাকি", tone: "warning" },
+  ON_HOLD: { en: "ON HOLD", bn: "আটকে আছে", tone: "warning" },
+  REFUND: { en: "REFUND", bn: "রিফান্ড", tone: "warning" },
+  INITIATED: { en: "INITIATED", bn: "শুরু হয়েছে", tone: "info" },
+  SUCCESS: { en: "SUCCESS", bn: "সফল", tone: "primary" },
+  EXPIRED: { en: "EXPIRED", bn: "মেয়াদ শেষ", tone: "muted" },
   REFUNDED: { en: "REFUNDED", bn: "রিফান্ড হয়েছে", tone: "primary" },
 };

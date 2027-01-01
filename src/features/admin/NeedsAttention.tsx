@@ -106,7 +106,9 @@ export function NeedsAttention() {
     <section className="flex flex-col gap-4">
       <h2 className="text-lg font-semibold">{t("Needs attention", "নজর দরকার")}</h2>
       {content}
-      {refunding && <RecordRefundDialog order={refunding} onClose={() => setRefunding(null)} onDone={refunds.reload} />}
+      {refunding && (
+        <RecordRefundDialog path={`/admin/orders/${refunding.id}/refund`} onClose={() => setRefunding(null)} onDone={refunds.reload} />
+      )}
       {assigning && <AssignTransporterDialog order={assigning} onClose={() => setAssigning(null)} onDone={waiting.reload} />}
     </section>
   );

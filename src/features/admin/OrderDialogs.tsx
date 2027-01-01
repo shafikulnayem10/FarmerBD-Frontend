@@ -77,7 +77,13 @@ export function AssignTransporterDialog({ order, onClose, onDone }: Readonly<Dia
   );
 }
 
-export function RecordRefundDialog({ order, onClose, onDone }: Readonly<DialogProps>) {
+interface RecordRefundDialogProps extends Omit<DialogProps, "order"> {
+  /** The endpoint of the order or payment that was paid back. */
+  path: string;
+}
+
+/** Only writes down a refund that the admin already made at the gateway. */
+export function RecordRefundDialog({ path, onClose, onDone }: Readonly<RecordRefundDialogProps>) {
   const { t } = useLanguage();
   const { busy, error, setError, save } = useSave();
 
@@ -86,7 +92,7 @@ export function RecordRefundDialog({ order, onClose, onDone }: Readonly<DialogPr
     const refundRef = String(new FormData(event.currentTarget).get("refundRef")).trim();
     if (!refundRef) return setError(t("Enter the refund reference.", "রিফান্ড রেফারেন্স লিখুন।"));
     const saved = await save(
-      () => api.post(`/admin/orders/${order.id}/refund`, { refundRef }),
+      () => api.post(path, { refundRef }),
       t("Refund recorded", "রিফান্ড নথিভুক্ত হয়েছে"),
     );
     if (saved) {
