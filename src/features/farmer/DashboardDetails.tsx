@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/Button";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
+import { StatusBadge } from "@/components/StatusBadge";
 import Link from "next/link";
 import { LuPackage } from "react-icons/lu";
 import type { AnalyticsOverview } from "@/features/farmer/dashboardTypes";
@@ -10,6 +11,7 @@ import type { FarmerOrder } from "@/features/farmer/orderTypes";
 import { UNITS } from "@/features/farmer/ProductCard";
 import type { FarmerProduct } from "@/features/farmer/types";
 import { useLanguage } from "@/lib/language";
+import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
 
 const CARD = "rounded-card border border-border bg-white p-4";
@@ -67,7 +69,7 @@ export function AtAGlance({ overview }: Readonly<{ overview: AnalyticsOverview }
     { label: t("Orders, 30 days", "৩০ দিনের অর্ডার"), value: overview.sales.orders },
     {
       label: t("Average order", "গড় অর্ডার"),
-      value: `৳ ${overview.sales.averageOrderValue.toLocaleString("en-IN")}`,
+      value: formatMoney(overview.sales.averageOrderValue, { whole: true }),
     },
   ];
 
@@ -137,12 +139,10 @@ export function PendingOrders({ orders, loading, error, onRetry }: Readonly<Pend
                   </span>
                   <span className="block text-xs text-muted">
                     {first && `${first.productName} ${first.quantity} ${t(UNITS[first.unit].en, UNITS[first.unit].bn)}`}
-                    {others.length > 0 && ` +${others.length}`} · ৳ {order.subtotal.toFixed(2)}
+                    {others.length > 0 && ` +${others.length}`} · {formatMoney(order.subtotal)}
                   </span>
                 </span>
-                <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-semibold ${status.style}`}>
-                  {t(status.en, status.bn)}
-                </span>
+                <StatusBadge tone={status.tone}>{t(status.en, status.bn)}</StatusBadge>
               </Link>
             </li>
           );
