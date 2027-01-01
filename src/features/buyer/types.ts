@@ -132,3 +132,29 @@ export interface Cart {
   grandTotal: number | null;
   unavailableCount: number;
 }
+
+export type OrderStatus =
+  | "PAYMENT_PENDING"
+  | "PENDING"
+  | "ACCEPTED"
+  | "PREPARING"
+  | "READY_FOR_PICKUP"
+  | "IN_TRANSIT"
+  | "DELIVERED"
+  | "COMPLETED"
+  | "CANCELLED"
+  | "REJECTED";
+
+export interface BuyerOrder {
+  id: string;
+  orderNumber: string;
+  status: OrderStatus;
+  farmName: string | null;
+  totalAmount: number;
+}
+
+/** One checkout makes one order for every farmer. */
+export interface CheckoutResult {
+  checkoutGroup: { id: string; groupNumber: string };
+  orders: BuyerOrder[];
+}

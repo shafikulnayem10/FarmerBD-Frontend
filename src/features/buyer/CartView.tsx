@@ -2,34 +2,24 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LuShoppingCart, LuTriangleAlert } from "react-icons/lu";
+import { LuShoppingCart } from "react-icons/lu";
 import { Button, buttonClass } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
-import { Select } from "@/components/FormFields";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { showToast } from "@/components/Toast";
 import { errorText } from "@/features/buyer/accountSchema";
+import { AddressSelect } from "@/features/buyer/AddressSelect";
 import { BuyerShell } from "@/features/buyer/BuyerShell";
 import { CartItemRow } from "@/features/buyer/CartItemRow";
-import { formatMoney } from "@/features/buyer/format";
+import { DeliveryFeeError, MoneyLine } from "@/features/buyer/MoneyLine";
 import type { Cart, DeliveryAddress } from "@/features/buyer/types";
 import { api, ApiError, type ApiResult } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
 
 const CARD = "rounded-card border border-border bg-white p-3";
-
-/** One line with a label on the left and money on the right. "—" when it is not known. */
-function MoneyLine({ label, amount, strong = false }: Readonly<{ label: string; amount: number | null; strong?: boolean }>) {
-  return (
-    <p className={`flex justify-between gap-3 ${strong ? "font-semibold" : "text-sm"}`}>
-      <span className={strong ? "" : "text-muted"}>{label}</span>
-      <span className={strong ? "font-bold" : "font-medium"}>{amount === null ? "—" : formatMoney(amount)}</span>
-    </p>
-  );
-}
 
 export function CartView() {
   const { t } = useLanguage();
@@ -100,34 +90,15 @@ export function CartView() {
       );
     }
 
-    const addressField = addresses.error ? (
-      <p role="alert" className="text-sm text-danger">
-        {t("Could not load your addresses.", "আপনার ঠিকানা আনা যায়নি।")}{" "}
-        <button type="button" onClick={addresses.reload} className="min-h-11 font-semibold underline">
-          {t("Retry", "আবার চেষ্টা করুন")}
-        </button>
-      </p>
-    ) : addresses.data?.length === 0 ? (
-      <div className="flex flex-col gap-2 text-sm">
-        <p>{t("Add a delivery address to see the delivery fee.", "ডেলিভারি ফি দেখতে একটি ঠিকানা যোগ করুন।")}</p>
-        <Link href="/account/addresses/new?from=cart" className={buttonClass({ variant: "secondary" })}>
-          {t("Add address", "ঠিকানা যোগ করুন")}
-        </Link>
-      </div>
-    ) : (
-      <Select
+    const addressField = (
+      <AddressSelect
         label={t("Deliver to", "ডেলিভারির ঠিকানা")}
+        addresses={addresses}
         value={addressId || (cart.addressId ?? "")}
-        disabled={busy || !addresses.data}
-        onChange={(event) => setAddressId(event.target.value)}
-      >
-        {!addresses.data && <option value={cart.addressId ?? ""}>{t("Loading...", "লোড হচ্ছে...")}</option>}
-        {addresses.data?.map((address) => (
-          <option key={address.id} value={address.id}>
-            {address.label} — {address.upazila}, {address.district}
-          </option>
-        ))}
-      </Select>
+        disabled={busy}
+        onChange={setAddressId}
+        thisPage="/cart"
+      />
     );
 
     const ready = cart.unavailableCount === 0 && cart.grandTotal !== null && !busy;
@@ -172,15 +143,7 @@ export function CartView() {
                     <MoneyLine label={t("Group total", "গ্রুপ মোট")} amount={group.subtotal + group.deliveryFee} strong />
                   </>
                 )}
-                {group.deliveryMessage && (
-                  <p role="alert" className="flex gap-2 rounded-control bg-danger-soft p-3 text-sm font-medium">
-                    <LuTriangleAlert className="mt-0.5 h-[18px] w-[18px] shrink-0 text-danger" aria-hidden />
-                    {t(
-                      "Delivery fee can’t be calculated right now. Please try again later.",
-                      "এখন ডেলিভারি ফি হিসাব করা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
-                    )}
-                  </p>
-                )}
+                {group.deliveryMessage && <DeliveryFeeError />}
               </li>
             ))}
           </ul>
