@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -70,19 +72,16 @@ export default function ProductPhotosPage() {
     setRemoving(null);
   }
 
-  if (loadError) {
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{loadError}</p>
-        <button type="button" onClick={reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-      </div>
-    );
-  }
+  if (loadError) return <ErrorState message={loadError} onRetry={reload} />;
 
   if (!images) {
-    return <p role="status" className="text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>;
+    return (
+      <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")} className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-2 md:grid-cols-3">
+        {[1, 2].map((tile) => (
+          <Skeleton key={tile} className="aspect-square" />
+        ))}
+      </SkeletonGroup>
+    );
   }
 
   return (

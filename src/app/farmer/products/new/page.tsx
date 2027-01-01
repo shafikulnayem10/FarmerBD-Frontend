@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { useRouter } from "next/navigation";
 import { ProductForm, setPendingNotice } from "@/features/farmer/ProductForm";
 import type { Category, ProductValues } from "@/features/farmer/productSchema";
@@ -33,19 +35,16 @@ export default function NewProductPage() {
     router.replace(`/farmer/products/${id}`);
   }
 
-  if (error) {
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{error}</p>
-        <button type="button" onClick={reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-      </div>
-    );
-  }
+  if (error) return <ErrorState message={error} onRetry={reload} />;
 
   if (!categories) {
-    return <p role="status" className="text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>;
+    return (
+      <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")} className="mx-auto flex w-full max-w-2xl flex-col gap-3">
+        {[1, 2, 3, 4, 5].map((row) => (
+          <Skeleton key={row} className="h-12" />
+        ))}
+      </SkeletonGroup>
+    );
   }
 
   return <ProductForm categories={categories} onSave={save} />;
