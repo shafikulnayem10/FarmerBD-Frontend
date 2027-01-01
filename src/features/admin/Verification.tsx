@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { LuSearchX } from "react-icons/lu";
-import { Button, buttonClass } from "@/components/Button";
+import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Textarea } from "@/components/FormFields";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { showToast } from "@/components/Toast";
 import type { VerificationStatus } from "@/features/admin/accountTypes";
+import { BackLink } from "@/features/admin/BackLink";
 import { CodeBadge } from "@/features/admin/CodeBadge";
 import { ReasonDialog } from "@/features/admin/ReasonDialog";
 import { useSave } from "@/features/admin/useSave";
@@ -121,9 +121,7 @@ export function VerificationDetail({ kind, result, backHref, backLabel, name, ro
 
   return (
     <>
-      <div>
-        <Link href={backHref} className={buttonClass({ variant: "ghost", size: "small" })}>← {backLabel}</Link>
-      </div>
+      <BackLink href={backHref} label={backLabel} />
       {error && <ErrorState message={error} onRetry={reload} />}
       {loading && (
         <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")}>
