@@ -5,6 +5,7 @@ import { LuPackage, LuSearch } from "react-icons/lu";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
+import { Pagination } from "@/components/Pagination";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import type { FarmerOrder, OrderStatus } from "@/features/farmer/orderTypes";
 import { ORDER_STATUS, OrderCard } from "@/features/farmer/OrderCard";
@@ -13,7 +14,6 @@ import { useApi } from "@/lib/useApi";
 
 const PAGE_SIZE = 10;
 const FILTERS = ["", ...(Object.keys(ORDER_STATUS) as OrderStatus[])] as const;
-const PAGE_BUTTON = "min-h-11 rounded-control border border-border bg-white px-4 disabled:opacity-50";
 
 export default function FarmerOrdersPage() {
   const { t } = useLanguage();
@@ -30,7 +30,7 @@ export default function FarmerOrdersPage() {
       <div
         role="group"
         aria-label={t("Filter by status", "অবস্থা অনুযায়ী দেখুন")}
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 -mt-1 md:mx-0 md:flex-wrap md:px-0"
       >
         {FILTERS.map((value) => (
           <button
@@ -41,7 +41,7 @@ export default function FarmerOrdersPage() {
               setStatus(value);
               setPage(1);
             }}
-            className={`min-h-9 shrink-0 rounded-full border px-3 text-sm ${
+            className={`relative min-h-9 shrink-0 rounded-full border px-3 text-sm after:absolute after:-inset-x-[3px] after:-inset-y-[5px] ${
               status === value ? "border-primary bg-primary font-semibold text-white" : "border-border bg-white"
             }`}
           >
@@ -91,19 +91,7 @@ export default function FarmerOrdersPage() {
         </ul>
       )}
 
-      {!error && meta && meta.totalPages > 1 && (
-        <nav aria-label={t("Pages", "পাতা")} className="flex items-center justify-center gap-4 text-sm">
-          <button type="button" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)} className={PAGE_BUTTON}>
-            {t("Previous", "আগের")}
-          </button>
-          <span>
-            {t("Page", "পাতা")} {page} / {meta.totalPages}
-          </span>
-          <button type="button" disabled={page >= meta.totalPages || loading} onClick={() => setPage(page + 1)} className={PAGE_BUTTON}>
-            {t("Next", "পরের")}
-          </button>
-        </nav>
-      )}
+      {!error && <Pagination meta={meta} page={page} disabled={loading} onChange={setPage} />}
     </div>
   );
 }

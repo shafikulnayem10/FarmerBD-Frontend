@@ -6,6 +6,7 @@ import { LuLeaf, LuPlus, LuSearch } from "react-icons/lu";
 import { Button, buttonClass } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
+import { Pagination } from "@/components/Pagination";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { PRODUCT_STATUS, ProductCard } from "@/features/farmer/ProductCard";
 import type { FarmerProduct, ProductStatus } from "@/features/farmer/types";
@@ -83,7 +84,7 @@ export default function FarmerProductsPage() {
               setStatus(value);
               setPage(1);
             }}
-            className={`min-h-9 rounded-full border px-3 text-sm ${
+            className={`relative min-h-9 rounded-full border px-3 text-sm after:absolute after:-inset-x-[3px] after:-inset-y-[5px] ${
               status === value ? "border-primary bg-primary font-semibold text-white" : "border-border bg-white"
             }`}
           >
@@ -121,29 +122,7 @@ export default function FarmerProductsPage() {
         </ul>
       )}
 
-      {!error && meta && meta.totalPages > 1 && (
-        <nav aria-label={t("Pages", "পাতা")} className="flex items-center justify-center gap-4 text-sm">
-          <button
-            type="button"
-            disabled={page <= 1 || loading}
-            onClick={() => setPage(page - 1)}
-            className="min-h-11 rounded-control border border-border bg-white px-4 disabled:opacity-50"
-          >
-            {t("Previous", "আগের")}
-          </button>
-          <span>
-            {t("Page", "পাতা")} {page} / {meta.totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={page >= meta.totalPages || loading}
-            onClick={() => setPage(page + 1)}
-            className="min-h-11 rounded-control border border-border bg-white px-4 disabled:opacity-50"
-          >
-            {t("Next", "পরের")}
-          </button>
-        </nav>
-      )}
+      {!error && <Pagination meta={meta} page={page} disabled={loading} onChange={setPage} />}
 
       {/* Stays at the bottom; on a phone it sits above the tabs */}
       <div className="sticky bottom-16 -mx-4 mt-auto border-t border-border bg-white p-3 md:bottom-4 md:mx-0 md:rounded-card md:border">

@@ -9,7 +9,7 @@ const VARIANTS = {
 
 const SIZES = {
   medium: "min-h-11 px-4 text-base",
-  small: "relative min-h-8 px-3 text-sm after:absolute after:inset-x-0 after:-inset-y-1.5",
+  small: "relative min-h-8 px-3 text-sm after:absolute after:inset-x-0 after:-inset-y-[7px]",
 };
 
 interface ButtonStyle {

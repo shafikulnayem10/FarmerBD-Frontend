@@ -3,13 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { LuImage } from "react-icons/lu";
+import { ImageUploader } from "@/components/ImageUploader";
 import type { FarmerProfile } from "@/features/farmer/types";
 import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
-
-
-const TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_BYTES = 2 * 1024 * 1024;
 
 interface ProfilePhotoProps {
   url: string | null;
@@ -21,21 +18,7 @@ export function ProfilePhoto({ url, onSaved }: Readonly<ProfilePhotoProps>) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
-  async function upload(event: React.ChangeEvent<HTMLInputElement>) {
-    const input = event.target;
-    const file = input.files?.[0];
-    input.value = ""; 
-    if (!file) return;
-
-    if (!TYPES.includes(file.type)) {
-      setError(t("Choose a JPEG, PNG or WebP image", "JPEG, PNG বা WebP ছবি দিন"));
-      return;
-    }
-    if (file.size > MAX_BYTES) {
-      setError(t("The image must be 2 MB or smaller", "ছবি ২ MB এর মধ্যে হতে হবে"));
-      return;
-    }
-
+  async function upload(file: File) {
     const form = new FormData();
     form.append("image", file);
     setError("");
@@ -60,10 +43,7 @@ export function ProfilePhoto({ url, onSaved }: Readonly<ProfilePhotoProps>) {
         )}
       </span>
       <div className="flex flex-col items-start gap-2">
-        <label className="flex min-h-9 cursor-pointer items-center rounded-control border border-primary bg-white px-3 text-sm font-semibold text-primary focus-within:ring-2 focus-within:ring-primary">
-          {uploading ? t("Uploading...", "আপলোড হচ্ছে...") : t("Upload photo", "ছবি আপলোড")}
-          <input type="file" accept={TYPES.join(",")} onChange={upload} disabled={uploading} className="sr-only" />
-        </label>
+        <ImageUploader uploading={uploading} onSelect={upload} onInvalid={setError} />
         <span className="text-xs text-muted">{t("JPEG, PNG or WebP, max 2 MB", "JPEG, PNG বা WebP, সর্বোচ্চ ২ MB")}</span>
         {error && <span role="alert" className="text-sm text-danger">{error}</span>}
       </div>

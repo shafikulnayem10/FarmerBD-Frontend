@@ -3,7 +3,6 @@
 import { Bar, BarChart, Cell, LabelList, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import type { TopProduct } from "@/features/farmer/dashboardTypes";
 import { useLanguage } from "@/lib/language";
-import { useTheme } from "@/lib/theme";
 
 // The API returns at most this many top products.
 const TOP_LIMIT = 5;
@@ -20,14 +19,13 @@ export default function DashboardCharts({
   totalRevenue,
 }: Readonly<{ products: TopProduct[]; totalRevenue: number }>) {
   const { t } = useLanguage();
-  const { theme } = useTheme();
 
   const colors = [
     "var(--color-primary)",
     "var(--color-sun)",
     "var(--color-info)",
-    "#8f540a",
-    theme === "dark" ? "#8fd15f" : "#1a3a0c",
+    "var(--chart-4)",
+    "var(--chart-5)",
   ];
   const empty = (
     <p className="py-10 text-center text-sm text-muted">

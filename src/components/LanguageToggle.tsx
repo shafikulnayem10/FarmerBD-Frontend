@@ -26,7 +26,7 @@ export function LanguageToggle() {
             type="button"
             onClick={() => setLang(option.value)}
             aria-pressed={lang === option.value}
-            className={`rounded-full px-2 py-1 font-semibold sm:px-3 ${
+            className={`relative min-w-11 rounded-full px-2 py-1 font-semibold after:absolute after:inset-x-0 after:-inset-y-2 sm:px-3 ${
               lang === option.value ? "bg-primary text-white" : "text-muted"
             }`}
           >

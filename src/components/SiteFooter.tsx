@@ -40,7 +40,7 @@ export function SiteFooter() {
             <ul className="flex gap-5 md:flex-col md:gap-2">
               {links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-white/85 hover:underline">
+                  <Link href={link.href} className="relative inline-block text-white/85 after:absolute after:-inset-x-2 after:-inset-y-3 hover:underline md:after:-inset-y-1">
                     {link.label}
                   </Link>
                 </li>
