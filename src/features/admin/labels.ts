@@ -38,6 +38,17 @@ export const PAYMENT_PURPOSES: Record<string, { en: string; bn: string }> = {
   SUBSCRIPTION: { en: "Subscription", bn: "সাবস্ক্রিপশন" },
 };
 
+export const SUBSCRIPTION_SOURCES: Record<string, { en: string; bn: string }> = {
+  PAYMENT: { en: "Payment", bn: "পেমেন্ট" },
+  ADMIN_GRANT: { en: "Admin grant", bn: "অ্যাডমিন অনুদান" },
+};
+
+export const STOCK_REASONS: Record<string, { en: string; bn: string }> = {
+  ORDER_RESERVED: { en: "Order", bn: "অর্ডার" },
+  ORDER_RESTORED: { en: "Order cancelled", bn: "অর্ডার বাতিল" },
+  MANUAL_UPDATE: { en: "Farmer update", bn: "কৃষকের হালনাগাদ" },
+};
+
 /** Every status the admin pages show. */
 export const STATUSES: Record<string, { en: string; bn: string; tone: BadgeTone }> = {
   ACTIVE: { en: "ACTIVE", bn: "চলমান", tone: "primary" },
@@ -74,5 +85,7 @@ export const STATUSES: Record<string, { en: string; bn: string; tone: BadgeTone 
   INITIATED: { en: "INITIATED", bn: "শুরু হয়েছে", tone: "info" },
   SUCCESS: { en: "SUCCESS", bn: "সফল", tone: "primary" },
   EXPIRED: { en: "EXPIRED", bn: "মেয়াদ শেষ", tone: "muted" },
+  PENDING_PAYMENT: { en: "PENDING", bn: "অপেক্ষমাণ", tone: "warning" },
+  PAYMENT_FAILED: { en: "FAILED", bn: "ব্যর্থ", tone: "danger" },
   REFUNDED: { en: "REFUNDED", bn: "রিফান্ড হয়েছে", tone: "primary" },
 };

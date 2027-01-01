@@ -21,9 +21,18 @@ export function useFormat() {
   const number = (value: number | string, decimals = 0) =>
     Number(value).toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: 2 });
 
+  const moneyShort = (value: number | string) => {
+    const amount = Number(value);
+    if (amount < 1e5) return `৳ ${number(amount)}`;
+    const [size, name] = amount < 1e7 ? [1e5, lang === "bn" ? "লক্ষ" : "lakh"] : [1e7, lang === "bn" ? "কোটি" : "crore"];
+    return `৳ ${(amount / size).toLocaleString(locale, { maximumFractionDigits: 1 })} ${name}`;
+  };
+
   return {
     number,
     money: (value: number | string) => `৳ ${number(value, 2)}`,
+    /** Large sums in short: "৳ 18.4 lakh" */
+    moneyShort,
     /** "2026-12" → "Dec" */
     month: monthName,
     /** "2026-12-01" → "01 Dec 2026" */
