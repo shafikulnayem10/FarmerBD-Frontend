@@ -5,7 +5,7 @@ import { T } from "@/features/buyer/T";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ["orders", "saved"].map((buyerPage) => ({ buyerPage }));
+  return ["saved"].map((buyerPage) => ({ buyerPage }));
 }
 
 export default function BuyerComingSoonPage() {

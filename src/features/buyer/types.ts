@@ -145,12 +145,47 @@ export type OrderStatus =
   | "CANCELLED"
   | "REJECTED";
 
+export type OrderPaymentStatus = "UNPAID" | "PENDING" | "PAID" | "FAILED" | "REFUND_PENDING" | "REFUNDED";
+
+/** GET /orders/:id, and one item of GET /buyers/me/orders */
 export interface BuyerOrder {
   id: string;
   orderNumber: string;
   status: OrderStatus;
   farmName: string | null;
+  deliveryFee: number;
+  deliveryDistanceKm: number | null;
   totalAmount: number;
+  paymentMethod: "CASH_ON_DELIVERY" | "STRIPE" | "SSLCOMMERZ";
+  paymentStatus: OrderPaymentStatus;
+  rejectionReason: string | null;
+  cancellationReason: string | null;
+  items: {
+    id: string;
+    productId: string;
+    productName: string;
+    unit: ProductUnit;
+    unitPrice: number;
+    quantity: number;
+    lineTotal: number;
+  }[];
+  /** The newest delivery. null until a transporter is assigned. */
+  delivery: {
+    status: "ASSIGNED" | "PICKED_UP" | "IN_TRANSIT" | "DELIVERED" | "FAILED";
+    transporterName: string | null;
+    vehicleType: string | null;
+    assignedAt: string;
+    pickedUpAt: string | null;
+    deliveredAt: string | null;
+  } | null;
+  createdAt: string;
+}
+
+/** One item of GET /orders/:id/timeline */
+export interface OrderEvent {
+  toStatus: OrderStatus;
+  reason: string | null;
+  at: string;
 }
 
 /** One checkout makes one order for every farmer. */
