@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { LuPackage, LuSearch } from "react-icons/lu";
+import { Button } from "@/components/Button";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import type { FarmerOrder, OrderStatus } from "@/features/farmer/orderTypes";
 import { ORDER_STATUS, OrderCard } from "@/features/farmer/OrderCard";
 import { useLanguage } from "@/lib/language";
@@ -46,23 +51,36 @@ export default function FarmerOrdersPage() {
       </div>
 
       {error ? (
-        <div className="flex flex-col items-start gap-3">
-          <p role="alert" className="text-danger">{error}</p>
-          <button type="button" onClick={reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-            {t("Try again", "আবার চেষ্টা করুন")}
-          </button>
-        </div>
+        <ErrorState message={error} onRetry={reload} />
       ) : !orders || (loading && orders.length === 0) ? (
-        <div role="status" className="flex animate-pulse flex-col gap-3">
-          <span className="sr-only">{t("Loading orders...", "অর্ডার লোড হচ্ছে...")}</span>
+        <SkeletonGroup label={t("Loading orders...", "অর্ডার লোড হচ্ছে...")}>
           {[1, 2, 3, 4].map((row) => (
-            <div key={row} className="h-20 rounded-card bg-border" />
+            <Skeleton key={row} className="h-20" />
           ))}
-        </div>
+        </SkeletonGroup>
+      ) : orders.length === 0 && status ? (
+        <EmptyState
+          icon={<LuSearch aria-hidden />}
+          title={t("No orders match", "কোনো অর্ডার মেলেনি")}
+          message={t("There are no orders with this status.", "এই অবস্থার কোনো অর্ডার নেই।")}
+          action={
+            <Button
+              className="min-w-45"
+              onClick={() => {
+                setStatus("");
+                setPage(1);
+              }}
+            >
+              {t("Show all orders", "সব অর্ডার দেখুন")}
+            </Button>
+          }
+        />
       ) : orders.length === 0 ? (
-        <p className="py-8 text-center text-muted">
-          {status ? t("No orders with this status.", "এই অবস্থার কোনো অর্ডার নেই।") : t("No orders yet.", "এখনো কোনো অর্ডার নেই।")}
-        </p>
+        <EmptyState
+          icon={<LuPackage aria-hidden />}
+          title={t("No orders yet", "এখনো কোনো অর্ডার নেই")}
+          message={t("Orders from buyers will show up here.", "ক্রেতাদের অর্ডার এখানে দেখা যাবে।")}
+        />
       ) : (
         <ul className={`flex flex-col gap-3 ${loading ? "opacity-60" : ""}`}>
           {orders.map((order) => (
