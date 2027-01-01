@@ -1,5 +1,7 @@
 import type { ProductUnit } from "@/features/buyer/types";
 
+export { formatMoney } from "@/lib/money";
+
 export const UNIT_LABELS: Record<ProductUnit, { en: string; bn: string }> = {
   KG: { en: "KG", bn: "কেজি" },
   MAUND: { en: "Maund", bn: "মণ" },
@@ -8,11 +10,7 @@ export const UNIT_LABELS: Record<ProductUnit, { en: string; bn: string }> = {
   LITER: { en: "Liter", bn: "লিটার" },
 };
 
-export function formatMoney(amount: number) {
-  return `৳ ${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
-
+// The backend has English category names only.
 const CATEGORY_BN: Record<string, string> = {
   "rice-and-grains": "চাল ও শস্য",
   vegetables: "সবজি",
@@ -29,7 +27,7 @@ export function categoryNameBn(category: { name: string; slug: string }) {
   return CATEGORY_BN[category.slug] ?? category.name;
 }
 
-
+/** 1250.5 becomes "1,250.5" */
 export function formatQuantity(quantity: number) {
   return quantity.toLocaleString("en-US", { maximumFractionDigits: 3 });
 }
@@ -39,7 +37,7 @@ const MONTHS = {
   bn: ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"],
 };
 
-
+/** Always Bangladesh time, so the server and the browser show the same day. */
 export function formatDate(value: string, lang: "en" | "bn") {
   const date = new Date(new Date(value).getTime() + 6 * 60 * 60 * 1000);
   return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]} ${date.getUTCFullYear()}`;

@@ -90,3 +90,45 @@ export interface DeliveryAddress {
   addressLine: string;
   isDefault: boolean;
 }
+
+export type UnavailableReason = "NO_LONGER_AVAILABLE" | "OUT_OF_STOCK" | "BELOW_MIN_ORDER" | "INSUFFICIENT_STOCK";
+
+export interface CartItem {
+  id: string;
+  productId: string;
+  name: string;
+  unit: ProductUnit;
+  pricePerUnit: number;
+  quantity: number;
+  lineTotal: number;
+  minOrderQuantity: number;
+  availableQuantity: number;
+  isAvailable: boolean;
+  unavailableReason: UnavailableReason | null;
+}
+
+/** Items of one farmer. Every farmer has an own delivery fee. */
+export interface CartGroup {
+  farmerId: string;
+  farmName: string | null;
+  farmerDistrict: string | null;
+  items: CartItem[];
+  subtotal: number;
+  deliveryFee: number | null;
+  deliveryDistanceKm: number | null;
+  /** Filled when the fee could not be calculated */
+  deliveryErrorCode: string | null;
+  deliveryMessage: string | null;
+}
+
+/** GET /cart, and the answer of every cart change */
+export interface Cart {
+  id: string;
+  addressId: string | null;
+  groups: CartGroup[];
+  itemsTotal: number;
+  /** null when a delivery fee is not known */
+  deliveryTotal: number | null;
+  grandTotal: number | null;
+  unavailableCount: number;
+}

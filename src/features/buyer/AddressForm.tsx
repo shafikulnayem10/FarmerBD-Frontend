@@ -13,8 +13,14 @@ import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { BD_LOCATIONS } from "@/lib/locations";
 
+interface AddressFormProps {
+  address?: DeliveryAddress;
+  /** The page to open after saving. */
+  nextPage: string;
+}
+
 /** Adds a new address, or changes the given one. */
-export function AddressForm({ address }: Readonly<{ address?: DeliveryAddress }>) {
+export function AddressForm({ address, nextPage }: Readonly<AddressFormProps>) {
   const { t } = useLanguage();
   const router = useRouter();
   const {
@@ -46,7 +52,7 @@ export function AddressForm({ address }: Readonly<{ address?: DeliveryAddress }>
       if (address) await api.patch(`/buyers/me/addresses/${address.id}`, values);
       else await api.post("/buyers/me/addresses", values);
       showToast({ title: t("Address saved", "ঠিকানা সেভ হয়েছে") });
-      router.push("/account/profile");
+      router.push(nextPage);
     } catch (reason) {
       setError("root", { message: errorText(reason, t) });
     }

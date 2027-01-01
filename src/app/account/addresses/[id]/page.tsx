@@ -1,7 +1,7 @@
 "use client";
 
 // /account/addresses/new adds an address. /account/addresses/<id> changes one.
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { AddressForm } from "@/features/buyer/AddressForm";
@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
 
 /** The backend has no "get one address", so the address is taken from the list. */
-function EditAddress({ id }: Readonly<{ id: string }>) {
+function EditAddress({ id, nextPage }: Readonly<{ id: string; nextPage: string }>) {
   const { t } = useLanguage();
   const { data: addresses, loading, error, reload } = useApi<DeliveryAddress[]>("/buyers/me/addresses");
 
@@ -29,17 +29,19 @@ function EditAddress({ id }: Readonly<{ id: string }>) {
 
   const address = addresses?.find((item) => item.id === id);
   if (!address) return <NotFoundMessage title={{ en: "Address not found", bn: "ঠিকানাটি পাওয়া যায়নি" }} />;
-  return <AddressForm address={address} />;
+  return <AddressForm address={address} nextPage={nextPage} />;
 }
 
 export default function AddressPage() {
   const { id } = useParams<{ id: string }>();
   const isNew = id === "new";
+  // A buyer who came from the cart goes back to the cart.
+  const nextPage = useSearchParams().get("from") === "cart" ? "/cart" : "/account/profile";
   const title = isNew ? { en: "Add address", bn: "ঠিকানা যোগ করুন" } : { en: "Edit address", bn: "ঠিকানা সম্পাদনা" };
 
   return (
-    <BuyerShell title={title} backHref="/account/profile">
-      {isNew ? <AddressForm /> : <EditAddress id={id} />}
+    <BuyerShell title={title} backHref={nextPage}>
+      {isNew ? <AddressForm nextPage={nextPage} /> : <EditAddress id={id} nextPage={nextPage} />}
     </BuyerShell>
   );
 }

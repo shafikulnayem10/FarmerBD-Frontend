@@ -21,7 +21,13 @@ export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>)
     { href: "/", label: t("Home", "হোম") },
     { href: "/marketplace", label: t("Marketplace", "মার্কেটপ্লেস") },
   ];
-  if (user && user.role !== "BUYER") {
+  if (user?.role === "BUYER") {
+    links.push(
+      { href: "/cart", label: t("Cart", "কার্ট") },
+      { href: "/orders", label: t("Orders", "অর্ডার") },
+      { href: "/saved", label: t("Saved", "সেভ করা") },
+    );
+  } else if (user) {
     links.push({ href: ROLE_HOME[user.role], label: t("Dashboard", "ড্যাশবোর্ড") });
   }
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
@@ -42,7 +48,7 @@ export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>)
               key={link.href}
               href={link.href}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`rounded-full px-3 py-1.5 text-sm font-semibold lg:px-4 ${
+              className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-semibold lg:px-4 lg:text-sm ${
                 isActive(link.href) ? "bg-primary text-white" : "hover:bg-primary-soft"
               }`}
             >
