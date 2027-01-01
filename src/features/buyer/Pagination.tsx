@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { marketplaceLink, type Filters } from "@/features/buyer/filters";
 import { T } from "@/features/buyer/T";
 import type { PageMeta } from "@/types/api";
 
 const BUTTON = "flex min-h-[34px] items-center justify-center rounded-control border px-3 font-semibold";
 const NORMAL = `${BUTTON} border-border bg-white text-primary-deep hover:bg-primary-soft`;
-
 
 function pageNumbers(page: number, total: number) {
   const pages: number[] = [];
@@ -31,9 +29,14 @@ function Step({ href, en, bn }: Readonly<{ href: string | null; en: string; bn: 
   );
 }
 
-export function Pagination({ filters, meta }: Readonly<{ filters: Filters; meta: PageMeta }>) {
+interface PaginationProps {
+  meta: PageMeta;
+ 
+  link: (page: number) => string;
+}
+
+export function Pagination({ meta, link }: Readonly<PaginationProps>) {
   const { page, limit, total, totalPages } = meta;
-  const link = (number: number) => marketplaceLink(filters, { page: number });
   const from = (page - 1) * limit + 1;
   const to = Math.min(page * limit, total);
 

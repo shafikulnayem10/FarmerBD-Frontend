@@ -28,3 +28,19 @@ const CATEGORY_BN: Record<string, string> = {
 export function categoryNameBn(category: { name: string; slug: string }) {
   return CATEGORY_BN[category.slug] ?? category.name;
 }
+
+
+export function formatQuantity(quantity: number) {
+  return quantity.toLocaleString("en-US", { maximumFractionDigits: 3 });
+}
+
+const MONTHS = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  bn: ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"],
+};
+
+
+export function formatDate(value: string, lang: "en" | "bn") {
+  const date = new Date(new Date(value).getTime() + 6 * 60 * 60 * 1000);
+  return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
