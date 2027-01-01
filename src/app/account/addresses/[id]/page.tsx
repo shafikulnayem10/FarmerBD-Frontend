@@ -35,8 +35,9 @@ function EditAddress({ id, nextPage }: Readonly<{ id: string; nextPage: string }
 export default function AddressPage() {
   const { id } = useParams<{ id: string }>();
   const isNew = id === "new";
-  // A buyer who came from the cart goes back to the cart.
-  const nextPage = useSearchParams().get("from") === "cart" ? "/cart" : "/account/profile";
+  // For example ?next=/cart: go back there after saving. Only pages of this site.
+  const next = useSearchParams().get("next");
+  const nextPage = next && /^\/[^/\\]/.test(next) ? next : "/account/profile";
   const title = isNew ? { en: "Add address", bn: "ঠিকানা যোগ করুন" } : { en: "Edit address", bn: "ঠিকানা সম্পাদনা" };
 
   return (

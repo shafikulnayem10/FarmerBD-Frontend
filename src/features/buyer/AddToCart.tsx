@@ -16,7 +16,7 @@ type Product = Pick<ProductDetails, "id" | "name" | "unit" | "minOrderQuantity" 
 const STEP_BUTTON =
   "relative flex h-9 w-9 items-center justify-center rounded-control border border-border bg-white text-lg font-semibold text-primary after:absolute after:-inset-1 disabled:text-muted md:hidden";
 
-/** Quantity and the Add to cart button. */
+/** Quantity, Add to cart and Buy now. */
 export function AddToCart({ product }: Readonly<{ product: Product }>) {
   const { t } = useLanguage();
   const { status, user } = useAuth();
@@ -28,6 +28,7 @@ export function AddToCart({ product }: Readonly<{ product: Product }>) {
   const { minOrderQuantity: min, availableQuantity: max } = product;
   const unit = t(UNIT_LABELS[product.unit].en, UNIT_LABELS[product.unit].bn);
   const inStock = product.status === "ACTIVE";
+  const off = !inStock || status === "loading";
 
   function change(step: number) {
     const next = Math.min(max, Math.max(min, (Number(text) || 0) + step));
@@ -35,23 +36,41 @@ export function AddToCart({ product }: Readonly<{ product: Product }>) {
     setError("");
   }
 
+  /** Returns the quantity when this buyer can order it. Shows the problem when not. */
+  function checkOrder() {
+    const result = quantitySchema(t, min, max, unit).safeParse(text);
+    if (!result.success) {
+      setError(result.error.issues[0].message);
+      return null;
+    }
+    setError("");
+    if (!user) {
+      router.push("/login");
+      return null;
+    }
+    if (user.role !== "BUYER") {
+      setError(t("Only a buyer account can buy products.", "শুধু ক্রেতা অ্যাকাউন্ট থেকে কেনা যায়।"));
+      return null;
+    }
+    return result.data;
+  }
+
+  function buyNow() {
+    const quantity = checkOrder();
+    if (quantity !== null) router.push(`/checkout/buy-now?product=${product.id}&quantity=${quantity}`);
+  }
+
   async function add(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = quantitySchema(t, min, max, unit).safeParse(text);
-    if (!result.success) return setError(result.error.issues[0].message);
-    setError("");
-
-    if (!user) return router.push("/login");
-    if (user.role !== "BUYER") {
-      return setError(t("Only a buyer account can buy products.", "শুধু ক্রেতা অ্যাকাউন্ট থেকে কেনা যায়।"));
-    }
+    const quantity = checkOrder();
+    if (quantity === null) return;
 
     setBusy(true);
     try {
-      await api.post("/cart/items", { productId: product.id, quantity: result.data });
+      await api.post("/cart/items", { productId: product.id, quantity });
       showToast({
         title: t("Added to cart", "কার্টে যোগ হয়েছে"),
-        message: `${product.name} · ${formatQuantity(result.data)} ${unit}`,
+        message: `${product.name} · ${formatQuantity(quantity)} ${unit}`,
       });
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : t("Something went wrong.", "কিছু একটা সমস্যা হয়েছে।"));
@@ -109,9 +128,14 @@ export function AddToCart({ product }: Readonly<{ product: Product }>) {
           {error}
         </p>
       )}
-      <Button type="submit" variant="secondary" loading={busy} disabled={!inStock || status === "loading"} className="md:w-[180px]">
-        {t("Add to cart", "কার্টে যোগ করুন")}
-      </Button>
+      <div className="grid grid-cols-2 gap-2 md:flex md:gap-3">
+        <Button type="submit" variant="secondary" loading={busy} disabled={off} className="md:w-[180px]">
+          {t("Add to cart", "কার্টে যোগ করুন")}
+        </Button>
+        <Button disabled={off || busy} onClick={buyNow} className="md:w-[180px]">
+          {t("Buy now", "এখনই কিনুন")}
+        </Button>
+      </div>
     </form>
   );
 }
