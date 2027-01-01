@@ -1,9 +1,10 @@
 "use client";
 
-// Temporary page to test login. The real design comes with issue #2.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button, buttonClass } from "@/components/Button";
+import { Input } from "@/components/FormFields";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { ROLE_HOME, useAuth } from "@/lib/auth";
@@ -31,9 +32,6 @@ export default function LoginPage() {
     }
   }
 
-  const input = "rounded-control border border-border bg-white px-3 py-2";
-  const button = "rounded-control bg-primary px-4 py-2 font-semibold text-white disabled:opacity-60";
-
   return (
     <main className="mx-auto flex max-w-sm flex-col gap-4 p-6">
       <Logo size={64} />
@@ -47,8 +45,8 @@ export default function LoginPage() {
       {status === "error" && (
         <>
           <p className="text-danger">{error}</p>
-          <button className={button} onClick={refresh}>{t("Try again", "আবার চেষ্টা করুন")}</button>
-          <button className={button} onClick={logout}>{t("Log out", "লগ আউট")}</button>
+          <Button onClick={refresh}>{t("Try again", "আবার চেষ্টা করুন")}</Button>
+          <Button variant="secondary" onClick={logout}>{t("Log out", "লগ আউট")}</Button>
         </>
       )}
 
@@ -57,27 +55,38 @@ export default function LoginPage() {
           <p>
             {t("Logged in as", "লগইন আছেন:")} <strong>{user.fullName}</strong> ({user.role})
           </p>
-          <Link href={ROLE_HOME[user.role]} className={`${button} text-center`}>
+          <Link href={ROLE_HOME[user.role]} className={buttonClass()}>
             {t("Open my page", "আমার পেজ খুলুন")}
           </Link>
-          <button className={button} onClick={logout}>{t("Log out", "লগ আউট")}</button>
+          <Button variant="secondary" onClick={logout}>{t("Log out", "লগ আউট")}</Button>
         </>
       )}
 
       {status === "guest" && (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <label className="flex flex-col gap-1">
-            {t("Email", "ইমেইল")}
-            <input className={input} name="email" type="email" autoComplete="email" required />
-          </label>
-          <label className="flex flex-col gap-1">
-            {t("Password", "পাসওয়ার্ড")}
-            <input className={input} name="password" type="password" autoComplete="current-password" required />
-          </label>
-          {message && <p className="text-danger">{message}</p>}
-          <button className={button} type="submit" disabled={busy}>
+          <Input
+            label={t("Email", "ইমেইল")}
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <Input
+            label={t("Password", "পাসওয়ার্ড")}
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
+          {message && (
+            <p role="alert" className="text-danger">
+              {message}
+            </p>
+          )}
+          <Button type="submit" loading={busy}>
             {busy ? t("Please wait...", "অপেক্ষা করুন...") : t("Log in", "লগ ইন")}
-          </button>
+          </Button>
         </form>
       )}
     </main>
