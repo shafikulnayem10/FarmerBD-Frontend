@@ -69,7 +69,7 @@ function OrderActions({ order, onDone }: Readonly<{ order: OrderDetail; onDone: 
         <Button size="small" variant="danger" onClick={() => setOpen("cancel")}>{t("Cancel order", "অর্ডার বাতিল করুন")}</Button>
       )}
       {open === "assign" && <AssignTransporterDialog order={order} onClose={close} onDone={onDone} />}
-      {open === "refund" && <RecordRefundDialog order={order} onClose={close} onDone={onDone} />}
+      {open === "refund" && <RecordRefundDialog path={`/admin/orders/${order.id}/refund`} onClose={close} onDone={onDone} />}
       {open === "cancel" && (
         <ReasonDialog
           done={t("Order cancelled", "অর্ডার বাতিল হয়েছে")}

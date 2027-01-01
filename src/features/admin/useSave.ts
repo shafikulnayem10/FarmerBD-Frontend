@@ -10,12 +10,12 @@ export function useSave() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function save(change: () => Promise<unknown>, done: string) {
+  async function save<T>(change: () => Promise<T>, done: string | ((answer: T) => string)) {
     setBusy(true);
     setError("");
     try {
-      await change();
-      showToast({ title: done });
+      const answer = await change();
+      showToast({ title: typeof done === "string" ? done : done(answer) });
       return true;
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : t("Something went wrong", "কিছু একটা সমস্যা হয়েছে"));
