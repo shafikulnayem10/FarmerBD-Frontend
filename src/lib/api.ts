@@ -29,6 +29,35 @@ export interface ApiResult<T> {
   meta?: PageMeta;
 }
 
+interface ErrorBody {
+  message?: string;
+  code?: string;
+  details?: unknown;
+}
+
+function failure(status: number, body: ErrorBody | null) {
+  if (status === 401) expiredListeners.forEach((l) => l());
+  return new ApiError(
+    body?.message ?? "Something went wrong. Please try again.",
+    status,
+    body?.code,
+    Array.isArray(body?.details) ? body.details : [],
+  );
+}
+
+async function download(path: string) {
+  let response: Response;
+  try {
+    response = await fetch(`/api${path}`);
+  } catch {
+    throw new ApiError("Cannot reach the server. Please try again.", 0);
+  }
+  if (!response.ok) throw failure(response.status, await response.json().catch(() => null));
+
+  const name = /filename="([^"]+)"/.exec(response.headers.get("content-disposition") ?? "")?.[1];
+  return { blob: await response.blob(), name };
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<ApiResult<T>> {
   const isForm = body instanceof FormData; // used for image upload
 
@@ -49,16 +78,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 
   const json = await response.json().catch(() => null);
 
-  if (!response.ok || !json?.success) {
-   
-    if (response.status === 401) expiredListeners.forEach((l) => l());
-    throw new ApiError(
-      json?.message ?? "Something went wrong. Please try again.",
-      response.status,
-      json?.code,
-      Array.isArray(json?.details) ? json.details : [],
-    );
-  }
+  if (!response.ok || !json?.success) throw failure(response.status, json);
 
   return { data: json.data as T, meta: json.meta };
 }
@@ -69,4 +89,5 @@ export const api = {
   post: <T>(path: string, body?: unknown) => request<T>("POST", path, body),
   patch: <T>(path: string, body?: unknown) => request<T>("PATCH", path, body),
   delete: <T>(path: string) => request<T>("DELETE", path),
+  download,
 };
