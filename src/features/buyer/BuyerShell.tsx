@@ -11,28 +11,32 @@ import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
 interface BuyerShellProps {
-
+  /** Pages with a title show a back button and no bottom tabs on phones. */
   title?: { en: string; bn: string };
   backHref?: string;
- 
+  /** false: the title is only in the phone bar, because the page has its own heading. */
   desktopTitle?: boolean;
-  
+  /** Shows the cart icon in the phone bar. */
   cartIcon?: boolean;
+  /** true: a main page with a title, so it has the bottom tabs and no back button. */
+  tabPage?: boolean;
   children: React.ReactNode;
 }
 
-
+/** Header, footer and phone tabs around every marketplace and buyer page. */
 export function BuyerShell({
   title,
   backHref = "/marketplace",
   desktopTitle = true,
   cartIcon = false,
+  tabPage = false,
   children,
 }: Readonly<BuyerShellProps>) {
   const { t } = useLanguage();
   const { user } = useAuth();
   const pathname = usePathname();
 
+  const showTabs = !title || tabPage;
   const BarTitle = desktopTitle ? "h1" : "p";
 
   const tabs = [
@@ -44,7 +48,7 @@ export function BuyerShell({
   ];
 
   return (
-    <div className={`flex min-h-screen flex-col ${title ? "" : "pb-16 md:pb-0"}`}>
+    <div className={`flex min-h-screen flex-col ${showTabs ? "pb-16 md:pb-0" : ""}`}>
       <SiteNavbar className="hidden md:block" />
 
       {title ? (
@@ -52,14 +56,18 @@ export function BuyerShell({
           <Link href="/" aria-label="FarmerBD" className="flex min-h-11 shrink-0 items-center">
             <Logo />
           </Link>
-          <Link
-            href={backHref}
-            aria-label={t("Back", "ফিরে যান")}
-            className="flex h-11 w-10 shrink-0 items-center justify-center"
+          {!tabPage && (
+            <Link
+              href={backHref}
+              aria-label={t("Back", "ফিরে যান")}
+              className="flex h-11 w-10 shrink-0 items-center justify-center"
+            >
+              <LuChevronLeft className="h-6 w-6" aria-hidden />
+            </Link>
+          )}
+          <BarTitle
+            className={`line-clamp-2 min-w-0 flex-1 text-lg font-semibold leading-tight ${tabPage ? "pl-5" : ""}`}
           >
-            <LuChevronLeft className="h-6 w-6" aria-hidden />
-          </Link>
-          <BarTitle className="line-clamp-2 min-w-0 flex-1 text-lg font-semibold leading-tight">
             {t(title.en, title.bn)}
           </BarTitle>
           <LanguageToggle />
@@ -95,9 +103,11 @@ export function BuyerShell({
       <main className="mx-auto w-full max-w-[1152px] flex-1 px-4 py-4 md:px-8 md:py-6">
         {title && desktopTitle && (
           <div className="mb-4 hidden items-center gap-4 md:flex">
-            <Link href={backHref} className="flex min-h-11 items-center text-sm font-semibold text-primary">
-              ← {t("Back", "ফিরে যান")}
-            </Link>
+            {!tabPage && (
+              <Link href={backHref} className="flex min-h-11 items-center text-sm font-semibold text-primary">
+                ← {t("Back", "ফিরে যান")}
+              </Link>
+            )}
             <h1 className="text-[28px] font-bold">{t(title.en, title.bn)}</h1>
           </div>
         )}
@@ -106,7 +116,7 @@ export function BuyerShell({
 
       <SiteFooter />
 
-      {!title && (
+      {showTabs && (
         <nav className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
           {tabs.map((tab) => {
             const active = pathname.startsWith(tab.href);

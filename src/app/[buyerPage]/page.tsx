@@ -2,10 +2,10 @@ import { RequireRole } from "@/components/RequireRole";
 import { BuyerShell } from "@/features/buyer/BuyerShell";
 import { T } from "@/features/buyer/T";
 
-export const dynamicParams = false; 
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ["cart", "orders", "saved", "account"].map((buyerPage) => ({ buyerPage }));
+  return ["cart", "orders", "saved"].map((buyerPage) => ({ buyerPage }));
 }
 
 export default function BuyerComingSoonPage() {

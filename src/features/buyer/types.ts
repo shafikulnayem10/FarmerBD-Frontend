@@ -65,3 +65,28 @@ export interface ProductReview {
   edited: boolean;
   createdAt: string;
 }
+
+export type BuyerType = "INDIVIDUAL" | "RETAILER" | "RESTAURANT" | "WHOLESALER";
+
+/** GET and PATCH /buyers/me */
+export interface BuyerProfile {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  buyerType: BuyerType;
+  businessName: string | null;
+}
+
+/** One item of GET /buyers/me/addresses */
+export interface DeliveryAddress {
+  id: string;
+  label: string;
+  recipientName: string;
+  phone: string;
+  division: string;
+  district: string;
+  upazila: string;
+  addressLine: string;
+  isDefault: boolean;
+}

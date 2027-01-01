@@ -8,6 +8,9 @@ import { Logo } from "@/components/Logo";
 import { ROLE_HOME, useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
+const AVATAR =
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft font-bold text-primary";
+
 export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>) {
   const { t } = useLanguage();
   const { status, user, logout } = useAuth();
@@ -58,9 +61,13 @@ export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>)
             >
               <LuBell className="h-5 w-5" aria-hidden />
             </Link>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft font-bold text-primary">
-              {user.fullName.charAt(0).toUpperCase()}
-            </span>
+            {user.role === "BUYER" ? (
+              <Link href="/account" aria-label={t("My account", "আমার অ্যাকাউন্ট")} className={AVATAR}>
+                {user.fullName.charAt(0).toUpperCase()}
+              </Link>
+            ) : (
+              <span className={AVATAR}>{user.fullName.charAt(0).toUpperCase()}</span>
+            )}
             <span className="hidden text-sm font-semibold text-primary lg:inline">
               {t("Hi", "হ্যালো")}, {user.fullName.split(" ")[0]}!
             </span>
