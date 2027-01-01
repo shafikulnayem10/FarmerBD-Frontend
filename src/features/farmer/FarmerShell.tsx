@@ -84,7 +84,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   if (productPage && parts[4] === "photos") title = t("Product photos", "পণ্যের ছবি");
   if (productPage && parts[4] === "stock") title = t("Adjust stock", "স্টক বদলান");
 
-  const hideTabs = section === "profile" || Boolean(productPage);
+  const hideTabs = section === "profile" || section === "password" || Boolean(productPage);
 
   const sideRow = "flex items-center gap-3 rounded-control border-l-4 px-3 py-2 text-left text-sm";
   const sideIdle = "border-transparent font-medium hover:bg-primary-soft";
