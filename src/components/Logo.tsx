@@ -10,7 +10,7 @@ export function Logo({ size = 36, onDark = false }: Readonly<{ size?: number; on
 
   
   return (
-    <span className="flex shrink-0 items-center justify-center rounded-full bg-[#fff]" style={{ width: size, height: size }}>
+    <span className="flex shrink-0 items-center justify-center rounded-full bg-(--color-white)" style={{ width: size, height: size }}>
       {image}
     </span>
   );

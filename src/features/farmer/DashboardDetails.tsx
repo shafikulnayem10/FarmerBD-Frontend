@@ -32,7 +32,7 @@ export function MyProfileCard({ name, email, district, tier }: Readonly<ProfileC
   ];
 
   return (
-    <section className={CARD}>
+    <section className={`min-w-0 ${CARD}`}>
       <h2 className="font-semibold">{t("My profile", "আমার প্রোফাইল")}</h2>
       <div className="mt-3 flex items-center gap-3">
         <span

@@ -124,7 +124,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
             }`}
           >
             {backHref && (
-              <Link href={backHref} className="flex items-center gap-1 py-2 font-semibold md:text-primary">
+              <Link href={backHref} className="relative flex items-center gap-1 py-2 font-semibold after:absolute after:-inset-x-3 after:-inset-y-1 md:text-primary">
                 <LuChevronLeft className="h-5 w-5" aria-hidden />
                 <span className="sr-only md:not-sr-only">{t("Back", "ফিরে যান")}</span>
               </Link>

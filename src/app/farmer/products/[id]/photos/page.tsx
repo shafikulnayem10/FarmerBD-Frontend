@@ -1,11 +1,12 @@
 "use client";
 
 import { ErrorState } from "@/components/ErrorState";
+import { ImageUploader } from "@/components/ImageUploader";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { LuImage, LuStar } from "react-icons/lu";
+import { LuStar } from "react-icons/lu";
 import { ConfirmDialog } from "@/features/farmer/ConfirmDialog";
 import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
@@ -18,9 +19,6 @@ interface ProductImage {
   isPrimary: boolean;
 }
 
-// Same limits as the backend
-const TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_BYTES = 2 * 1024 * 1024;
 const MAX_PHOTOS = 5;
 
 export default function ProductPhotosPage() {
@@ -48,17 +46,7 @@ export default function ProductPhotosPage() {
     }
   }
 
-  async function upload(event: React.ChangeEvent<HTMLInputElement>) {
-    const input = event.target;
-    const file = input.files?.[0];
-    input.value = ""; // so the same file can be chosen again
-    if (!file) return;
-
-    if (!TYPES.includes(file.type) || file.size > MAX_BYTES) {
-      setError(t("Only JPEG, PNG or WebP images up to 2 MB are allowed.", "শুধু ২ MB পর্যন্ত JPEG, PNG বা WebP ছবি দেওয়া যাবে।"));
-      return;
-    }
-
+  async function upload(file: File) {
     const form = new FormData();
     form.append("image", file);
     setUploading(true);
@@ -143,11 +131,7 @@ export default function ProductPhotosPage() {
       )}
 
       {images.length < MAX_PHOTOS ? (
-        <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-card border border-primary bg-white font-semibold text-primary focus-within:ring-2 focus-within:ring-primary">
-          <LuImage className="h-6 w-6" aria-hidden />
-          {uploading ? t("Uploading...", "আপলোড হচ্ছে...") : t("Upload photo", "ছবি আপলোড")}
-          <input type="file" accept={TYPES.join(",")} onChange={upload} disabled={busy} className="sr-only" />
-        </label>
+        <ImageUploader variant="tile" uploading={uploading} disabled={busy} onSelect={upload} onInvalid={setError} />
       ) : (
         <p className="text-sm text-muted">
           {t("You have 5 photos. Delete one to add another.", "৫টি ছবি আছে। নতুন ছবি দিতে একটি মুছুন।")}

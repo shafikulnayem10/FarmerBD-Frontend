@@ -54,6 +54,11 @@
 }
 
 
+:root {
+  --chart-4: #8f540a;
+  --chart-5: #1a3a0c;
+}
+
 .role-header {
   background: #1a3a0c;
   color: #ffffff;
@@ -91,6 +96,8 @@ body {
   --color-muted-soft: #222a1d;
   --color-text: #eef2e9;
   --color-bg: #0f140c;
+
+  --chart-5: #8fd15f;
 }
 
 
