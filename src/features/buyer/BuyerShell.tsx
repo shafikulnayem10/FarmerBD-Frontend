@@ -1,0 +1,109 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { LuBell, LuChevronLeft, LuHeart, LuHouse, LuPackage, LuShoppingCart, LuUser } from "react-icons/lu";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNavbar } from "@/components/SiteNavbar";
+import { useAuth } from "@/lib/auth";
+import { useLanguage } from "@/lib/language";
+
+interface BuyerShellProps {
+ 
+  title?: { en: string; bn: string };
+  backHref?: string;
+  children: React.ReactNode;
+}
+
+
+export function BuyerShell({ title, backHref = "/marketplace", children }: Readonly<BuyerShellProps>) {
+  const { t } = useLanguage();
+  const { user } = useAuth();
+  const pathname = usePathname();
+
+  const tabs = [
+    { href: "/marketplace", icon: LuHouse, label: t("Home", "হোম") },
+    { href: "/cart", icon: LuShoppingCart, label: t("Cart", "কার্ট") },
+    { href: "/orders", icon: LuPackage, label: t("Orders", "অর্ডার") },
+    { href: "/saved", icon: LuHeart, label: t("Saved", "সেভ করা") },
+    { href: "/account", icon: LuUser, label: t("Account", "অ্যাকাউন্ট") },
+  ];
+
+  return (
+    <div className={`flex min-h-screen flex-col ${title ? "" : "pb-16 md:pb-0"}`}>
+      <SiteNavbar className="hidden md:block" />
+
+      {title ? (
+        <header className="flex h-14 items-center gap-1 border-b border-border bg-white pl-1 pr-4 md:hidden">
+          <Link
+            href={backHref}
+            aria-label={t("Back", "ফিরে যান")}
+            className="flex h-11 w-11 shrink-0 items-center justify-center"
+          >
+            <LuChevronLeft className="h-6 w-6" aria-hidden />
+          </Link>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold">{t(title.en, title.bn)}</h1>
+          <LanguageToggle />
+        </header>
+      ) : (
+        <header className="flex h-14 items-center gap-2 bg-primary-deep px-4 text-white md:hidden">
+          <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 text-lg font-semibold">
+            <Logo onDark />
+            FarmerBD
+          </Link>
+          <LanguageToggle />
+          {user && (
+            <Link
+              href="/notifications"
+              aria-label={t("Notifications", "নোটিফিকেশন")}
+              className="-mr-2 flex h-11 w-11 items-center justify-center"
+            >
+              <LuBell className="h-[22px] w-[22px]" aria-hidden />
+            </Link>
+          )}
+        </header>
+      )}
+
+      <main className="mx-auto w-full max-w-[1152px] flex-1 px-4 py-4 md:px-8 md:py-6">
+        {title && (
+          <div className="mb-4 hidden items-center gap-4 md:flex">
+            <Link href={backHref} className="flex min-h-11 items-center text-sm font-semibold text-primary">
+              ← {t("Back", "ফিরে যান")}
+            </Link>
+            <h1 className="text-[28px] font-bold">{t(title.en, title.bn)}</h1>
+          </div>
+        )}
+        {children}
+      </main>
+
+      <SiteFooter />
+
+      {!title && (
+        <nav className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
+          {tabs.map((tab) => {
+            const active = pathname.startsWith(tab.href);
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-1 flex-col items-center justify-center gap-0.5 text-xs ${
+                  active ? "font-semibold text-primary" : "text-muted"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-primary-soft" : ""}`}
+                >
+                  <tab.icon className="h-[22px] w-[22px]" aria-hidden />
+                </span>
+                {tab.label}
+              </Link>
+            );
+          })}
+        </nav>
+      )}
+    </div>
+  );
+}
