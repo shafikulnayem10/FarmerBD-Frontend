@@ -7,6 +7,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavbar } from "@/components/SiteNavbar";
+import { UnreadBadge } from "@/features/notifications/UnreadBadge";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -92,9 +93,10 @@ export function BuyerShell({
             <Link
               href="/notifications"
               aria-label={t("Notifications", "নোটিফিকেশন")}
-              className="-mr-2 flex h-11 w-11 items-center justify-center"
+              className="relative -mr-2 flex h-11 w-11 items-center justify-center"
             >
               <LuBell className="h-[22px] w-[22px]" aria-hidden />
+              <UnreadBadge />
             </Link>
           )}
         </header>

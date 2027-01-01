@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/language";
 import { saveReturnPath } from "@/lib/returnPath";
 import type { Role } from "@/types/api";
 
-export function RequireRole({ role, children }: Readonly<{ role: Role; children: React.ReactNode }>) {
+export function RequireRole({ role, children }: Readonly<{ role?: Role; children: React.ReactNode }>) {
   const { status, user, logout, refresh, endedFor } = useAuth();
   const { t } = useLanguage();
   const router = useRouter();
@@ -74,7 +74,7 @@ export function RequireRole({ role, children }: Readonly<{ role: Role; children:
     );
   }
 
-  if (user.role !== role) {
+  if (role && user.role !== role) {
     return (
       <StateScreen>
         <EmptyState

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LuBell } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
+import { UnreadBadge } from "@/features/notifications/UnreadBadge";
 import { ROLE_HOME, useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -57,9 +58,10 @@ export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>)
             <Link
               href="/notifications"
               aria-label={t("Notifications", "নোটিফিকেশন")}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-primary-soft"
+              className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-primary-soft"
             >
               <LuBell className="h-5 w-5" aria-hidden />
+              <UnreadBadge />
             </Link>
             {user.role === "BUYER" ? (
               <Link href="/account" aria-label={t("My account", "আমার অ্যাকাউন্ট")} className={AVATAR}>
