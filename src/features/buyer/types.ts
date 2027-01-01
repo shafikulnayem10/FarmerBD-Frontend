@@ -1,5 +1,6 @@
 export type ProductUnit = "KG" | "MAUND" | "DOZEN" | "PIECE" | "LITER";
 
+
 export interface PublicProduct {
   id: string;
   name: string;
@@ -43,4 +44,11 @@ export interface PublicFarmer {
   productCount: number;
   reviewCount: number;
   ratingAvg: number | null;
+}
+
+
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
 }

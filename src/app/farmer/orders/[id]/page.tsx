@@ -1,8 +1,11 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { StatusBadge } from "@/components/StatusBadge";
 import { ConfirmDialog } from "@/features/farmer/ConfirmDialog";
 import { ORDER_STATUS } from "@/features/farmer/OrderCard";
 import { OrderTimeline, type TimelineEvent } from "@/features/farmer/OrderTimeline";
@@ -10,6 +13,7 @@ import type { FarmerOrder, OrderStatus } from "@/features/farmer/orderTypes";
 import { UNITS } from "@/features/farmer/ProductCard";
 import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
+import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
 
 
@@ -88,21 +92,24 @@ export default function FarmerOrderPage() {
   const loadError = order.error || timeline.error;
   if (loadError) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{loadError}</p>
-        <button type="button" onClick={reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-        <Link href="/farmer/orders" className="font-semibold text-primary">
+      <ErrorState message={loadError} onRetry={reload}>
+        <Link href="/farmer/orders" className="flex min-h-11 items-center font-semibold text-primary">
           {t("Back to orders", "অর্ডারের তালিকায় ফিরুন")}
         </Link>
-      </div>
+      </ErrorState>
     );
   }
 
   const item = order.data;
   if (!item || item.id !== id || !timeline.data) {
-    return <p role="status" className="text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>;
+    return (
+      <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")} className="mx-auto flex w-full max-w-2xl flex-col gap-3">
+        <Skeleton className="h-7 w-1/2" />
+        <Skeleton className="h-24" />
+        <Skeleton className="h-40" />
+        <Skeleton className="h-28" />
+      </SkeletonGroup>
+    );
   }
 
   const status = ORDER_STATUS[item.status];
@@ -115,11 +122,11 @@ export default function FarmerOrderPage() {
     <div className="mx-auto flex min-h-[calc(100dvh-11rem)] w-full max-w-2xl flex-col gap-3 md:min-h-[calc(100dvh-8rem)]">
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="w-full text-lg font-bold">{item.orderNumber}</h2>
-        <span className={`rounded-full px-2 py-1 text-xs font-semibold ${status.style}`}>{t(status.en, status.bn)}</span>
-        <span className="rounded-full bg-warning-soft px-2 py-1 text-xs font-semibold text-warning">
+        <StatusBadge tone={status.tone}>{t(status.en, status.bn)}</StatusBadge>
+        <StatusBadge tone="warning">
           {item.paymentMethod === "CASH_ON_DELIVERY" ? t("COD", "ক্যাশ অন ডেলিভারি") : t("Online", "অনলাইন")} ·{" "}
           {word(item.paymentStatus)}
-        </span>
+        </StatusBadge>
       </div>
 
       {actionError && (
@@ -139,14 +146,14 @@ export default function FarmerOrderPage() {
         {item.items.map((line) => (
           <p key={line.id} className="flex justify-between gap-3 text-sm">
             <span className="text-muted">
-              {line.productName} · {line.quantity} {t(UNITS[line.unit].en, UNITS[line.unit].bn)} × ৳ {line.unitPrice.toFixed(2)}
+              {line.productName} · {line.quantity} {t(UNITS[line.unit].en, UNITS[line.unit].bn)} × {formatMoney(line.unitPrice)}
             </span>
-            <span className="shrink-0">৳ {line.lineTotal.toFixed(2)}</span>
+            <span className="shrink-0">{formatMoney(line.lineTotal)}</span>
           </p>
         ))}
         <p className="flex justify-between border-t border-border pt-2 font-bold">
           <span>{t("Your subtotal", "আপনার মোট")}</span>
-          <span>৳ {item.subtotal.toFixed(2)}</span>
+          <span>{formatMoney(item.subtotal)}</span>
         </p>
       </section>
 

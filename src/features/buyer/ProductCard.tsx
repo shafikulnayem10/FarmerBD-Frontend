@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LuCheck, LuLeaf, LuStar } from "react-icons/lu";
+import { LuArrowRight, LuCheck, LuLeaf, LuStar } from "react-icons/lu";
 import { formatMoney, UNIT_LABELS } from "@/features/buyer/format";
 import type { PublicProduct } from "@/features/buyer/types";
 import { useLanguage } from "@/lib/language";
@@ -17,7 +17,7 @@ export function ProductCard({ product }: Readonly<{ product: PublicProduct }>) {
       href={`/products/${product.id}`}
       className="flex h-full flex-col overflow-hidden rounded-card border border-border bg-white hover:border-primary"
     >
-      <span className="relative flex h-[118px] items-center justify-center bg-primary-soft text-primary md:h-40">
+      <span className="relative flex h-[118px] items-center justify-center bg-primary-soft text-primary">
         {product.primaryImageUrl ? (
           <Image
             src={product.primaryImageUrl}
@@ -41,10 +41,10 @@ export function ProductCard({ product }: Readonly<{ product: PublicProduct }>) {
           {formatMoney(product.pricePerUnit)} / {t(unit.en, unit.bn)}
         </span>
         <span className="truncate text-xs text-muted">{place}</span>
-        <span className="mt-auto flex flex-wrap items-center justify-between gap-1 pt-1 text-xs">
+        <span className="mt-auto flex flex-wrap items-center justify-between gap-1 text-xs">
           {product.ratingCount > 0 ? (
             <span className="flex items-center gap-1 font-medium">
-              <LuStar className="h-3 w-3 fill-current text-sun" aria-hidden />
+              <LuStar className="h-3 w-3 fill-current" aria-hidden />
               <span className="sr-only">{t("Rating", "রেটিং")}</span>
               {product.ratingAvg.toFixed(1)} ({product.ratingCount})
             </span>
@@ -57,6 +57,10 @@ export function ProductCard({ product }: Readonly<{ product: PublicProduct }>) {
               {t("Verified", "যাচাইকৃত")}
             </span>
           )}
+        </span>
+        <span className="mt-1 flex h-8 items-center justify-center gap-1 rounded-full bg-primary text-xs font-semibold text-white">
+          {t("View details", "বিস্তারিত দেখুন")}
+          <LuArrowRight className="h-3 w-3" aria-hidden />
         </span>
       </span>
     </Link>

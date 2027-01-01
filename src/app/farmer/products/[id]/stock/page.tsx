@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -68,18 +70,25 @@ export default function StockPage() {
 
   if (product.error) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{product.error}</p>
-        <button type="button" onClick={product.reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-      </div>
+      <ErrorState
+        message={product.error}
+        onRetry={() => {
+          product.reload();
+          history.reload();
+        }}
+      />
     );
   }
 
   const item = product.data;
   if (!item || item.id !== id) {
-    return <p role="status" className="text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>;
+    return (
+      <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")} className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+        <Skeleton className="h-24" />
+        <Skeleton className="h-12" />
+        <Skeleton className="h-12" />
+      </SkeletonGroup>
+    );
   }
 
   const unit = t(UNITS[item.unit].en, UNITS[item.unit].bn);
@@ -127,7 +136,11 @@ export default function StockPage() {
 
       <h2 className="text-lg font-bold">{t("History (last 30 days)", "ইতিহাস (গত ৩০ দিন)")}</h2>
       {history.error && <p role="alert" className="text-sm text-danger">{history.error}</p>}
-      {!history.data && !history.error && <p className="text-sm text-muted">{t("Loading...", "লোড হচ্ছে...")}</p>}
+      {!history.data && !history.error && (
+        <SkeletonGroup label={t("Loading...", "লোড হচ্ছে...")}>
+          <Skeleton className="h-24" />
+        </SkeletonGroup>
+      )}
       {history.data && rows.length === 0 && (
         <p className="text-sm text-muted">{t("No stock changes yet.", "এখনো স্টক বদলায়নি।")}</p>
       )}
