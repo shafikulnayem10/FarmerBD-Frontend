@@ -42,6 +42,12 @@ interface AuthShellProps {
 export function AuthShell({ title, heading, subtitle, children }: Readonly<AuthShellProps>) {
   const { status, user, error, logout, refresh } = useAuth();
   const { t } = useLanguage();
+  const roleNames = {
+    FARMER: t("Farmer", "কৃষক"),
+    BUYER: t("Buyer", "ক্রেতা"),
+    TRANSPORTER: t("Transporter", "পরিবহনকারী"),
+    ADMIN: t("Admin", "অ্যাডমিন"),
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -82,7 +88,7 @@ export function AuthShell({ title, heading, subtitle, children }: Readonly<AuthS
           {status === "authed" && user && (
             <>
               <p className="text-center text-sm">
-                {t("Logged in as", "লগইন আছেন:")} <strong>{user.fullName}</strong> ({user.role})
+                {t("Logged in as", "লগইন আছেন:")} <strong>{user.fullName}</strong> ({roleNames[user.role]})
               </p>
               <Link href={ROLE_HOME[user.role]} className={buttonClass()}>
                 {t("Open my page", "আমার পেজ খুলুন")}
