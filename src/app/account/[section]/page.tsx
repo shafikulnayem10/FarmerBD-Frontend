@@ -7,8 +7,6 @@ import { T } from "@/features/buyer/T";
 const TITLES: Record<string, { en: string; bn: string }> = {
   reviews: { en: "My reviews", bn: "আমার রিভিউ" },
   reports: { en: "My product reports", bn: "আমার পণ্য রিপোর্ট" },
-  purchases: { en: "Purchases report", bn: "কেনাকাটার রিপোর্ট" },
-  password: { en: "Change password", bn: "পাসওয়ার্ড বদলান" },
 };
 
 export default async function AccountComingSoonPage({ params }: Readonly<{ params: Promise<{ section: string }> }>) {
