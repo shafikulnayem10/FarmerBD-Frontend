@@ -193,3 +193,15 @@ export interface CheckoutResult {
   checkoutGroup: { id: string; groupNumber: string };
   orders: BuyerOrder[];
 }
+
+/** GET /reports/me/purchases */
+export interface PurchasesAnswer {
+  window: { from: string; to: string };
+  summary: {
+    orders: number;
+    total: number;
+    byStatus: { status: OrderStatus; orders: number; total: number }[];
+  };
+  /** One row for every day or month that has an order. period is the first day, like "2026-12-01". */
+  rows: { period: string; orders: number; total: number }[];
+}

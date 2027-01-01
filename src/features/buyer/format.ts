@@ -32,7 +32,7 @@ export function formatQuantity(quantity: number) {
   return quantity.toLocaleString("en-US", { maximumFractionDigits: 3 });
 }
 
-const MONTHS = {
+export const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   bn: ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"],
 };
