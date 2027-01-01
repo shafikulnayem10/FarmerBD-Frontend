@@ -21,6 +21,7 @@ import {
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavbar } from "@/components/SiteNavbar";
+import { UnreadBadge } from "@/features/notifications/UnreadBadge";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -31,7 +32,8 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   const { user, logout } = useAuth();
   const pathname = usePathname();
 
-  const section = pathname.split("/")[2] ?? "";
+  const inFarmer = pathname.startsWith("/farmer");
+  const section = pathname.split("/")[inFarmer ? 2 : 1] ?? "";
 
   const titles: Record<string, string> = {
     "": user?.fullName ?? "FarmerBD",
@@ -43,6 +45,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
     profile: t("Farm profile", "খামারের প্রোফাইল"),
     password: t("Change password", "পাসওয়ার্ড বদলান"),
     more: t("More", "আরও"),
+    notifications: t("Notifications", "নোটিফিকেশন"),
   };
 
   const tabs = [
@@ -73,6 +76,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   if (parts.length > 4) backHref = parts.slice(0, 4).join("/");
   else if (parts.length > 3) backHref = `/farmer/${section}`;
   else if (FROM_MORE.includes(section)) backHref = "/farmer/more";
+  else if (section === "notifications") backHref = "/farmer";
 
   const productPage = section === "products" ? parts[3] : undefined;
   let title = titles[section] ?? "FarmerBD";
@@ -139,9 +143,10 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
               <Link
                 href="/notifications"
                 aria-label={t("Notifications", "নোটিফিকেশন")}
-                className="flex h-11 w-11 items-center justify-center md:hidden"
+                className="relative flex h-11 w-11 items-center justify-center md:hidden"
               >
                 <LuBell className="h-6 w-6" aria-hidden />
+                <UnreadBadge />
               </Link>
             )}
           </header>
