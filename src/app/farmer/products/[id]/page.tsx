@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { showToast } from "@/components/Toast";
 import { ConfirmDialog } from "@/features/farmer/ConfirmDialog";
 import { PRODUCT_STATUS, UNITS } from "@/features/farmer/ProductCard";
 import { getPendingNotice, ProductForm, setPendingNotice, type Notice } from "@/features/farmer/ProductForm";
@@ -27,13 +28,11 @@ export default function EditProductPage() {
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState("");
 
-  useEffect(() => setPendingNotice(null), []);
-
   useEffect(() => {
-    if (!notice || notice.isError) return;
-    const timer = setTimeout(() => setNotice(null), 4000);
-    return () => clearTimeout(timer);
-  }, [notice]);
+    const pending = getPendingNotice();
+    if (pending && !pending.isError) showToast({ title: pending.text });
+    setPendingNotice(null);
+  }, []);
 
   async function save(values: ProductValues, publish: boolean) {
     setNotice(null);
@@ -44,7 +43,7 @@ export default function EditProductPage() {
       result = await api.patch<FarmerProduct>(`/products/${id}/status`, { status: "ACTIVE" });
       product.setData(result.data);
     }
-    setNotice({ text: publish ? t("Product published.", "পণ্য প্রকাশ হয়েছে।") : t("Changes saved.", "পরিবর্তন সেভ হয়েছে।") });
+    showToast({ title: publish ? t("Product published.", "পণ্য প্রকাশ হয়েছে।") : t("Changes saved.", "পরিবর্তন সেভ হয়েছে।") });
   }
 
   async function confirm() {
@@ -59,7 +58,7 @@ export default function EditProductPage() {
       const result = await api.patch<FarmerProduct>(`/products/${id}/status`, { status: "ARCHIVED" });
       product.setData(result.data);
       setDialog(null);
-      setNotice({ text: t("Product archived.", "পণ্য আর্কাইভ হয়েছে।") });
+      showToast({ title: t("Product archived.", "পণ্য আর্কাইভ হয়েছে।") });
     } catch (reason) {
       setDialogError((reason as ApiError).message);
     }
@@ -156,14 +155,6 @@ export default function EditProductPage() {
         onCancel={closeDialog}
       />
 
-      {notice && !notice.isError && (
-        <div
-          role="status"
-          className="fixed inset-x-4 bottom-24 z-10 rounded-card border border-border bg-white p-4 font-semibold shadow-[0_8px_24px_rgba(15,33,5,0.16)] md:left-auto md:w-[328px]"
-        >
-          {notice.text}
-        </div>
-      )}
     </div>
   );
 }
