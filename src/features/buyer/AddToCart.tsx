@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
-import { z } from "zod";
 import { Button } from "@/components/Button";
 import { showToast } from "@/components/Toast";
 import { formatQuantity, UNIT_LABELS } from "@/features/buyer/format";
+import { quantitySchema } from "@/features/buyer/quantitySchema";
 import type { ProductDetails } from "@/features/buyer/types";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -16,6 +16,7 @@ type Product = Pick<ProductDetails, "id" | "name" | "unit" | "minOrderQuantity" 
 const STEP_BUTTON =
   "relative flex h-9 w-9 items-center justify-center rounded-control border border-border bg-white text-lg font-semibold text-primary after:absolute after:-inset-1 disabled:text-muted md:hidden";
 
+/** Quantity and the Add to cart button. */
 export function AddToCart({ product }: Readonly<{ product: Product }>) {
   const { t } = useLanguage();
   const { status, user } = useAuth();
@@ -28,21 +29,6 @@ export function AddToCart({ product }: Readonly<{ product: Product }>) {
   const unit = t(UNIT_LABELS[product.unit].en, UNIT_LABELS[product.unit].bn);
   const inStock = product.status === "ACTIVE";
 
-  
-  const quantitySchema = z
-    .string()
-    .trim()
-    .regex(/^\d{1,7}(\.\d{1,3})?$/, t("Enter a valid quantity.", "সঠিক পরিমাণ লিখুন।"))
-    .transform(Number)
-    .refine((value) => value >= min, {
-      message: t(`Minimum order is ${formatQuantity(min)} ${unit}.`, `সর্বনিম্ন অর্ডার ${formatQuantity(min)} ${unit}।`),
-      abort: true,
-    })
-    .refine(
-      (value) => value <= max,
-      t(`Only ${formatQuantity(max)} ${unit} available.`, `মাত্র ${formatQuantity(max)} ${unit} আছে।`),
-    );
-
   function change(step: number) {
     const next = Math.min(max, Math.max(min, (Number(text) || 0) + step));
     setText(String(Math.round(next * 1000) / 1000));
@@ -51,7 +37,7 @@ export function AddToCart({ product }: Readonly<{ product: Product }>) {
 
   async function add(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = quantitySchema.safeParse(text);
+    const result = quantitySchema(t, min, max, unit).safeParse(text);
     if (!result.success) return setError(result.error.issues[0].message);
     setError("");
 
@@ -78,7 +64,7 @@ export function AddToCart({ product }: Readonly<{ product: Product }>) {
     <form
       onSubmit={add}
       noValidate
-      className="-mx-4 -mb-4 flex flex-col gap-2 border-t border-border bg-white p-3 md:m-0 md:gap-3 md:border-0 md:bg-transparent md:p-0"
+      className="-mx-4 -mb-4 flex flex-col gap-2 border-t border-border bg-white p-3 md:m-0 md:gap-3 md:border-0 md:bg-transparent! md:p-0"
     >
       <div className="flex items-center justify-between gap-3 md:w-[272px] md:flex-col md:items-stretch md:gap-1">
         <label htmlFor="quantity" className="md:text-sm md:font-medium">
