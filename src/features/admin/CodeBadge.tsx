@@ -14,3 +14,9 @@ export function CodeBadge({ status }: Readonly<{ status: string }>) {
     </span>
   );
 }
+
+/** The payment badge of an order. Cash that is still to be collected shows as COD. */
+export function PaymentBadge({ order }: Readonly<{ order: { paymentMethod: string; paymentStatus: string } }>) {
+  const cashToCollect = order.paymentMethod === "CASH_ON_DELIVERY" && order.paymentStatus === "UNPAID";
+  return <CodeBadge status={cashToCollect ? "COD" : order.paymentStatus} />;
+}

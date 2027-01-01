@@ -13,7 +13,7 @@ interface ReasonDialogProps {
   onClose: () => void;
 }
 
-/** Asks for the reason the backend needs before a suspension or a rejection. */
+/** Asks for the reason the backend needs before a suspension, a rejection or a cancellation. */
 export function ReasonDialog({ done, change, onDone, onClose }: Readonly<ReasonDialogProps>) {
   const { t } = useLanguage();
   const { busy, error, setError, save } = useSave();
