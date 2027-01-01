@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { LuChevronLeft } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNavbar } from "@/components/SiteNavbar";
 import { ADMIN_LINKS, ADMIN_TABS, ADMIN_TITLES } from "@/features/admin/navigation";
+import { PageTitleContext } from "@/features/admin/pageTitle";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -16,10 +18,11 @@ const ROW = "relative flex min-h-9 items-center gap-2.5 rounded-control px-3 py-
 export function AdminShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const { t } = useLanguage();
   const { logout } = useAuth();
+  const [pageTitle, setPageTitle] = useState("");
   const section = usePathname().split("/")[2] ?? "";
 
   const current = ADMIN_LINKS.find((link) => link.key === section) ?? ADMIN_TITLES[section];
-  const title = current ? t(current.en, current.bn) : "FarmerBD";
+  const title = pageTitle || (current ? t(current.en, current.bn) : "FarmerBD");
   const activeTab = ADMIN_TABS.some((tab) => tab.key === section) ? section : "more";
   const isMenu = section === "more"; // the phone menu has no bottom tabs in the design
 
@@ -77,7 +80,7 @@ export function AdminShell({ children }: Readonly<{ children: React.ReactNode }>
         <div className="mx-auto flex w-full min-w-0 max-w-[1040px] flex-1 flex-col">
           <h1 className="hidden h-16 items-center px-5 text-xl font-bold md:flex lg:px-[60px]">{title}</h1>
           <main className={`flex flex-1 flex-col gap-4 p-4 md:px-5 md:py-6 lg:px-[60px] ${isMenu ? "max-md:bg-primary-deep" : ""}`}>
-            {children}
+            <PageTitleContext value={setPageTitle}>{children}</PageTitleContext>
           </main>
         </div>
       </div>
