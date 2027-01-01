@@ -74,7 +74,7 @@ The backend is on a free host that sleeps when idle, so the first login can take
 ## 3. Before you code
 
 1. **Read your issue.** Open the [Issues page](https://github.com/shafikulnayem10/FarmerBD-Frontend/issues) and filter by your name. Each issue gives the design frames, the API endpoints, what it depends on and a checklist.
-2. **Open the design.** In Figma, choose **Import** and select `docs/design/FarmerBD_UI_Design_V3.fig`. Find the frame names written in your issue, for example `A-01` for the admin dashboard. Build your screen to match them.
+2. **Open the latest design.** The design files are in `docs/design`. Always use the latest version, now **`FarmerBD_UI_Design_V3.fig`**. V1 and V2 are old, so do not build from them. In Figma, choose **Import** and select the V3 file. Find the frame names written in your issue, for example `A-01` for the admin dashboard, and build your screen to match them. Most frames also have a Bangla (`-BN`), dark (`-DK`) and dark Bangla (`-BN-DK`) version.
 3. **Check the API.** Open `docs/openapi.json` in the FarmerBD-Backend repository and check the endpoint, the fields and the allowed values. Do not guess.
 
 ## 4. Daily work, step by step
@@ -212,7 +212,8 @@ For a sidebar and bottom tabs, look at `src/features/farmer/FarmerShell.tsx`. Fo
 
 **Design**
 
-- Follow the Figma design. Ask the team before you change a layout, colour, font or component style.
+- Follow the latest Figma design in `docs/design` (now V3). If a document in `docs` looks different from it, follow the Figma file.
+- Ask the team before you change a layout, colour, font or component style.
 - Use the theme classes (`bg-primary`, `text-muted`, `rounded-card`, `rounded-control`), not new colour codes.
 - Check every screen at 360px width, in light and dark theme.
 - Write every visible text in two languages: `t("English", "বাংলা")`.
@@ -294,6 +295,7 @@ If you are stuck for more than 30 minutes, send the team a screenshot of the ful
 - [ ] `npm run lint`, `npm run typecheck` and `npm run build` pass
 - [ ] Tested in the browser with your role, at 360px width
 - [ ] English and Bangla checked
+- [ ] The screen matches its frames in the latest design (V3)
 - [ ] Every item in the issue's checklist is done
 - [ ] No other member's files changed
 - [ ] Screenshot added to the pull request
