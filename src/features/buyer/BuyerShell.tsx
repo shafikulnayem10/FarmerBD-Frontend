@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LuBell, LuChevronLeft, LuHeart, LuHouse, LuPackage, LuShoppingCart, LuUser } from "react-icons/lu";
+import { LuBell, LuChevronLeft, LuHeart, LuHouse, LuLogIn, LuPackage, LuShoppingCart, LuUser, LuUserPlus } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -34,19 +34,25 @@ export function BuyerShell({
   children,
 }: Readonly<BuyerShellProps>) {
   const { t } = useLanguage();
-  const { user } = useAuth();
+  const { user, status } = useAuth();
   const pathname = usePathname();
 
   const showTabs = !title || tabPage;
   const BarTitle = desktopTitle ? "h1" : "p";
 
-  const tabs = [
-    { href: "/marketplace", icon: LuHouse, label: t("Home", "হোম") },
+  const home = { href: "/marketplace", icon: LuHouse, label: t("Home", "হোম") };
+  const buyerTabs = [
     { href: "/cart", icon: LuShoppingCart, label: t("Cart", "কার্ট") },
     { href: "/orders", icon: LuPackage, label: t("Orders", "অর্ডার") },
     { href: "/saved", icon: LuHeart, label: t("Saved", "সেভ করা") },
     { href: "/account", icon: LuUser, label: t("Account", "অ্যাকাউন্ট") },
   ];
+  const guestTabs = [
+    { href: "/login", icon: LuLogIn, label: t("Log in", "লগ ইন") },
+    { href: "/register", icon: LuUserPlus, label: t("Register", "রেজিস্টার") },
+  ];
+  let tabs = [home];
+  if (status !== "loading") tabs = [home, ...(user ? buyerTabs : guestTabs)];
 
   return (
     <div className={`flex min-h-screen flex-col ${showTabs ? "pb-16 md:pb-0" : ""}`}>
