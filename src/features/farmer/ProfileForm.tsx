@@ -1,15 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import {
-  LuCircleCheck,
   LuMapPin,
   LuSave,
   LuSprout,
   LuLoaderCircle,
 } from "react-icons/lu";
+import { showToast } from "@/components/Toast";
 import { profileSchema, type ProfileFormValues } from "@/features/farmer/profileSchema";
 import type { FarmerProfile } from "@/features/farmer/types";
 import { api, ApiError } from "@/lib/api";
@@ -53,7 +52,6 @@ interface ProfileFormProps {
 
 export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileFormProps>) {
   const { t } = useLanguage();
-  const [saved, setSaved] = useState(false);
   const schema = profileSchema(t);
 
   const {
@@ -80,20 +78,15 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
   });
   const division = useWatch({ control, name: "division" });
 
-  // Hide the "saved" message after a few seconds
-  useEffect(() => {
-    if (!saved) return;
-    const timer = setTimeout(() => setSaved(false), 4000);
-    return () => clearTimeout(timer);
-  }, [saved]);
-
   const save = handleSubmit(async (values) => {
-    setSaved(false);
     try {
       const result = await api.patch<FarmerProfile>("/farmers/me", values);
       onSaved(result.data);
       reset(getValues()); // what is on screen is now the saved data
-      setSaved(true);
+      showToast({
+        title: t("Profile saved", "প্রোফাইল সেভ হয়েছে"),
+        message: t("Your farm profile is up to date.", "আপনার খামারের প্রোফাইল হালনাগাদ আছে।"),
+      });
     } catch (reason) {
       const failure = reason as ApiError;
       setError("root", { message: failure.message });
@@ -110,7 +103,6 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
     "aria-invalid": Boolean(errors[field]),
     ...register(field, {
       onChange: () => {
-        setSaved(false);
         if (field === "division") setValue("district", "");
       },
     }),
@@ -285,16 +277,6 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
         </button>
       </div>
 
-      {/* Toast Notification */}
-      {saved && (
-        <div
-          role="status"
-          className="fixed inset-x-4 bottom-24 z-20 flex items-center gap-3 rounded-card border border-border bg-white p-4 text-sm font-semibold text-gray-900 shadow-[0_8px_24px_rgba(15,33,5,0.16)] md:bottom-24 md:left-auto md:right-6 md:w-80"
-        >
-          <LuCircleCheck className="h-5 w-5 shrink-0 text-primary" aria-hidden />
-          {t("Profile saved successfully.", "প্রোফাইল সফলভাবে সেভ হয়েছে।")}
-        </div>
-      )}
     </form>
   );
 }
