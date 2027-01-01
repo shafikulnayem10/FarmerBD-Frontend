@@ -20,12 +20,20 @@ export function useFormat() {
     money: (value: number | string) => `৳ ${number(value, 2)}`,
     /** "2026-12" → "Dec" */
     month: (key: string) => MONTHS[lang][Number(key.slice(5, 7)) - 1],
+    /** "2026-12-01" → "01 Dec 2026" */
+    date: (key: string) => {
+      const digits = (text: string) => (lang === "bn" ? text.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : text);
+      return `${digits(key.slice(8, 10))} ${MONTHS[lang][Number(key.slice(5, 7)) - 1]} ${digits(key.slice(0, 4))}`;
+    },
   };
 }
 
+/** Today in Bangladesh, as "2026-12-01". */
+export const todayInDhaka = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+
 /** The last `count` months in Bangladesh time, oldest first, as "2026-12". */
 export function lastMonths(count: number) {
-  const [year, month] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" }).split("-").map(Number);
+  const [year, month] = todayInDhaka().split("-").map(Number);
   return Array.from({ length: count }, (_, index) =>
     new Date(Date.UTC(year, month - count + index, 1)).toISOString().slice(0, 7),
   );
