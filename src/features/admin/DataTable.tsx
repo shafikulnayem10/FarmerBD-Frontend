@@ -7,8 +7,9 @@ import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { useFormat } from "@/features/admin/format";
-import { PAGE_SIZE, type useAdminList } from "@/features/admin/useAdminList";
+import { PAGE_SIZE } from "@/features/admin/useAdminList";
 import { useLanguage } from "@/lib/language";
+import type { useApi } from "@/lib/useApi";
 
 export interface Column<T> {
   label: string;
@@ -17,7 +18,8 @@ export interface Column<T> {
 }
 
 interface DataTableProps<T> {
-  list: ReturnType<typeof useAdminList<T>>;
+  /** From useAdminList, or from useApi for a list without pages. The page buttons need setPage. */
+  list: Omit<ReturnType<typeof useApi<T[]>>, "setData"> & { page?: number; setPage?: (page: number) => void };
   columns: Column<T>[];
   emptyTitle: string;
   emptyMessage?: string;
@@ -27,7 +29,7 @@ interface DataTableProps<T> {
 export function DataTable<T extends { id: string }>({ list, columns, emptyTitle, emptyMessage }: Readonly<DataTableProps<T>>) {
   const { t } = useLanguage();
   const { number } = useFormat();
-  const { data: rows, meta, page } = list;
+  const { data: rows, meta, page = 1, setPage } = list;
 
   if (list.error) return <ErrorState message={list.error} onRetry={list.reload} />;
   if (!rows) {
@@ -79,20 +81,22 @@ export function DataTable<T extends { id: string }>({ list, columns, emptyTitle,
           </tbody>
         </table>
       </div>
-      <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 text-xs text-muted">
-          {t(
-            `Showing ${range} · page ${number(page)} · max ${number(PAGE_SIZE)} per page`,
-            `${range} দেখানো হচ্ছে · পাতা ${number(page)} · প্রতি পাতায় সর্বোচ্চ ${number(PAGE_SIZE)}`,
-          )}
-        </p>
-        <Button size="small" variant="secondary" disabled={page <= 1} onClick={() => list.setPage(page - 1)}>
-          {t("Previous", "আগের")}
-        </Button>
-        <Button size="small" variant="secondary" disabled={page >= (meta?.totalPages ?? 1)} onClick={() => list.setPage(page + 1)}>
-          {t("Next", "পরের")}
-        </Button>
-      </div>
+      {setPage && (
+        <div className="flex items-center gap-2">
+          <p className="min-w-0 flex-1 text-xs text-muted">
+            {t(
+              `Showing ${range} · page ${number(page)} · max ${number(PAGE_SIZE)} per page`,
+              `${range} দেখানো হচ্ছে · পাতা ${number(page)} · প্রতি পাতায় সর্বোচ্চ ${number(PAGE_SIZE)}`,
+            )}
+          </p>
+          <Button size="small" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            {t("Previous", "আগের")}
+          </Button>
+          <Button size="small" variant="secondary" disabled={page >= (meta?.totalPages ?? 1)} onClick={() => setPage(page + 1)}>
+            {t("Next", "পরের")}
+          </Button>
+        </div>
+      )}
     </>
   );
 }

@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
       <Figures />
       <NeedsAttention />
       {fuelPrices.data?.length === 0 && (
-        <Link href="/admin/settings" className="flex items-start gap-2 rounded-control bg-warning-soft p-3 text-sm font-medium">
+        <Link href="/admin/settings?tab=fuel" className="flex items-start gap-2 rounded-control bg-warning-soft p-3 text-sm font-medium">
           <LuTriangleAlert className="h-[18px] w-[18px] shrink-0 text-warning" aria-hidden />
           {t(
             "Set the diesel price so delivery fees can be calculated.",
