@@ -1,21 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/FormFields";
 import { Modal } from "@/components/Modal";
 import { Skeleton } from "@/components/Skeleton";
-import { showToast } from "@/components/Toast";
 import type { AdminOrder, AvailableDriver } from "@/features/admin/dashboardTypes";
+import { VEHICLES } from "@/features/admin/labels";
+import { useSave } from "@/features/admin/useSave";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
-
-const VEHICLES: Record<string, { en: string; bn: string }> = {
-  PICKUP: { en: "PICKUP", bn: "পিকআপ" },
-  TRUCK: { en: "TRUCK", bn: "ট্রাক" },
-  COVERED_VAN: { en: "COVERED VAN", bn: "কাভার্ড ভ্যান" },
-};
 
 interface DialogProps {
   order: AdminOrder;
@@ -23,42 +17,24 @@ interface DialogProps {
   onDone: () => void;
 }
 
-/** Runs one change, then closes the dialog. The server message stays in the dialog if it fails. */
-function useSave({ onClose, onDone }: Pick<DialogProps, "onClose" | "onDone">) {
-  const { t } = useLanguage();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  async function save(change: () => Promise<unknown>, done: string) {
-    setBusy(true);
-    setError("");
-    try {
-      await change();
-      showToast({ title: done });
-      onDone();
-      onClose();
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : t("Something went wrong", "কিছু একটা সমস্যা হয়েছে"));
-      setBusy(false);
-    }
-  }
-
-  return { busy, error, setError, save };
-}
-
 export function AssignTransporterDialog({ order, onClose, onDone }: Readonly<DialogProps>) {
   const { t } = useLanguage();
-  const { busy, error, save } = useSave({ onClose, onDone });
+  const { busy, error, save } = useSave();
   const district = encodeURIComponent(order.pickupDistrict);
   const drivers = useApi<AvailableDriver[]>(
     `/admin/transporters?verificationStatus=VERIFIED&availability=AVAILABLE&district=${district}&limit=50`,
   );
 
-  const assign = (transporterId: string) =>
-    save(
+  async function assign(transporterId: string) {
+    const saved = await save(
       () => api.patch(`/admin/orders/${order.id}/assign-transporter`, { transporterId }),
       t("Transporter assigned", "পরিবহনকারী বরাদ্দ হয়েছে"),
     );
+    if (saved) {
+      onDone();
+      onClose();
+    }
+  }
 
   return (
     <Modal open title={t("Assign transporter", "পরিবহনকারী বরাদ্দ")} busy={busy} onClose={onClose}>
@@ -103,16 +79,20 @@ export function AssignTransporterDialog({ order, onClose, onDone }: Readonly<Dia
 
 export function RecordRefundDialog({ order, onClose, onDone }: Readonly<DialogProps>) {
   const { t } = useLanguage();
-  const { busy, error, setError, save } = useSave({ onClose, onDone });
+  const { busy, error, setError, save } = useSave();
 
-  function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const refundRef = String(new FormData(event.currentTarget).get("refundRef")).trim();
     if (!refundRef) return setError(t("Enter the refund reference.", "রিফান্ড রেফারেন্স লিখুন।"));
-    return save(
+    const saved = await save(
       () => api.post(`/admin/orders/${order.id}/refund`, { refundRef }),
       t("Refund recorded", "রিফান্ড নথিভুক্ত হয়েছে"),
     );
+    if (saved) {
+      onDone();
+      onClose();
+    }
   }
 
   return (
