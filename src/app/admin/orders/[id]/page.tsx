@@ -1,11 +1,12 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Button } from "@/components/Button";
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { CodeBadge, PaymentBadge } from "@/features/admin/CodeBadge";
+import { DetailRow } from "@/features/admin/DetailRow";
 import { useFormat } from "@/features/admin/format";
 import { AssignTransporterDialog, RecordRefundDialog } from "@/features/admin/OrderDialogs";
 import { OrderTimeline } from "@/features/admin/OrderTimeline";
@@ -94,29 +95,20 @@ function OrderSummary({ order }: Readonly<{ order: OrderDetail }>) {
         <span className="md:hidden"> {order.orderNumber}</span>
       </h2>
       <dl className="flex flex-col gap-2">
-        <Row label={t("Buyer", "ক্রেতা")}>{order.shipping.recipientName}</Row>
-        <Row label={t("Farm", "খামার")}>{order.farmName || "—"}</Row>
-        {driver && <Row label={t("Transporter", "পরিবহনকারী")}>{driver}</Row>}
+        <DetailRow label={t("Buyer", "ক্রেতা")}>{order.shipping.recipientName}</DetailRow>
+        <DetailRow label={t("Farm", "খামার")}>{order.farmName || "—"}</DetailRow>
+        {driver && <DetailRow label={t("Transporter", "পরিবহনকারী")}>{driver}</DetailRow>}
         {order.items.map((item) => (
-          <Row key={item.id} label={item.productName}>
+          <DetailRow key={item.id} label={item.productName}>
             {number(item.quantity)} {t(UNIT_LABELS[item.unit].en, UNIT_LABELS[item.unit].bn)} × {money(item.unitPrice)}
-          </Row>
+          </DetailRow>
         ))}
-        <Row label={t("Delivery fee", "ডেলিভারি ফি")}>{money(order.deliveryFee)}</Row>
+        <DetailRow label={t("Delivery fee", "ডেলিভারি ফি")}>{money(order.deliveryFee)}</DetailRow>
         <div className="flex gap-2 text-base">
           <dt className="flex-1 font-semibold">{t("Total", "মোট")}</dt>
           <dd className="font-bold">{money(order.totalAmount)}</dd>
         </div>
       </dl>
     </section>
-  );
-}
-
-function Row({ label, children }: Readonly<{ label: string; children: ReactNode }>) {
-  return (
-    <div className="flex gap-2">
-      <dt className="min-w-0 flex-1 text-muted [overflow-wrap:anywhere]">{label}</dt>
-      <dd className="max-w-[65%] text-right font-medium [overflow-wrap:anywhere]">{children}</dd>
-    </div>
   );
 }

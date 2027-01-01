@@ -7,6 +7,9 @@ const MONTHS = {
   bn: ["জানু", "ফেব", "মার্চ", "এপ্রি", "মে", "জুন", "জুল", "আগ", "সেপ", "অক্টো", "নভে", "ডিসে"],
 };
 
+/** "2026-12-23 10:12:00" */
+const inDhaka = (at: string) => new Date(at).toLocaleString("sv-SE", { timeZone: "Asia/Dhaka" });
+
 /** Numbers, money and months in the chosen language. Bangla uses Bangla digits, as in the design. */
 export function useFormat() {
   const { lang } = useLanguage();
@@ -14,6 +17,7 @@ export function useFormat() {
 
   const digits = (text: string) => (lang === "bn" ? text.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : text);
   const monthName = (key: string) => MONTHS[lang][Number(key.slice(5, 7)) - 1];
+  const day = (at: string) => `${digits(inDhaka(at).slice(8, 10))} ${monthName(inDhaka(at))}`;
   const number = (value: number | string, decimals = 0) =>
     Number(value).toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: 2 });
 
@@ -24,11 +28,10 @@ export function useFormat() {
     month: monthName,
     /** "2026-12-01" → "01 Dec 2026" */
     date: (key: string) => `${digits(key.slice(8, 10))} ${monthName(key)} ${digits(key.slice(0, 4))}`,
+    /** The day of a moment in Bangladesh time: "23 Dec" */
+    day,
     /** A moment in Bangladesh time: "23 Dec, 10:12" */
-    dateTime: (at: string) => {
-      const local = new Date(at).toLocaleString("sv-SE", { timeZone: "Asia/Dhaka" }); // "2026-12-23 10:12:00"
-      return `${digits(local.slice(8, 10))} ${monthName(local)}, ${digits(local.slice(11, 16))}`;
-    },
+    dateTime: (at: string) => `${day(at)}, ${digits(inDhaka(at).slice(11, 16))}`,
   };
 }
 

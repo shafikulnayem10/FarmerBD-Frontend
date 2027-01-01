@@ -21,7 +21,7 @@ export interface Column<T> {
 
 interface DataTableProps<T> {
   /** From useAdminList, or from useApi for a list without pages. The page buttons need setPage. */
-  list: Omit<ReturnType<typeof useApi<T[]>>, "setData"> & { page?: number; setPage?: (page: number) => void };
+  list: Omit<ReturnType<typeof useApi<T[]>>, "setData"> & { page?: number; pageSize?: number; setPage?: (page: number) => void };
   columns: Column<T>[];
   emptyTitle: string;
   emptyMessage?: string;
@@ -31,7 +31,7 @@ interface DataTableProps<T> {
 export function DataTable<T extends { id: string }>({ list, columns, emptyTitle, emptyMessage }: Readonly<DataTableProps<T>>) {
   const { t } = useLanguage();
   const { number } = useFormat();
-  const { data: rows, meta, page = 1, setPage } = list;
+  const { data: rows, meta, page = 1, pageSize = PAGE_SIZE, setPage } = list;
 
   if (list.error) return <ErrorState message={list.error} onRetry={list.reload} />;
   if (!rows) {
@@ -47,7 +47,7 @@ export function DataTable<T extends { id: string }>({ list, columns, emptyTitle,
     return <EmptyState size="small" icon={<LuSearch aria-hidden />} title={emptyTitle} message={emptyMessage} />;
   }
 
-  const first = (page - 1) * PAGE_SIZE + 1;
+  const first = (page - 1) * pageSize + 1;
   const range = `${number(first)}–${number(first + rows.length - 1)}`;
 
   return (
@@ -87,8 +87,8 @@ export function DataTable<T extends { id: string }>({ list, columns, emptyTitle,
         <div className="flex items-center gap-2">
           <p className="min-w-0 flex-1 text-xs text-muted">
             {t(
-              `Showing ${range} · page ${number(page)} · max ${number(PAGE_SIZE)} per page`,
-              `${range} দেখানো হচ্ছে · পাতা ${number(page)} · প্রতি পাতায় সর্বোচ্চ ${number(PAGE_SIZE)}`,
+              `Showing ${range} · page ${number(page)} · max ${number(pageSize)} per page`,
+              `${range} দেখানো হচ্ছে · পাতা ${number(page)} · প্রতি পাতায় সর্বোচ্চ ${number(pageSize)}`,
             )}
           </p>
           <Button size="small" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>

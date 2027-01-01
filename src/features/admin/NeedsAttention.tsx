@@ -7,6 +7,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import type { AdminOrder, AdminPayment, ProductReport } from "@/features/admin/dashboardTypes";
 import { useFormat } from "@/features/admin/format";
+import { REPORT_REASONS } from "@/features/admin/labels";
 import { AssignTransporterDialog, RecordRefundDialog } from "@/features/admin/OrderDialogs";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
@@ -17,16 +18,6 @@ const BADGES = {
   refund: { en: "REFUND", bn: "রিফান্ড", style: WARNING },
   pending: { en: "PENDING", bn: "অপেক্ষমাণ", style: WARNING },
   failed: { en: "FAILED", bn: "ব্যর্থ", style: "bg-danger-soft text-danger" },
-};
-
-const REASONS: Record<string, { en: string; bn: string }> = {
-  INCORRECT_INFO: { en: "incorrect information", bn: "ভুল তথ্য" },
-  MISLEADING_PRICE: { en: "misleading price", bn: "বিভ্রান্তিকর দাম" },
-  FAKE_OR_DUPLICATE: { en: "fake or duplicate", bn: "ভুয়া বা ডুপ্লিকেট" },
-  SUSPICIOUS_SELLER: { en: "suspicious seller", bn: "সন্দেহজনক বিক্রেতা" },
-  INAPPROPRIATE_CONTENT: { en: "inappropriate content", bn: "অনুপযুক্ত বিষয়বস্তু" },
-  QUALITY_CONCERN: { en: "quality concern", bn: "মান নিয়ে অভিযোগ" },
-  OTHER: { en: "other", bn: "অন্যান্য" },
 };
 
 interface Row {
@@ -81,11 +72,11 @@ export function NeedsAttention() {
         action: <Button size="small" variant="secondary" onClick={() => setRefunding(order)}>{t("Record", "নথিভুক্ত করুন")}</Button>,
       })),
       ...reports.data.map((report): Row => {
-        const reason = REASONS[report.reason] ?? REASONS.OTHER;
+        const reason = REPORT_REASONS[report.reason] ?? REPORT_REASONS.OTHER;
         return {
           key: report.id,
           item: t("Product report", "পণ্য অভিযোগ"),
-          detail: `${report.product?.name ?? "—"} · ${t(reason.en, reason.bn)}`,
+          detail: `${report.product?.name ?? "—"} · ${t(reason.en.toLowerCase(), reason.bn)}`,
           badge: "pending",
           action: <Link href={`/admin/product-reports/${report.id}`} className={small}>{t("Review", "রিভিউ দিন")}</Link>,
         };

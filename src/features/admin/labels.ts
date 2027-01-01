@@ -23,7 +23,17 @@ export const TIERS = {
   PREMIUM: { en: "PREMIUM", bn: "প্রিমিয়াম" },
 };
 
-/** Account, verification, order, delivery and payment statuses. */
+export const REPORT_REASONS: Record<string, { en: string; bn: string }> = {
+  INCORRECT_INFO: { en: "Incorrect information", bn: "ভুল তথ্য" },
+  MISLEADING_PRICE: { en: "Misleading price", bn: "বিভ্রান্তিকর দাম" },
+  FAKE_OR_DUPLICATE: { en: "Fake or duplicate", bn: "ভুয়া বা ডুপ্লিকেট" },
+  SUSPICIOUS_SELLER: { en: "Suspicious seller", bn: "সন্দেহজনক বিক্রেতা" },
+  INAPPROPRIATE_CONTENT: { en: "Inappropriate content", bn: "অনুপযুক্ত বিষয়বস্তু" },
+  QUALITY_CONCERN: { en: "Quality concern", bn: "মান নিয়ে অভিযোগ" },
+  OTHER: { en: "Other", bn: "অন্যান্য" },
+};
+
+/** Every status the admin pages show. */
 export const STATUSES: Record<string, { en: string; bn: string; tone: BadgeTone }> = {
   ACTIVE: { en: "ACTIVE", bn: "চলমান", tone: "primary" },
   SUSPENDED: { en: "SUSPENDED", bn: "স্থগিত", tone: "danger" },
@@ -31,6 +41,14 @@ export const STATUSES: Record<string, { en: string; bn: string; tone: BadgeTone 
   VERIFIED: { en: "VERIFIED", bn: "যাচাইকৃত", tone: "primary" },
   INACTIVE: { en: "INACTIVE", bn: "নিষ্ক্রিয়", tone: "muted" },
   REJECTED: { en: "REJECTED", bn: "প্রত্যাখ্যাত", tone: "danger" },
+  OUT_OF_STOCK: { en: "OUT OF STOCK", bn: "স্টক নেই", tone: "warning" },
+  DRAFT: { en: "DRAFT", bn: "খসড়া", tone: "muted" },
+  ARCHIVED: { en: "ARCHIVED", bn: "আর্কাইভ", tone: "muted" },
+  BLOCKED: { en: "BLOCKED", bn: "ব্লক করা", tone: "danger" },
+  UNDER_REVIEW: { en: "UNDER REVIEW", bn: "পর্যালোচনাধীন", tone: "info" },
+  RESOLVED: { en: "RESOLVED", bn: "নিষ্পন্ন", tone: "primary" },
+  VISIBLE: { en: "VISIBLE", bn: "দৃশ্যমান", tone: "primary" },
+  HIDDEN: { en: "HIDDEN", bn: "লুকানো", tone: "danger" },
   PAYMENT_PENDING: { en: "PAYMENT PENDING", bn: "পেমেন্ট বাকি", tone: "warning" },
   ACCEPTED: { en: "ACCEPTED", bn: "গৃহীত", tone: "info" },
   PREPARING: { en: "PREPARING", bn: "প্রস্তুত হচ্ছে", tone: "info" },
