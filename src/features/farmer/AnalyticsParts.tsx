@@ -56,6 +56,27 @@ export function UpgradeCard() {
   );
 }
 
+export function PremiumLock() {
+  const { t } = useLanguage();
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex w-full flex-col items-center gap-2 rounded-card border border-sun bg-sun-soft p-4 text-center">
+        <LuLock className="h-7 w-7" aria-hidden />
+        <h2 className="text-lg font-bold">{t("This is a Premium feature", "এটি একটি প্রিমিয়াম সুবিধা")}</h2>
+        <p className="text-xs text-muted">
+          {t(
+            "Sales analytics up to 24 months, demand and price trends, seasonality, recommendations and CSV export.",
+            "২৪ মাস পর্যন্ত বিক্রি বিশ্লেষণ, চাহিদা ও দামের ধারা, মৌসুম, পরামর্শ এবং CSV এক্সপোর্ট।",
+          )}
+        </p>
+      </div>
+      <Link href="/farmer/subscription" className={buttonClass({ className: "min-w-45" })}>
+        {t("View plans", "প্ল্যান দেখুন")}
+      </Link>
+    </div>
+  );
+}
+
 interface ChipsProps {
   label: string;
   options: { value: number; label: string }[];

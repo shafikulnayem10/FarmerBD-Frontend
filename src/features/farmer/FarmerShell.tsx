@@ -46,6 +46,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
     password: t("Change password", "পাসওয়ার্ড বদলান"),
     more: t("More", "আরও"),
     notifications: t("Notifications", "নোটিফিকেশন"),
+    payment: t("Payment result", "পেমেন্টের ফলাফল"),
   };
 
   const tabs = [
@@ -92,7 +93,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
   const insightPage = section === "analytics" ? parts[3] : undefined;
   if (insightPage) title = insightTitles[insightPage] ?? title;
 
-  const hideTabs = section === "profile" || section === "password" || Boolean(productPage) || Boolean(insightPage);
+  const hideTabs = section === "profile" || section === "password" || section === "payment" || Boolean(productPage) || Boolean(insightPage);
 
   const sideRow = "flex items-center gap-3 rounded-control border-l-4 px-3 py-2 text-left text-sm";
   const sideIdle = "border-transparent font-medium hover:bg-primary-soft";
