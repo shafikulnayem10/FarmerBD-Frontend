@@ -10,7 +10,7 @@ export interface AdminDashboard {
 
 /** GET /admin/analytics/platform (last 30 days by default) */
 export interface PlatformAnalytics {
-  orders: { total: number };
+  orders: { total: number; completedGoodsValue: number; sellingFarmers: number; buyingBuyers: number };
   platformRevenue: { amount: number };
 }
 
