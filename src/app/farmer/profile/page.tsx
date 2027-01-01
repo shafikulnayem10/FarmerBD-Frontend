@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { ProfileForm } from "@/features/farmer/ProfileForm";
 import { ProfilePhoto } from "@/features/farmer/ProfilePhoto";
 import type { FarmerProfile, VerificationStatus } from "@/features/farmer/types";
@@ -16,25 +18,15 @@ export default function FarmerProfilePage() {
   const { t } = useLanguage();
   const { data: profile, setData: setProfile, error, reload } = useApi<FarmerProfile>("/farmers/me");
 
-  if (error) {
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p role="alert" className="text-danger">{error}</p>
-        <button type="button" onClick={reload} className="rounded-control bg-primary px-4 py-3 font-semibold text-white">
-          {t("Try again", "আবার চেষ্টা করুন")}
-        </button>
-      </div>
-    );
-  }
+  if (error) return <ErrorState message={error} onRetry={reload} />;
 
   if (!profile) {
     return (
-      <div role="status" className="flex max-w-[656px] animate-pulse flex-col gap-4">
-        <span className="sr-only">{t("Loading your farm profile...", "খামারের প্রোফাইল লোড হচ্ছে...")}</span>
+      <SkeletonGroup label={t("Loading your farm profile...", "খামারের প্রোফাইল লোড হচ্ছে...")} className="flex max-w-[656px] flex-col gap-4">
         {[1, 2, 3, 4].map((row) => (
-          <div key={row} className="h-12 rounded-control bg-border" />
+          <Skeleton key={row} className="h-12" />
         ))}
-      </div>
+      </SkeletonGroup>
     );
   }
 

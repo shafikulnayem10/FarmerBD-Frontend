@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LuTriangleAlert } from "react-icons/lu";
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { AtAGlance, MyProfileCard, PendingOrders } from "@/features/farmer/DashboardDetails";
 import type { AnalyticsOverview } from "@/features/farmer/dashboardTypes";
 import type { FarmerOrder } from "@/features/farmer/orderTypes";
@@ -13,7 +15,7 @@ import { useApi } from "@/lib/useApi";
 
 const DashboardCharts = dynamic(() => import("@/features/farmer/DashboardCharts"), {
   ssr: false,
-  loading: () => <div className="h-64 animate-pulse rounded-card bg-border" />,
+  loading: () => <Skeleton className="h-64 animate-pulse" />,
 });
 
 const STATUS: Record<VerificationStatus, { en: string; bn: string }> = {
@@ -25,29 +27,14 @@ const STATUS: Record<VerificationStatus, { en: string; bn: string }> = {
 function Loading() {
   const { t } = useLanguage();
   return (
-    <div role="status" className="flex animate-pulse flex-col gap-3">
-      <span className="sr-only">{t("Loading your dashboard...", "ড্যাশবোর্ড লোড হচ্ছে...")}</span>
-      <div className="h-36 rounded-panel bg-border" />
+    <SkeletonGroup label={t("Loading your dashboard...", "ড্যাশবোর্ড লোড হচ্ছে...")}>
+      <Skeleton className="h-36" />
       <div className="grid gap-3 md:grid-cols-3">
         {[1, 2, 3].map((card) => (
-          <div key={card} className="h-28 rounded-card bg-border" />
+          <Skeleton key={card} className="h-28" />
         ))}
       </div>
-    </div>
-  );
-}
-
-function Failed({ message, onRetry }: Readonly<{ message: string; onRetry: () => void }>) {
-  const { t } = useLanguage();
-  return (
-    <div className="flex flex-col items-start gap-3">
-      <p role="alert" className="text-danger">
-        {message}
-      </p>
-      <button type="button" onClick={onRetry} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-        {t("Try again", "আবার চেষ্টা করুন")}
-      </button>
-    </div>
+    </SkeletonGroup>
   );
 }
 
@@ -90,7 +77,7 @@ function Figures({ district }: Readonly<{ district: string | null }>) {
   const { data, loading, error, reload } = useApi<AnalyticsOverview>("/analytics/me/overview");
   const pending = useApi<FarmerOrder[]>("/farmers/me/orders?status=PENDING&limit=2");
 
-  if (error) return <Failed message={error} onRetry={reload} />;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
   if (!data || loading) return <Loading />;
 
   return (
@@ -111,7 +98,7 @@ export default function FarmerHomePage() {
   const { t } = useLanguage();
   const { data: profile, loading, error, reload } = useApi<FarmerProfile>("/farmers/me");
 
-  if (error) return <Failed message={error} onRetry={reload} />;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
   if (!profile || loading) return <Loading />;
 
   const status = STATUS[profile.verificationStatus];

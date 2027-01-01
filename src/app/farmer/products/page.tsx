@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LuLeaf, LuPlus } from "react-icons/lu";
+import { LuLeaf, LuPlus, LuSearch } from "react-icons/lu";
+import { Button, buttonClass } from "@/components/Button";
+import { EmptyState } from "@/components/EmptyState";
+import { ErrorState } from "@/components/ErrorState";
+import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { PRODUCT_STATUS, ProductCard } from "@/features/farmer/ProductCard";
 import type { FarmerProduct, ProductStatus } from "@/features/farmer/types";
 import { useLanguage } from "@/lib/language";
@@ -32,17 +36,24 @@ export default function FarmerProductsPage() {
 
   if (noProductsYet) {
     return (
-      <div className="mx-auto flex max-w-md flex-col items-center gap-3 py-8 text-center">
-        <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-primary-soft text-primary">
-          <LuLeaf className="h-9 w-9" aria-hidden />
-        </span>
-        <h2 className="mt-6 text-xl font-bold">{t("No products yet", "এখনো কোনো পণ্য নেই")}</h2>
-        <p className="text-sm text-muted">{t("Add your first product to start selling.", "বিক্রি শুরু করতে প্রথম পণ্য যোগ করুন।")}</p>
-        <Link href="/farmer/products/new" className={MAIN_BUTTON}>
-          {t("Add your first product", "প্রথম পণ্য যোগ করুন")}
-        </Link>
-      </div>
+      <EmptyState
+        size="small"
+        icon={<LuLeaf aria-hidden />}
+        title={t("No products yet", "এখনো কোনো পণ্য নেই")}
+        message={t("Add your first product to start selling.", "বিক্রি শুরু করতে প্রথম পণ্য যোগ করুন।")}
+        action={
+          <Link href="/farmer/products/new" className={buttonClass({ className: "min-w-45" })}>
+            {t("Add your first product", "প্রথম পণ্য যোগ করুন")}
+          </Link>
+        }
+      />
     );
+  }
+
+  function clearFilters() {
+    setStatus("");
+    setSearch("");
+    setPage(1);
   }
 
   return (
@@ -82,23 +93,24 @@ export default function FarmerProductsPage() {
       </div>
 
       {error ? (
-        <div className="flex flex-col items-start gap-3">
-          <p role="alert" className="text-danger">{error}</p>
-          <button type="button" onClick={reload} className="min-h-11 rounded-control bg-primary px-4 font-semibold text-white">
-            {t("Try again", "আবার চেষ্টা করুন")}
-          </button>
-        </div>
-      ) : !products ? (
-        <div role="status" className="flex animate-pulse flex-col gap-3">
-          <span className="sr-only">{t("Loading products...", "পণ্য লোড হচ্ছে...")}</span>
+        <ErrorState message={error} onRetry={reload} />
+      ) : !products || (loading && products.length === 0) ? (
+        <SkeletonGroup label={t("Loading products...", "পণ্য লোড হচ্ছে...")}>
           {[1, 2, 3, 4].map((row) => (
-            <div key={row} className="h-16 rounded-card bg-border" />
+            <Skeleton key={row} className="h-16" />
           ))}
-        </div>
+        </SkeletonGroup>
       ) : products.length === 0 ? (
-        <p className="py-8 text-center text-muted">
-          {loading ? t("Loading products...", "পণ্য লোড হচ্ছে...") : t("No products match.", "কোনো পণ্য মেলেনি।")}
-        </p>
+        <EmptyState
+          icon={<LuSearch aria-hidden />}
+          title={t("No products match", "কোনো পণ্য মেলেনি")}
+          message={t("Try clearing your filters.", "ফিল্টার মুছে আবার দেখুন।")}
+          action={
+            <Button className="min-w-45" onClick={clearFilters}>
+              {t("Clear filters", "ফিল্টার মুছুন")}
+            </Button>
+          }
+        />
       ) : (
         <ul className={`flex flex-col gap-3 ${loading ? "opacity-60" : ""}`}>
           {products.map((product) => (
