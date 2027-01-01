@@ -51,17 +51,19 @@ export function OrderPlaced({ groupId }: Readonly<{ groupId: string }>) {
           {orders.map((order) => {
             const status = ORDER_STATUS[order.status];
             return (
-              <li
-                key={order.id}
-                className="flex items-center justify-between gap-3 rounded-card border border-border bg-white p-3"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold break-words">
-                    {order.orderNumber} · {order.farmName ?? t("Farm", "খামার")}
-                  </p>
-                  <p className="text-xs text-muted">{formatMoney(order.totalAmount)}</p>
-                </div>
-                <StatusBadge tone={status.tone}>{t(status.en, status.bn)}</StatusBadge>
+              <li key={order.id}>
+                <Link
+                  href={`/orders/${order.id}`}
+                  className="flex items-center justify-between gap-3 rounded-card border border-border bg-white p-3 hover:border-primary"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold break-words">
+                      {order.orderNumber} · {order.farmName ?? t("Farm", "খামার")}
+                    </p>
+                    <p className="text-xs text-muted">{formatMoney(order.totalAmount)}</p>
+                  </div>
+                  <StatusBadge tone={status.tone}>{t(status.en, status.bn)}</StatusBadge>
+                </Link>
               </li>
             );
           })}

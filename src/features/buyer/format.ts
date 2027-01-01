@@ -42,3 +42,12 @@ export function formatDate(value: string, lang: "en" | "bn") {
   const date = new Date(new Date(value).getTime() + 6 * 60 * 60 * 1000);
   return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
+
+/** "23 Dec, 10:12 AM" in Bangladesh time */
+export function formatDateTime(value: string, lang: "en" | "bn") {
+  const date = new Date(new Date(value).getTime() + 6 * 60 * 60 * 1000);
+  const hour = date.getUTCHours();
+  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
+  const time = `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
+  return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]}, ${time}`;
+}

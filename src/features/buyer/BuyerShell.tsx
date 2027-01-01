@@ -21,6 +21,8 @@ interface BuyerShellProps {
   cartIcon?: boolean;
   /** true: a main page with a title, so it has the bottom tabs and no back button. */
   tabPage?: boolean;
+  /** true: the phone bar is dark green and has the notification bell. */
+  greenBar?: boolean;
   children: React.ReactNode;
 }
 
@@ -31,6 +33,7 @@ export function BuyerShell({
   desktopTitle = true,
   cartIcon = false,
   tabPage = false,
+  greenBar = false,
   children,
 }: Readonly<BuyerShellProps>) {
   const { t } = useLanguage();
@@ -58,7 +61,7 @@ export function BuyerShell({
     <div className={`flex min-h-screen flex-col ${showTabs ? "pb-16 md:pb-0" : ""}`}>
       <SiteNavbar className="hidden md:block" />
 
-      {title ? (
+      {title && !greenBar ? (
         <header className="flex h-14 items-center gap-1 border-b border-border bg-white px-3 md:hidden">
           <Link href="/" aria-label="FarmerBD" className="flex min-h-11 shrink-0 items-center">
             <Logo />
@@ -90,10 +93,19 @@ export function BuyerShell({
         </header>
       ) : (
         <header className="flex h-14 items-center gap-2 bg-primary-deep px-4 text-white md:hidden">
-          <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 text-lg font-semibold">
-            <Logo onDark />
-            FarmerBD
-          </Link>
+          {title ? (
+            <>
+              <Link href="/" aria-label="FarmerBD" className="flex min-h-11 shrink-0 items-center">
+                <Logo onDark />
+              </Link>
+              <h1 className="mr-auto pl-3 text-lg font-semibold">{t(title.en, title.bn)}</h1>
+            </>
+          ) : (
+            <Link href="/" className="mr-auto flex min-h-11 items-center gap-2 text-lg font-semibold">
+              <Logo onDark />
+              FarmerBD
+            </Link>
+          )}
           <LanguageToggle />
           {user && (
             <Link
