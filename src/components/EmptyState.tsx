@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 const TONES = {
   primary: "bg-primary-soft text-primary",
   danger: "bg-danger-soft text-danger",
+  warning: "bg-sun-soft text-warning",
+  info: "bg-primary-soft text-info",
 };
 const SIZES = {
   medium: "my-[52px] h-24 w-24 [&>svg]:h-11 [&>svg]:w-11",

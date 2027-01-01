@@ -15,18 +15,19 @@ interface ErrorStateProps {
 export function ErrorState({ message, onRetry, children }: Readonly<ErrorStateProps>) {
   const { t } = useLanguage();
   const detail = message.replace(/^Something went wrong\.\s*/, "");
+  const throttled = /too many/i.test(message);
 
   return (
     <div role="alert">
       <EmptyState
-        tone="danger"
+        tone={throttled ? "warning" : "danger"}
         icon={<LuTriangleAlert aria-hidden />}
-        title={t("Something went wrong", "কিছু একটা সমস্যা হয়েছে")}
-        message={detail}
+        title={throttled ? t("Too many attempts", "অনেকবার চেষ্টা হয়েছে") : t("Something went wrong", "কিছু একটা সমস্যা হয়েছে")}
+        message={throttled ? t("Try again in a minute.", "এক মিনিট পরে আবার চেষ্টা করুন।") : detail}
         action={
           <>
             <Button className="min-w-45" onClick={onRetry}>
-              {t("Retry", "আবার চেষ্টা করুন")}
+              {throttled ? t("OK", "ঠিক আছে") : t("Retry", "আবার চেষ্টা করুন")}
             </Button>
             {children}
           </>
