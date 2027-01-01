@@ -3,12 +3,13 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LuTriangleAlert } from "react-icons/lu";
+import { AtAGlance, MyProfileCard, PendingOrders } from "@/features/farmer/DashboardDetails";
 import type { AnalyticsOverview } from "@/features/farmer/dashboardTypes";
+import type { FarmerOrder } from "@/features/farmer/orderTypes";
 import type { FarmerProfile, VerificationStatus } from "@/features/farmer/types";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
-
 
 const DashboardCharts = dynamic(() => import("@/features/farmer/DashboardCharts"), {
   ssr: false,
@@ -50,9 +51,9 @@ function Failed({ message, onRetry }: Readonly<{ message: string; onRetry: () =>
   );
 }
 
-function StatCards({ overview }: Readonly<{ overview: AnalyticsOverview }>) {
+function StatCards({ overview, pendingOrders }: Readonly<{ overview: AnalyticsOverview; pendingOrders: number }>) {
   const { t } = useLanguage();
-  const { sales, pendingOrders, rating } = overview;
+  const { sales, rating } = overview;
 
   const card = "flex flex-col gap-1 rounded-card p-4 text-white";
   const label = "text-xs opacity-90";
@@ -84,16 +85,23 @@ function StatCards({ overview }: Readonly<{ overview: AnalyticsOverview }>) {
 }
 
 
-function Figures() {
+function Figures({ district }: Readonly<{ district: string | null }>) {
+  const { user } = useAuth();
   const { data, loading, error, reload } = useApi<AnalyticsOverview>("/analytics/me/overview");
+  const pending = useApi<FarmerOrder[]>("/farmers/me/orders?status=PENDING&limit=2");
 
   if (error) return <Failed message={error} onRetry={reload} />;
   if (!data || loading) return <Loading />;
 
   return (
     <>
-      <StatCards overview={data} />
+      <StatCards overview={data} pendingOrders={pending.meta?.total ?? data.pendingOrders} />
       <DashboardCharts products={data.topProducts} totalRevenue={data.sales.revenue} />
+      <div className="grid gap-3 lg:grid-cols-2">
+        <MyProfileCard name={user?.fullName ?? ""} email={user?.email ?? ""} district={district} tier={data.tier} />
+        <AtAGlance overview={data} />
+      </div>
+      <PendingOrders orders={pending.data} loading={pending.loading} error={pending.error} onRetry={pending.reload} />
     </>
   );
 }
@@ -140,7 +148,7 @@ export default function FarmerHomePage() {
         </p>
       )}
 
-      <Figures />
+      <Figures district={profile.district} />
     </div>
   );
 }
