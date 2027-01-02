@@ -12,7 +12,6 @@
     "test:report": "playwright test -c playwright.report.config.ts"
   },
   "dependencies": {
-    "@fontsource/hind-siliguri": "^6.0.0",
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "@hookform/resolvers": "^7.0.37",
