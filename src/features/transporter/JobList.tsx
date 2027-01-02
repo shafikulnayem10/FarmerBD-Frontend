@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LuSearch, LuTriangleAlert } from "react-icons/lu";
 import { Button } from "@/components/Button";
@@ -8,7 +9,6 @@ import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Pagination } from "@/components/Pagination";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
-import { showToast } from "@/components/Toast";
 import { JobCard } from "@/features/transporter/JobCard";
 import { readJob, type Job, type JobAnswer } from "@/features/transporter/jobs";
 import { api, type ApiError } from "@/lib/api";
@@ -19,6 +19,7 @@ const NOTICE = "flex items-center gap-2 rounded-control bg-warning-soft px-3 py-
 
 export function JobList({ available }: Readonly<{ available: boolean }>) {
   const { t } = useLanguage();
+  const router = useRouter();
   const [page, setPage] = useState(1);
   const [claiming, setClaiming] = useState("");
   const [failure, setFailure] = useState<ApiError | null>(null);
@@ -41,8 +42,7 @@ export function JobList({ available }: Readonly<{ available: boolean }>) {
     setFailure(null);
     try {
       await api.post(`/transporters/me/jobs/${encodeURIComponent(job.orderId)}/claim`);
-      showToast({ title: t("Job claimed", "কাজটি আপনার হয়েছে"), message: job.orderNumber });
-      reloadWithoutJob();
+      router.push("/transporter/deliveries"); // opens the new delivery
     } catch (reason) {
       const failed = reason as ApiError;
       setFailure(failed);

@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { LuBell, LuChevronLeft, LuHouse, LuLogOut, LuPackage, LuSearch, LuTruck, LuWallet } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
+import { PageTitleContext } from "@/features/admin/pageTitle";
 import { UnreadBadge } from "@/features/notifications/UnreadBadge";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
@@ -16,6 +18,7 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
   const { t } = useLanguage();
   const { user, logout } = useAuth();
   const section = usePathname().split("/")[2] ?? "";
+  const [pageTitle, setPageTitle] = useState(""); // set by a page, for example "Delivery FBD-1042"
   const isHome = section === "";
   const isSubPage = section === "vehicle" || section === "password"; // opened from Home, no bottom tabs
 
@@ -88,7 +91,7 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
               <span className="sr-only md:not-sr-only">{t("Back", "ফিরে যান")}</span>
             </Link>
           )}
-          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold md:text-xl">{titles[section] ?? "FarmerBD"}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold md:text-xl">{pageTitle || (titles[section] ?? "FarmerBD")}</h1>
           <LanguageToggle />
           {isHome && (
             <Link
@@ -102,7 +105,9 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
           )}
         </header>
 
-        <main className="w-full max-w-[1048px] flex-1 p-4 pb-24 md:p-6">{children}</main>
+        <main className="w-full max-w-[1048px] flex-1 p-4 pb-24 md:p-6">
+          <PageTitleContext value={setPageTitle}>{children}</PageTitleContext>
+        </main>
       </div>
 
       {!isSubPage && (
