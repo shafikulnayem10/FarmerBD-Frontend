@@ -28,7 +28,7 @@ export function VehicleForm({ profile }: Readonly<{ profile: TransporterProfile 
     defaultValues: {
       vehicleType: profile.vehicleType ?? "",
       vehicleNumber: profile.vehicleNumber ?? "",
-      capacityKg: profile.capacityKg === null ? "" : String(Number(profile.capacityKg)),
+      capacityKg: String(profile.capacityKg ?? ""),
       licenseNumber: profile.licenseNumber ?? "",
       baseDistrict: profile.baseDistrict ?? "",
       serviceDistricts: profile.serviceDistricts ?? [],

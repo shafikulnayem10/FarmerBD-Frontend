@@ -11,7 +11,6 @@ import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { showToast } from "@/components/Toast";
 import { CodeBadge } from "@/features/admin/CodeBadge";
 import { usePageTitle } from "@/features/admin/pageTitle";
-import { UNITS } from "@/features/farmer/ProductCard";
 import { readDelivery, type DeliveryAnswer, type DeliveryStatus } from "@/features/transporter/deliveries";
 import { DeliveryReasonDialog } from "@/features/transporter/DeliveryReasonDialog";
 import { PastDelivery } from "@/features/transporter/PastDelivery";
@@ -145,25 +144,18 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
         <StopCard label={t("Pickup", "পিকআপ")} stop={delivery.pickup} />
         <StopCard label={t("Drop", "পৌঁছানো")} stop={delivery.drop} />
 
-        <section className="flex flex-col gap-2 rounded-card border border-border bg-white p-3 text-sm">
-          {delivery.items.map((item, index) => (
-            <p key={index} className="flex justify-between gap-3">
-              <span className="min-w-0 break-words text-muted">{item.productName}</span>
-              <span className="shrink-0">
-                {Number(item.quantity)} {UNITS[item.unit] ? t(UNITS[item.unit].en, UNITS[item.unit].bn) : item.unit}
-              </span>
-            </p>
-          ))}
-          {delivery.payment === "cash" && (
-            <p className="flex justify-between gap-3 text-base font-bold">
-              <span>{t("Collect cash", "নগদ নিন")}</span>
-              <span className="shrink-0">{delivery.total === null ? "—" : formatMoney(delivery.total)}</span>
-            </p>
-          )}
-          {delivery.payment === "paid" && (
-            <p className="font-semibold text-primary">{t("Paid online. Do not collect cash.", "অনলাইনে পরিশোধিত। নগদ নেবেন না।")}</p>
-          )}
-        </section>
+        {delivery.cashToCollect !== null && (
+          <section className="rounded-card border border-border bg-white p-3 text-sm">
+            {delivery.cashToCollect > 0 ? (
+              <p className="flex justify-between gap-3 text-base font-bold">
+                <span>{t("Collect cash", "নগদ নিন")}</span>
+                <span className="shrink-0">{formatMoney(delivery.cashToCollect)}</span>
+              </p>
+            ) : (
+              <p className="font-semibold text-primary">{t("Already paid. Do not collect cash.", "আগেই পরিশোধিত। নগদ নেবেন না।")}</p>
+            )}
+          </section>
+        )}
       </div>
 
       {/* The side space of the second button keeps it clear of the floating assistant button on a phone. */}

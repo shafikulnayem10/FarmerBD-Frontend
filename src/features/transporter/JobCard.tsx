@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/Button";
-import { UNITS } from "@/features/farmer/ProductCard";
 import type { Job } from "@/features/transporter/jobs";
 import { useLanguage } from "@/lib/language";
 import { formatMoney } from "@/lib/money";
@@ -15,14 +14,7 @@ interface JobCardProps {
 
 export function JobCard({ job, claiming, disabled, onClaim }: Readonly<JobCardProps>) {
   const { t } = useLanguage();
-  const [first, ...others] = job.items;
-  const unit = first && UNITS[first.unit];
-
-  const details = [
-    job.distanceKm !== null && `${job.distanceKm} ${t("km", "কিমি")}`,
-    first &&
-      `${first.productName} ${Number(first.quantity)} ${unit ? t(unit.en, unit.bn) : first.unit}${others.length > 0 ? ` +${others.length}` : ""}`,
-  ].filter(Boolean);
+  const details = [job.distanceKm !== null && `${job.distanceKm} ${t("km", "কিমি")}`, job.itemSummary].filter(Boolean);
 
   return (
     <li className="flex flex-col gap-2 rounded-card border border-border bg-white p-3">
@@ -42,7 +34,7 @@ export function JobCard({ job, claiming, disabled, onClaim }: Readonly<JobCardPr
           </p>
         )}
       </div>
-      {details.length > 0 && <p className="text-xs text-muted">{details.join(" · ")}</p>}
+      {details.length > 0 && <p className="break-words text-xs text-muted">{details.join(" · ")}</p>}
       <Button
         loading={claiming}
         disabled={disabled}
