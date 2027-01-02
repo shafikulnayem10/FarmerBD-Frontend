@@ -4,9 +4,10 @@ import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { AvailabilityCard } from "@/features/transporter/AvailabilityCard";
+import { HomeCards } from "@/features/transporter/HomeCards";
+import { HomeCharts } from "@/features/transporter/HomeCharts";
 import { HomeMenu } from "@/features/transporter/HomeMenu";
 import { NotVerified } from "@/features/transporter/NotVerified";
-import { OpenJobsCard } from "@/features/transporter/OpenJobsCard";
 import type { TransporterProfile } from "@/features/transporter/types";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
@@ -41,7 +42,8 @@ export default function TransporterHomePage() {
             </StatusBadge>
           </div>
           <AvailabilityCard available={available} onChange={(availability) => setData({ ...profile, availability })} />
-          <OpenJobsCard />
+          <HomeCards />
+          <HomeCharts />
         </>
       ) : (
         <NotVerified profile={profile} />
