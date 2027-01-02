@@ -59,6 +59,85 @@ const CART = {
 
 const EMPTY_CART = { ...CART, groups: [], itemsTotal: 0, deliveryTotal: 0, grandTotal: 0 };
 
+const CATEGORIES = [{ id: "cat-1", name: "Fruits", slug: "fruits" }];
+
+const PRODUCTS = [
+  ["product-1", "Himsagar Mango", 90, "KG"],
+  ["product-2", "Miniket Rice", 2600, "MAUND"],
+  ["product-3", "Farm Eggs", 140, "DOZEN"],
+  ["product-4", "Green Chili", 120, "KG"],
+].map(([id, name, pricePerUnit, unit]) => ({
+  id,
+  name,
+  description: null,
+  unit,
+  pricePerUnit,
+  availableQuantity: 100,
+  minOrderQuantity: 1,
+  harvestDate: null,
+  availableFrom: null,
+  status: "ACTIVE",
+  ratingAvg: 4.5,
+  ratingCount: 8,
+  primaryImageUrl: null,
+  category: CATEGORIES[0],
+  farmer: { id: "farmer-1", farmName: "Test Farm", district: "Rajshahi", upazila: "Paba", verified: true },
+  createdAt: "2027-01-01T00:00:00.000Z",
+}));
+
+const FARMER_PROFILE = {
+  id: "farmer-1",
+  userId: "u-farmer",
+  farmName: "Test Farm",
+  division: "Rajshahi",
+  district: "Rajshahi",
+  upazila: "Paba",
+  addressLine: "Village Road",
+  farmSizeAcres: 3,
+  primaryCrops: ["Mango", "Rice"],
+  bio: null,
+  profileImageUrl: null,
+  verificationStatus: "VERIFIED",
+  profileComplete: true,
+  createdAt: "2027-01-01T00:00:00.000Z",
+  updatedAt: "2027-01-01T00:00:00.000Z",
+};
+
+const OVERVIEW = {
+  tier: "FREE",
+  sales: { revenue: 5400, orders: 4, quantity: 60, averageOrderValue: 1350 },
+  pendingOrders: 1,
+  topProducts: [
+    { productId: "product-1", name: "Mango", revenue: 3600, quantity: 40, orders: 3 },
+    { productId: "product-2", name: "Rice", revenue: 1800, quantity: 20, orders: 1 },
+  ],
+  lowStock: [],
+  rating: { average: 4.5, count: 8 },
+};
+
+const PENDING_ORDER = {
+  id: "order-1",
+  orderNumber: "FBD-1001",
+  status: "PENDING",
+  subtotal: 900,
+  paymentMethod: "CASH_ON_DELIVERY",
+  paymentStatus: "UNPAID",
+  shipping: { recipientName: "Test Buyer", upazila: "Mirpur", district: "Dhaka", division: "Dhaka" },
+  note: null,
+  rejectionReason: null,
+  items: [
+    {
+      id: "item-1",
+      productId: "product-1",
+      productName: "Himsagar Mango",
+      unit: "KG",
+      unitPrice: 90,
+      quantity: 10,
+      lineTotal: 900,
+    },
+  ],
+};
+
 function checkoutResult(paymentMethod) {
   const online = paymentMethod === "STRIPE";
   return {
@@ -89,6 +168,8 @@ function send(response, status, body) {
 }
 
 const ok = (response, data) => send(response, 200, { success: true, data });
+const page = (response, data, total = data.length) =>
+  send(response, 200, { success: true, data, meta: { page: 1, limit: 8, total, totalPages: 1 } });
 const fail = (response, status, message) => send(response, status, { success: false, message });
 
 async function readBody(request) {
@@ -119,7 +200,16 @@ createServer(async (request, response) => {
     });
   }
 
+  if (path === "/api/categories") return ok(response, CATEGORIES);
+  if (path === "/api/products") return page(response, PRODUCTS);
+
   const user = currentUser(request);
+  if (user?.role === "FARMER") {
+    if (path === "/api/farmers/me") return ok(response, FARMER_PROFILE);
+    if (path === "/api/analytics/me/overview") return ok(response, OVERVIEW);
+    if (path === "/api/farmers/me/orders") return page(response, [PENDING_ORDER]);
+    if (path === "/api/farmers/me/products") return page(response, [], 3);
+  }
   const needsBuyer = ["/api/cart", "/api/buyers/me/addresses", "/api/orders/checkout", "/api/checkout-groups/group-1"];
   if (needsBuyer.includes(path) && user?.role !== "BUYER") return fail(response, 401, "Unauthorized");
 
