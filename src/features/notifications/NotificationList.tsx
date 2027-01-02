@@ -25,6 +25,7 @@ import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { notificationText } from "@/features/notifications/translate";
 
 const PAGE_SIZE = 10;
 
@@ -41,7 +42,7 @@ function iconFor(type: string) {
 }
 
 export function NotificationList() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { user } = useAuth();
   const router = useRouter();
   const unread = useUnreadCount();
@@ -153,11 +154,11 @@ export function NotificationList() {
                 </span>
                 <span className="min-w-0 flex-1 break-words">
                   <span className={`block text-sm ${item.isRead ? "font-medium" : "font-semibold"}`}>
-                    {item.title}
+                    {notificationText(item, lang).title}
                     {!item.isRead && <span className="sr-only"> ({t("unread", "অপঠিত")})</span>}
                   </span>
                   <span className="mt-1 block text-xs text-muted">
-                    {item.message} · {timeAgo(item.createdAt)}
+                    {notificationText(item, lang).message} · {timeAgo(item.createdAt)}
                   </span>
                 </span>
                 {link && <LuChevronRight className="h-[18px] w-[18px] shrink-0" aria-hidden />}

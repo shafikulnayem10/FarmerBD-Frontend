@@ -36,10 +36,13 @@ export const MONTHS = {
   bn: ["জানু", "ফেব্রু", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টে", "অক্টো", "নভে", "ডিসে"],
 };
 
+const localDigits = (text: string, lang: "en" | "bn") =>
+  lang === "bn" ? text.replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]) : text;
+
 /** Always Bangladesh time, so the server and the browser show the same day. */
 export function formatDate(value: string, lang: "en" | "bn") {
   const date = new Date(new Date(value).getTime() + 6 * 60 * 60 * 1000);
-  return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  return localDigits(`${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]} ${date.getUTCFullYear()}`, lang);
 }
 
 /** "23 Dec, 10:12 AM" in Bangladesh time */
@@ -48,7 +51,7 @@ export function formatDateTime(value: string, lang: "en" | "bn") {
   const hour = date.getUTCHours();
   const minutes = String(date.getUTCMinutes()).padStart(2, "0");
   const time = `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
-  return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]}, ${time}`;
+  return localDigits(`${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]}, ${time}`, lang);
 }
 
 /** "\u00a0" is a space that never breaks the line, so ৳ and the number stay together. */

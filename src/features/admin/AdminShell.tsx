@@ -33,11 +33,11 @@ export function AdminShell({ children }: Readonly<{ children: React.ReactNode }>
       <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-border bg-white px-3 md:hidden">
         <Logo />
         {isMenu ? (
-          <p className="min-w-0 flex-1 truncate text-[17px] font-bold text-primary-deep">
+          <h1 className="min-w-0 flex-1 truncate text-[17px] font-bold text-primary-deep">
             Farmer<span className="text-primary">BD</span>
-          </p>
+          </h1>
         ) : (
-          <h1 className="min-w-0 flex-1 truncate text-xl font-bold">{title}</h1>
+          <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-lg font-bold leading-tight">{title}</h1>
         )}
         <LanguageToggle />
       </header>
@@ -48,7 +48,7 @@ export function AdminShell({ children }: Readonly<{ children: React.ReactNode }>
             <span className="h-4 w-1 rounded-sm bg-primary" aria-hidden />
             {t("ADMIN MENU", "অ্যাডমিন মেনু")}
           </p>
-          <nav className="flex flex-col gap-1.5">
+          <nav aria-label={t("Admin menu", "অ্যাডমিন মেনু")} className="flex flex-col gap-1.5">
             {ADMIN_LINKS.map((link) => {
               const active = link.key === section;
               return (
@@ -79,7 +79,7 @@ export function AdminShell({ children }: Readonly<{ children: React.ReactNode }>
 
         <div className="mx-auto flex w-full min-w-0 max-w-[1040px] flex-1 flex-col">
           <h1 className="hidden h-16 items-center px-5 text-xl font-bold md:flex lg:px-[60px]">{title}</h1>
-          <main className={`flex flex-1 flex-col gap-4 p-4 md:px-5 md:py-6 lg:px-[60px] ${isMenu ? "max-md:bg-primary-deep" : ""}`}>
+          <main className={`flex min-h-screen flex-1 flex-col gap-4 p-4 md:px-5 md:py-6 lg:px-[60px] ${isMenu ? "max-md:bg-primary-deep" : ""}`}>
             <PageTitleContext value={setPageTitle}>{children}</PageTitleContext>
           </main>
         </div>

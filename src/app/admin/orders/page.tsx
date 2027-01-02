@@ -10,7 +10,7 @@ import type { OrderRow } from "@/features/admin/orderTypes";
 import { StatusSelect } from "@/features/admin/StatusSelect";
 import { useAdminList } from "@/features/admin/useAdminList";
 import { useLanguage } from "@/lib/language";
-import { BD_LOCATIONS } from "@/lib/locations";
+import { BD_LOCATIONS, placeBn } from "@/lib/locations";
 
 const ORDER_STATUSES = [
   "PAYMENT_PENDING", "PENDING", "ACCEPTED", "REJECTED", "PREPARING",
@@ -46,7 +46,7 @@ export default function AdminOrdersPage() {
         />
         <Select label={t("District", "জেলা")} value={district} onChange={(event) => setDistrict(event.target.value)}>
           <option value="">{t("All districts", "সব জেলা")}</option>
-          {DISTRICTS.map((name) => <option key={name} value={name}>{name}</option>)}
+          {DISTRICTS.map((name) => <option key={name} value={name}>{t(name, placeBn(name))}</option>)}
         </Select>
       </div>
       <DataTable

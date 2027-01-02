@@ -42,7 +42,7 @@ export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>)
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-border bg-bg p-1 md:flex">
+        <nav aria-label={t("Main menu", "প্রধান মেনু")} className="hidden items-center gap-1 rounded-full border border-border bg-bg p-1 md:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -63,10 +63,10 @@ export function SiteNavbar({ className = "" }: Readonly<{ className?: string }>)
           <>
             <Link
               href="/notifications"
-              aria-label={t("Notifications", "নোটিফিকেশন")}
               className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-primary-soft"
             >
               <LuBell className="h-5 w-5" aria-hidden />
+              <span className="sr-only">{t("Notifications", "নোটিফিকেশন")}</span>
               <UnreadBadge />
             </Link>
             {user.role === "BUYER" ? (

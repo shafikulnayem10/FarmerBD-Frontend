@@ -43,7 +43,7 @@ export function OpenOrdersChart({ orders }: Readonly<{ orders: AdminDashboard["o
     <Card title={t("Open orders by status", "অবস্থা অনুযায়ী চলমান অর্ডার")} note={t("Right now", "এই মুহূর্তে")}>
       <div className="h-[170px]" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={bars} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
+          <BarChart accessibilityLayer={false} data={bars} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
             <XAxis dataKey="name" axisLine={false} tickLine={false} interval={0} height={20} tick={AXIS_TICK} />
             <YAxis hide domain={[0, (max: number) => Math.max(max, 1)]} />
             <Bar dataKey="count" fill="var(--color-primary)" radius={6} maxBarSize={34} minPointSize={2}>
@@ -85,8 +85,8 @@ export function UsersByRoleChart({ users }: Readonly<{ users: AdminDashboard["us
     <Card title={t("Users by role", "ভূমিকা অনুযায়ী ব্যবহারকারী")} note={t("All accounts", "সব অ্যাকাউন্ট")}>
       <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
         <div className="relative h-[150px] w-[150px] shrink-0" aria-hidden>
-          <PieChart width={150} height={150}>
-            <Pie data={slices} dataKey="count" innerRadius={47} outerRadius={75} startAngle={90} endAngle={-270} stroke="none">
+          <PieChart accessibilityLayer={false} width={150} height={150}>
+            <Pie rootTabIndex={-1} data={slices} dataKey="count" innerRadius={47} outerRadius={75} startAngle={90} endAngle={-270} stroke="none">
               {slices.map((slice) => (
                 <Cell key={slice.name} fill={slice.color} />
               ))}
@@ -132,7 +132,7 @@ export function MonthlyOrdersChart() {
       <>
         <div className="h-[172px]" aria-hidden>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={points} margin={{ top: 22, right: 0, bottom: 0, left: 0 }}>
+            <AreaChart accessibilityLayer={false} data={points} margin={{ top: 22, right: 0, bottom: 0, left: 0 }}>
               <CartesianGrid vertical={false} stroke="var(--border)" />
               <XAxis
                 dataKey="name"

@@ -11,7 +11,7 @@ import { addressSchema, errorText } from "@/features/buyer/accountSchema";
 import type { DeliveryAddress } from "@/features/buyer/types";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
-import { BD_LOCATIONS } from "@/lib/locations";
+import { BD_LOCATIONS, placeBn } from "@/lib/locations";
 
 interface AddressFormProps {
   address?: DeliveryAddress;
@@ -88,7 +88,7 @@ export function AddressForm({ address, nextPage }: Readonly<AddressFormProps>) {
       >
         <option value="">{t("Select division", "বিভাগ বাছাই করুন")}</option>
         {Object.keys(BD_LOCATIONS).map((name) => (
-          <option key={name}>{name}</option>
+          <option key={name} value={name}>{t(name, placeBn(name))}</option>
         ))}
       </Select>
       <Select label={t("District", "জেলা")} error={errors.district?.message} {...register("district")}>
@@ -96,7 +96,7 @@ export function AddressForm({ address, nextPage }: Readonly<AddressFormProps>) {
           {division ? t("Select district", "জেলা বাছাই করুন") : t("Select division first", "আগে বিভাগ বাছাই করুন")}
         </option>
         {(BD_LOCATIONS[division] ?? []).map((name) => (
-          <option key={name}>{name}</option>
+          <option key={name} value={name}>{t(name, placeBn(name))}</option>
         ))}
       </Select>
       <Input

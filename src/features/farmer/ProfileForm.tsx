@@ -13,7 +13,7 @@ import { profileSchema, type ProfileFormValues } from "@/features/farmer/profile
 import type { FarmerProfile } from "@/features/farmer/types";
 import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
-import { BD_LOCATIONS } from "@/lib/locations";
+import { BD_LOCATIONS, placeBn } from "@/lib/locations";
 
 const INPUT =
   "w-full min-h-11 rounded-control border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 aria-invalid:border-danger aria-invalid:focus:ring-danger/15";
@@ -205,7 +205,7 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
               <option value="">{t("Select division", "বিভাগ বাছাই করুন")}</option>
               {Object.keys(BD_LOCATIONS).map((name) => (
                 <option key={name} value={name}>
-                  {name}
+                  {t(name, placeBn(name))}
                 </option>
               ))}
             </select>
@@ -220,7 +220,7 @@ export function ProfileForm({ profile, onSaved, children }: Readonly<ProfileForm
               </option>
               {(BD_LOCATIONS[division] ?? []).map((name) => (
                 <option key={name} value={name}>
-                  {name}
+                  {t(name, placeBn(name))}
                 </option>
               ))}
             </select>

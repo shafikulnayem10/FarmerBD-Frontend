@@ -21,6 +21,7 @@ import { UNITS } from "@/features/farmer/ProductCard";
 import type { FarmerProduct } from "@/features/farmer/types";
 import { ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
+import { categoryNameBn } from "@/features/buyer/format";
 
 const INPUT =
   "w-full min-h-11 rounded-control border border-border bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 aria-invalid:border-danger aria-invalid:focus:ring-danger/15";
@@ -149,7 +150,7 @@ export function ProductForm({ categories, product, onSave, children }: Readonly<
               <option value="">{t("Select category", "ক্যাটাগরি বাছাই করুন")}</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
-                  {category.name}
+                  {t(category.name, categoryNameBn(category))}
                 </option>
               ))}
             </select>

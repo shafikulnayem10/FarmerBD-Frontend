@@ -64,7 +64,7 @@ function Advice() {
         <ul className="mt-2 flex flex-col gap-1 text-sm">
           {data.recommendations.slice(0, 3).map((item) => (
             <li key={`${item.ruleId}-${item.productId}`}>
-              <span className="font-semibold">{item.productName}:</span> {t(item.message, item.messageBn)}
+              <span className="font-semibold">{item.productName}:</span> {t(item.message, item.messageBn.replace("minimum order", "সর্বনিম্ন অর্ডার"))}
             </li>
           ))}
         </ul>

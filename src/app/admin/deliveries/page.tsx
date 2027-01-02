@@ -12,6 +12,7 @@ import { StatusSelect } from "@/features/admin/StatusSelect";
 import { useAdminList } from "@/features/admin/useAdminList";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 const DELIVERY_STATUSES = ["ASSIGNED", "PICKED_UP", "IN_TRANSIT", "DELIVERED", "FAILED"];
 
@@ -47,7 +48,7 @@ export default function AdminDeliveriesPage() {
             ),
           },
           { label: t("Transporter", "পরিবহনকারী"), width: "w-[22%]", keepWords: true, cell: (delivery) => delivery.transporterName || "—" },
-          { label: t("Route", "রুট"), width: "w-[22%]", keepWords: true, cell: (delivery) => `${delivery.pickupDistrict} → ${delivery.dropDistrict}` },
+          { label: t("Route", "রুট"), width: "w-[22%]", keepWords: true, cell: (delivery) => t(`${delivery.pickupDistrict} → ${delivery.dropDistrict}`, placeBn(`${delivery.pickupDistrict} → ${delivery.dropDistrict}`)) },
           {
             label: t("Fare", "ভাড়া"),
             width: "w-[13%]",

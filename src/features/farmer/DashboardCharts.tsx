@@ -47,7 +47,7 @@ export default function DashboardCharts({
           <>
             <div className="mt-3 h-44" aria-hidden>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={products} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
+                <BarChart accessibilityLayer={false} data={products} margin={{ top: 20, right: 0, bottom: 0, left: 0 }}>
                   <XAxis
                     dataKey="name"
                     axisLine={false}
@@ -83,8 +83,9 @@ export default function DashboardCharts({
         ) : (
           <div className="mt-3 flex flex-col items-center gap-4 sm:flex-row">
             <div className="relative h-[150px] w-[150px] shrink-0" aria-hidden>
-              <PieChart width={150} height={150}>
+              <PieChart accessibilityLayer={false} width={150} height={150}>
                 <Pie
+                  rootTabIndex={-1}
                   data={products}
                   dataKey="revenue"
                   nameKey="name"

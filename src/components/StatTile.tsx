@@ -19,9 +19,9 @@ export function StatTile({ label, value, note, tone, href }: Readonly<StatTilePr
   const className = `flex flex-col gap-1 rounded-2xl p-4 text-white ${TONES[tone]}`;
   const content = (
     <>
-      <span className="text-xs font-medium opacity-85">{label}</span>
+      <span className="text-xs font-medium">{label}</span>
       <span className="text-2xl font-bold">{value}</span>
-      <span className="text-[11px] opacity-75">{note}</span>
+      <span className="text-[11px]">{note}</span>
     </>
   );
 

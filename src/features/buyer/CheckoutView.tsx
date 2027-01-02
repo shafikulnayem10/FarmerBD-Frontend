@@ -15,6 +15,7 @@ import type { Cart, DeliveryAddress, PaymentMethod } from "@/features/buyer/type
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 const CARD = "rounded-card border border-border bg-white p-3";
 
@@ -92,7 +93,7 @@ export function CheckoutView({ startAddressId }: Readonly<{ startAddressId: stri
             <p className="text-sm break-words text-muted">
               {address.recipientName} · {address.phone}
               <br />
-              {address.addressLine}, {address.upazila}, {address.district}
+              {address.addressLine}, {address.upazila}, {t(address.district, placeBn(address.district))}
             </p>
           )}
           {(changing || !address) && (

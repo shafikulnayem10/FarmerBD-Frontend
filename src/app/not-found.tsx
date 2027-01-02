@@ -12,6 +12,7 @@ export default function NotFoundPage() {
 
   return (
     <StateScreen>
+      <h1 className="sr-only">{t("Page not found", "পেজটি পাওয়া যায়নি")}</h1>
       <EmptyState
         tone="warning"
         icon={<LuSearch aria-hidden />}

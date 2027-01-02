@@ -13,6 +13,7 @@ import type { FarmerProduct } from "@/features/farmer/types";
 import { useLanguage } from "@/lib/language";
 import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 const CARD = "rounded-card border border-border bg-white p-4";
 
@@ -27,7 +28,7 @@ export function MyProfileCard({ name, email, district, tier }: Readonly<ProfileC
   const { t } = useLanguage();
   const rows = [
     [t("Role", "ভূমিকা"), t("Farmer", "কৃষক")],
-    [t("District", "জেলা"), district || "—"],
+    [t("District", "জেলা"), district ? t(district, placeBn(district)) : "—"],
     [t("Plan", "প্ল্যান"), tier === "PREMIUM" ? t("Premium", "প্রিমিয়াম") : t("Free", "ফ্রি")],
   ];
 

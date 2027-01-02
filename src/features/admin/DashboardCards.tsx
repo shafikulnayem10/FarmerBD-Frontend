@@ -85,9 +85,9 @@ export function StatCards({ dashboard, platform }: Readonly<FiguresProps>) {
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {cards.map((card) => (
         <div key={card.label} className={`flex min-w-0 flex-col gap-1 rounded-2xl p-4 text-white ${card.color}`}>
-          <span className="text-xs font-medium text-white/85">{card.label}</span>
+          <span className="text-xs font-medium text-white">{card.label}</span>
           <span className="break-words text-2xl font-bold">{card.value}</span>
-          <span className="text-[11px] text-white/75">{card.note}</span>
+          <span className="text-[11px] text-white">{card.note}</span>
         </div>
       ))}
     </div>

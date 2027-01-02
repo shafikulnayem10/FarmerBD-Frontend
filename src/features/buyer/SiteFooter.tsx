@@ -14,7 +14,7 @@ export function SiteFooter() {
         <p className="text-muted">
           <T en="FarmerBD · Farm to buyer marketplace" bn="FarmerBD · খামার থেকে ক্রেতার মার্কেটপ্লেস" />
         </p>
-        <nav className="flex gap-5">
+        <nav aria-label="Footer" className="flex gap-5">
           {LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="flex min-h-11 items-center font-medium text-primary">
               <T en={link.en} bn={link.bn} />

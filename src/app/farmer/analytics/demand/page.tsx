@@ -7,6 +7,7 @@ import type { DemandInsight, SeasonInsight } from "@/features/farmer/analyticsTy
 import type { FarmerProduct } from "@/features/farmer/types";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { categoryNameBn } from "@/features/buyer/format";
 
 function Seasonality({ categoryId, name }: Readonly<{ categoryId: string; name: string }>) {
   const { t } = useLanguage();
@@ -45,7 +46,7 @@ export default function FarmerDemandPage() {
   const [days, setDays] = useState(30);
   const demand = useApi<DemandInsight>(`/analytics/me/demand?window=${days}`);
   const mine = useApi<FarmerProduct[]>("/farmers/me/products?limit=50");
-  const categories = useApi<{ id: string; name: string }[]>("/categories");
+  const categories = useApi<{ id: string; name: string; slug: string }[]>("/categories");
 
   if (demand.code === "PREMIUM_REQUIRED") {
     return (
@@ -85,7 +86,7 @@ export default function FarmerDemandPage() {
         </ul>
       </Card>
 
-      {category && <Seasonality categoryId={category.id} name={category.name} />}
+      {category && <Seasonality categoryId={category.id} name={t(category.name, categoryNameBn(category))} />}
     </div>
   );
 }

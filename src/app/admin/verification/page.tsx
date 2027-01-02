@@ -14,6 +14,7 @@ import { PillTabs } from "@/features/admin/PillTabs";
 import { useAdminList } from "@/features/admin/useAdminList";
 import { VerificationActions } from "@/features/admin/Verification";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 const TABS = [
   { key: "farmers", href: "/admin/verification", en: "Farmers", bn: "কৃষক" },
@@ -59,7 +60,7 @@ function Farmers() {
           ),
         },
         { label: t("Owner", "মালিক"), width: "w-[22%]", cell: (farmer) => farmer.fullName },
-        { label: t("District", "জেলা"), width: "w-[17%]", cell: (farmer) => farmer.district || "—" },
+        { label: t("District", "জেলা"), width: "w-[17%]", cell: (farmer) => (farmer.district ? t(farmer.district, placeBn(farmer.district)) : "—") },
         { label: t("Status", "অবস্থা"), width: "w-[14%]", cell: (farmer) => <CodeBadge status={farmer.verificationStatus} /> },
         {
           label: t("Action", "করণীয়"),
@@ -101,7 +102,7 @@ function Transporters() {
               return `${vehicle ? t(vehicle.en, vehicle.bn) : driver.vehicleType} · ${number(driver.capacityKg)} ${t("kg", "কেজি")}`;
             },
           },
-          { label: t("Districts", "জেলাসমূহ"), width: "w-[20%]", cell: (driver) => driver.serviceDistricts.join(", ") },
+          { label: t("Districts", "জেলাসমূহ"), width: "w-[20%]", cell: (driver) => driver.serviceDistricts.map((name) => t(name, placeBn(name))).join(", ") },
           { label: t("Status", "অবস্থা"), width: "w-[14%]", cell: (driver) => <CodeBadge status={driver.verificationStatus} /> },
           {
             label: t("Action", "করণীয়"),

@@ -4,6 +4,7 @@ import { categoryNameBn } from "@/features/buyer/format";
 import { DISTRICTS, SORTS, type Sort } from "@/features/buyer/filters";
 import type { Category } from "@/features/buyer/types";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 
 export function CategoryOptions({ categories }: Readonly<{ categories: Category[] }>) {
@@ -27,7 +28,7 @@ export function DistrictOptions() {
       <option value="">{t("All districts", "সব জেলা")}</option>
       {DISTRICTS.map((district) => (
         <option key={district} value={district}>
-          {district}
+          {t(district, placeBn(district))}
         </option>
       ))}
     </>

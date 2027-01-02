@@ -7,6 +7,7 @@ import { usePageTitle } from "@/features/admin/pageTitle";
 import { useAdminRecord } from "@/features/admin/useAdminList";
 import { VerificationDetail } from "@/features/admin/Verification";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 export default function AdminFarmerPage() {
   const { id } = useParams<{ id: string }>();
@@ -35,7 +36,7 @@ export default function AdminFarmerPage() {
       rows={[
         [t("Owner", "মালিক"), farmer?.fullName],
         [t("Phone", "ফোন"), farmer?.phone],
-        [t("District / Upazila", "জেলা / উপজেলা"), `${farmer?.district || "—"} / ${farmer?.upazila || "—"}`],
+        [t("District / Upazila", "জেলা / উপজেলা"), `${farmer?.district ? t(farmer.district, placeBn(farmer.district)) : "—"} / ${farmer?.upazila || "—"}`],
         [t("About", "সম্পর্কে"), about.filter(Boolean).join(" · ") || "—"],
       ]}
     />

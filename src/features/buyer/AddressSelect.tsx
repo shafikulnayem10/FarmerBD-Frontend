@@ -5,6 +5,7 @@ import { buttonClass } from "@/components/Button";
 import { Select } from "@/components/FormFields";
 import type { DeliveryAddress } from "@/features/buyer/types";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 interface AddressSelectProps {
   label: string;
@@ -51,7 +52,7 @@ export function AddressSelect({ label, addresses, value, disabled, onChange, thi
       {!data && <option value={value}>{t("Loading...", "লোড হচ্ছে...")}</option>}
       {data?.map((address) => (
         <option key={address.id} value={address.id}>
-          {address.label} — {address.upazila}, {address.district}
+          {address.label} — {address.upazila}, {t(address.district, placeBn(address.district))}
         </option>
       ))}
     </Select>

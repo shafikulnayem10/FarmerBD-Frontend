@@ -109,7 +109,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
         {/* Desktop sidebar */}
         <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-[232px] shrink-0 flex-col gap-1 overflow-y-auto border-r border-border bg-white p-4 md:flex">
           <p className="mb-2 px-3 text-xs font-bold text-muted">{t("FARMER MENU", "কৃষক মেনু")}</p>
-          <nav className="flex flex-col gap-1">
+          <nav aria-label={t("Farmer menu", "কৃষক মেনু")} className="flex flex-col gap-1">
             {sideLinks.map((link) => (
               <Link
                 key={link.href}
@@ -153,16 +153,16 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
             {isHome && (
               <Link
                 href="/notifications"
-                aria-label={t("Notifications", "নোটিফিকেশন")}
                 className="relative flex h-11 w-11 items-center justify-center md:hidden"
               >
                 <LuBell className="h-6 w-6" aria-hidden />
+                <span className="sr-only">{t("Notifications", "নোটিফিকেশন")}</span>
                 <UnreadBadge />
               </Link>
             )}
           </header>
 
-          <main className="mx-auto w-full max-w-[1280px] flex-1 p-4 md:p-8">{children}</main>
+          <main className="mx-auto min-h-screen w-full max-w-[1280px] flex-1 p-4 md:p-8">{children}</main>
         </div>
       </div>
 
@@ -170,6 +170,7 @@ export function FarmerShell({ children }: Readonly<{ children: React.ReactNode }
 
       {/* Phone bottom tabs */}
       <nav
+        aria-label={t("Farmer tabs", "কৃষক ট্যাব")}
         className={`fixed inset-x-0 bottom-0 h-16 border-t border-border bg-white shadow-[0_-4px_16px_rgba(8,87,58,0.08)] md:hidden ${
           hideTabs ? "hidden" : "flex"
         }`}
