@@ -242,3 +242,26 @@ export interface PurchasesAnswer {
   /** One row for every day or month that has an order. period is the first day, like "2026-12-01". */
   rows: { period: string; orders: number; total: number }[];
 }
+
+/** One item of GET /wishlist. A product that is not public any more has only a name. */
+export type WishlistItem =
+  | {
+      productId: string;
+      available: true;
+      product: {
+        name: string;
+        unit: ProductUnit;
+        pricePerUnit: number;
+        inStock: boolean;
+        primaryImageUrl: string | null;
+        farmer: { farmName: string | null; district: string | null };
+      };
+    }
+  | { productId: string; available: false; product: { name: string } };
+
+/** GET /products/compare?ids=a,b */
+export interface CompareAnswer {
+  products: PublicProduct[];
+  /** Ids of products that are not public any more */
+  unavailable: string[];
+}

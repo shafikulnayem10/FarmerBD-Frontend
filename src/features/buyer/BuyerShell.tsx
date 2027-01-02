@@ -19,6 +19,8 @@ interface BuyerShellProps {
   desktopTitle?: boolean;
   /** Shows the cart icon in the phone bar. */
   cartIcon?: boolean;
+  /** A button before the cart icon in the phone bar. */
+  barAction?: React.ReactNode;
   /** true: a main page with a title, so it has the bottom tabs and no back button. */
   tabPage?: boolean;
   /** true: the phone bar is dark green and has the notification bell. */
@@ -32,6 +34,7 @@ export function BuyerShell({
   backHref = "/marketplace",
   desktopTitle = true,
   cartIcon = false,
+  barAction,
   tabPage = false,
   greenBar = false,
   children,
@@ -70,17 +73,18 @@ export function BuyerShell({
             <Link
               href={backHref}
               aria-label={t("Back", "ফিরে যান")}
-              className="flex h-11 w-10 shrink-0 items-center justify-center"
+              className={`flex h-11 shrink-0 items-center justify-center ${barAction ? "w-8" : "w-10"}`}
             >
               <LuChevronLeft className="h-6 w-6" aria-hidden />
             </Link>
           )}
           <BarTitle
-            className={`line-clamp-2 min-w-0 flex-1 text-lg font-semibold leading-tight ${tabPage ? "pl-5" : ""}`}
+            className={`line-clamp-2 min-w-0 flex-1 font-semibold leading-tight ${barAction ? "text-sm" : "text-lg"} ${tabPage ? "pl-5" : ""}`}
           >
             {t(title.en, title.bn)}
           </BarTitle>
           <LanguageToggle />
+          {barAction}
           {cartIcon && (
             <Link
               href="/cart"
