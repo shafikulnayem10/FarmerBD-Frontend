@@ -118,6 +118,7 @@ export function OrderDetails({ orderId }: Readonly<{ orderId: string }>) {
 
     return (
       <>
+        <p className="font-semibold md:hidden">{order.orderNumber}</p>
         <div className="flex flex-wrap gap-2">
           <StatusBadge tone={status.tone}>{t(status.en, status.bn)}</StatusBadge>
           {payment && <StatusBadge tone={payment.tone}>{t(payment.en, payment.bn)}</StatusBadge>}
@@ -181,10 +182,13 @@ export function OrderDetails({ orderId }: Readonly<{ orderId: string }>) {
     );
   }
 
-  // "\u2011" is a hyphen that never breaks the line.
-  const number = order?.orderNumber.replace("-", "\u2011") ?? "";
+  const number = order?.orderNumber ?? "";
   return (
-    <BuyerShell title={{ en: `Order ${number}`, bn: `অর্ডার ${number}` }} backHref="/orders">
+    <BuyerShell
+      title={{ en: `Order ${number}`, bn: `অর্ডার ${number}` }}
+      phoneTitle={{ en: "Order", bn: "অর্ডার" }}
+      backHref="/orders"
+    >
       <div className="flex max-w-[770px] flex-col gap-3">{content()}</div>
     </BuyerShell>
   );

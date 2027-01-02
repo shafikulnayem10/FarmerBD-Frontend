@@ -1,6 +1,5 @@
+import { formatMoney as moneyText } from "@/lib/money";
 import type { ProductUnit } from "@/features/buyer/types";
-
-export { formatMoney } from "@/lib/money";
 
 export const UNIT_LABELS: Record<ProductUnit, { en: string; bn: string }> = {
   KG: { en: "KG", bn: "কেজি" },
@@ -50,4 +49,9 @@ export function formatDateTime(value: string, lang: "en" | "bn") {
   const minutes = String(date.getUTCMinutes()).padStart(2, "0");
   const time = `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
   return `${date.getUTCDate()} ${MONTHS[lang][date.getUTCMonth()]}, ${time}`;
+}
+
+/** "\u00a0" is a space that never breaks the line, so ৳ and the number stay together. */
+export function formatMoney(amount: number, options?: { whole?: boolean }) {
+  return moneyText(amount, options).replace(" ", "\u00a0");
 }

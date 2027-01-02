@@ -14,6 +14,8 @@ import { useLanguage } from "@/lib/language";
 interface BuyerShellProps {
   /** Pages with a title show a back button and no bottom tabs on phones. */
   title?: { en: string; bn: string };
+  /** A shorter title for the phone bar. */
+  phoneTitle?: { en: string; bn: string };
   backHref?: string;
   /** false: the title is only in the phone bar, because the page has its own heading. */
   desktopTitle?: boolean;
@@ -31,6 +33,7 @@ interface BuyerShellProps {
 /** Header, footer and phone tabs around every marketplace and buyer page. */
 export function BuyerShell({
   title,
+  phoneTitle = title,
   backHref = "/marketplace",
   desktopTitle = true,
   cartIcon = false,
@@ -64,7 +67,7 @@ export function BuyerShell({
     <div className={`flex min-h-screen flex-col ${showTabs ? "pb-16 md:pb-0" : ""}`}>
       <SiteNavbar className="hidden md:block" />
 
-      {title && !greenBar ? (
+      {title && phoneTitle && !greenBar ? (
         <header className="flex h-14 items-center gap-1 border-b border-border bg-white px-3 md:hidden">
           <Link href="/" aria-label="FarmerBD" className="flex min-h-11 shrink-0 items-center">
             <Logo />
@@ -81,7 +84,7 @@ export function BuyerShell({
           <BarTitle
             className={`line-clamp-2 min-w-0 flex-1 font-semibold leading-tight ${barAction ? "text-sm" : "text-lg"} ${tabPage ? "pl-5" : ""}`}
           >
-            {t(title.en, title.bn)}
+            {t(phoneTitle.en, phoneTitle.bn)}
           </BarTitle>
           <LanguageToggle />
           {barAction}
