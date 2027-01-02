@@ -5,7 +5,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { PERIODS, periodRange } from "@/features/buyer/purchases";
 import { Chips, Figure } from "@/features/farmer/AnalyticsParts";
-import { formatEarnings, readEarnings, type EarningsAnswer } from "@/features/transporter/earnings";
+import { formatEarnings, type EarningsAnswer } from "@/features/transporter/earnings";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
 
@@ -16,7 +16,6 @@ export function EarningsSummary() {
   const period = PERIODS[index];
   // Without "to" the period ends now, so a delivery from today is counted.
   const { data, loading, error, reload } = useApi<EarningsAnswer>(`/transporters/me/earnings?from=${periodRange(period.key, now).from}`);
-  const totals = data && readEarnings(data);
 
   return (
     <>
@@ -33,14 +32,14 @@ export function EarningsSummary() {
           <Skeleton className="h-24" />
         </SkeletonGroup>
       )}
-      {!loading && totals && (
+      {!loading && data && (
         <div className="grid grid-cols-2 gap-2">
           <Figure
             label={t("Earnings", "আয়")}
-            value={formatEarnings(totals.earnings)}
+            value={formatEarnings(data.earnings)}
             note={t(period.last.en, period.last.bn)}
           />
-          <Figure label={t("Deliveries", "ডেলিভারি")} value={totals.completed ?? "—"} note={t("completed", "সম্পন্ন")} />
+          <Figure label={t("Deliveries", "ডেলিভারি")} value={data.deliveries} note={t("completed", "সম্পন্ন")} />
         </div>
       )}
     </>

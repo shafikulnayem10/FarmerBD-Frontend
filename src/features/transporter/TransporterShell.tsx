@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LuBell, LuChevronLeft, LuHouse, LuLogOut, LuPackage, LuSearch, LuTruck, LuWallet } from "react-icons/lu";
+import { LuBell, LuChevronLeft, LuGlobe, LuHouse, LuLogOut, LuPackage, LuSearch, LuTruck, LuWallet } from "react-icons/lu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { PageTitleContext } from "@/features/admin/pageTitle";
@@ -74,6 +74,10 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
             );
           })}
         </nav>
+        <Link href="/" className={`${SIDE_ROW} text-white/85 hover:bg-white/10`}>
+          <LuGlobe className="h-5 w-5 shrink-0" aria-hidden />
+          {t("Website home", "ওয়েবসাইটের হোম")}
+        </Link>
         <button type="button" onClick={logout} className={`${SIDE_ROW} text-white/85 hover:bg-white/10`}>
           <LuLogOut className="h-5 w-5 shrink-0" aria-hidden />
           {t("Log out", "লগ আউট")}

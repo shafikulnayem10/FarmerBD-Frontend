@@ -2,7 +2,6 @@
 
 import { CodeBadge } from "@/features/admin/CodeBadge";
 import { formatDate } from "@/features/buyer/format";
-import { UNITS } from "@/features/farmer/ProductCard";
 import { useBackLink } from "@/features/transporter/backLink";
 import type { Delivery } from "@/features/transporter/deliveries";
 import { useLanguage } from "@/lib/language";
@@ -13,14 +12,9 @@ export function PastDelivery({ delivery }: Readonly<{ delivery: Delivery }>) {
   const { t, lang } = useLanguage();
   useBackLink("/transporter/earnings");
 
-  const unitName = (code: keyof typeof UNITS) => (UNITS[code] ? t(UNITS[code].en, UNITS[code].bn) : code);
   const rows = [
-    { label: t("Pickup", "পিকআপ"), value: [delivery.pickup.name, delivery.pickup.address].filter(Boolean).join(", ") },
-    { label: t("Drop", "পৌঁছানো"), value: delivery.dropArea },
-    ...delivery.items.map((item) => ({
-      label: t("Item", "পণ্য"),
-      value: `${item.productName} · ${Number(item.quantity)} ${unitName(item.unit)}`,
-    })),
+    { label: t("Pickup", "পিকআপ"), value: delivery.pickup.address },
+    { label: t("Drop", "পৌঁছানো"), value: delivery.drop.address },
   ];
   const steps = [
     { label: t("Assigned", "দায়িত্ব পেয়েছেন"), at: delivery.assignedAt },
@@ -34,9 +28,9 @@ export function PastDelivery({ delivery }: Readonly<{ delivery: Delivery }>) {
         <CodeBadge status={delivery.status} />
         {delivery.status === "DELIVERED" && delivery.fare !== null && formatMoney(delivery.fare)}
       </div>
-      {delivery.failureReason && (
+      {(delivery.declined || delivery.reason) && (
         <p className="break-words rounded-control bg-warning-soft px-3 py-3 text-sm text-warning">
-          {t("Reason", "কারণ")}: {delivery.failureReason}
+          {[delivery.declined ? t("You declined this job", "আপনি কাজটি ছেড়ে দিয়েছেন") : t("Reason", "কারণ"), delivery.reason].filter(Boolean).join(": ")}
         </p>
       )}
       <dl className="flex flex-col gap-2 rounded-card border border-border bg-white p-3 text-sm">

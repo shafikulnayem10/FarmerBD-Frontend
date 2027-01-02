@@ -1,15 +1,15 @@
 export type VerificationStatus = "PENDING" | "VERIFIED" | "REJECTED";
 
-/** GET /transporters/me. The vehicle fields are empty until the driver fills in the profile. */
+/** GET /transporters/me. A new driver has no vehicle fields and no availability until the profile is saved. */
 export interface TransporterProfile {
-  vehicleType: string | null;
-  vehicleNumber: string | null;
-  capacityKg: number | string | null;
-  licenseNumber: string | null;
-  baseDistrict: string | null;
-  serviceDistricts: string[] | null;
-  availability: string;
-  verificationStatus: VerificationStatus;
+  vehicleType?: string;
+  vehicleNumber?: string;
+  capacityKg?: number;
+  licenseNumber?: string;
+  baseDistrict?: string;
+  serviceDistricts?: string[];
+  availability?: string;
+  verificationStatus: VerificationStatus | null;
   rejectionReason?: string | null;
 }
 

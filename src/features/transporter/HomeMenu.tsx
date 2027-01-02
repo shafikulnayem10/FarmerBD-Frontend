@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LuChevronRight, LuLock, LuMessageSquare, LuTruck } from "react-icons/lu";
+import { LuChevronRight, LuGlobe, LuLock, LuMessageSquare, LuTruck } from "react-icons/lu";
 import { Button } from "@/components/Button";
 import { VEHICLES, type TransporterProfile } from "@/features/transporter/types";
 import { useAuth } from "@/lib/auth";
@@ -15,6 +15,7 @@ export function HomeMenu({ profile }: Readonly<{ profile: TransporterProfile }>)
   const summary = [vehicle && t(vehicle.en, vehicle.bn), profile.serviceDistricts?.join(", ")].filter(Boolean).join(" · ");
 
   const items = [
+    { href: "/", icon: LuGlobe, label: t("Website home", "ওয়েবসাইটের হোম") },
     {
       href: "/transporter/vehicle",
       icon: LuTruck,
