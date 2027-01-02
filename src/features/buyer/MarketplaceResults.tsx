@@ -79,9 +79,9 @@ export async function MarketplaceResults({ filters }: Readonly<{ filters: Filter
         <SortSelect filters={filters} />
       </div>
       <ul className={GRID}>
-        {products.map((product) => (
+        {products.map((product, index) => (
           <li key={product.id} className="min-w-0">
-            <ProductCard product={product} />
+            <ProductCard product={product} eager={index < 4} />
           </li>
         ))}
       </ul>

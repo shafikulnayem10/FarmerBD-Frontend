@@ -7,7 +7,13 @@ import { formatMoney, UNIT_LABELS } from "@/features/buyer/format";
 import type { PublicProduct } from "@/features/buyer/types";
 import { useLanguage } from "@/lib/language";
 
-export function ProductCard({ product }: Readonly<{ product: PublicProduct }>) {
+interface ProductCardProps {
+  product: PublicProduct;
+  /** True for the first cards on a page: the photo is on the screen at once, so it must not wait. */
+  eager?: boolean;
+}
+
+export function ProductCard({ product, eager = false }: Readonly<ProductCardProps>) {
   const { t } = useLanguage();
   const unit = UNIT_LABELS[product.unit];
   const place = [product.farmer?.farmName, product.farmer?.district].filter(Boolean).join(" · ");
@@ -23,6 +29,7 @@ export function ProductCard({ product }: Readonly<{ product: PublicProduct }>) {
             src={product.primaryImageUrl}
             alt=""
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 768px) 300px, 50vw"
             className="object-cover"
           />

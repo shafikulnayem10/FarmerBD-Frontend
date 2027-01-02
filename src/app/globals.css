@@ -1,5 +1,9 @@
 @import "tailwindcss";
-@import "@heroui/styles";
+/* Only the HeroUI colors and base rules. We do not use HeroUI components, so their styles are not loaded. */
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
 
 
 :root {
@@ -46,7 +50,7 @@
   --color-bg: #f7f8f4;
   --color-scrim: #0f1a08;
 
-  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-sans: var(--font-taka), var(--font-hind), system-ui, sans-serif;
 
   --radius-control: 10px;
   --radius-card: 14px;
