@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppToaster } from "@/components/Toast";
+import { FloatingAssistant } from "@/features/assistant/FloatingAssistant";
 import { AuthProvider } from "@/lib/auth";
 import "@fontsource/hind-siliguri/400.css";
 import "@fontsource/hind-siliguri/500.css";
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-screen antialiased">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          {children}
+          <FloatingAssistant />
+        </AuthProvider>
         <AppToaster />
       </body>
     </html>
