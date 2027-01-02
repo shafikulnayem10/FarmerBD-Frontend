@@ -12,10 +12,10 @@ Read this once from top to bottom before you write any code.
 
 | Member | GitHub | Module | Your folders |
 |---|---|---|---|
-| Shafiqul Islam Nayem | `shafikulnayem10` | Farmer, login and registration, shared UI, notifications, assistant chat, testing, deployment, documents | `src/app/farmer`, `src/features/farmer`, `src/app/login`, `src/app/register`, `src/app/notifications`, `src/app/assistant`, `src/components` |
+| Shafiqul Islam Nayem | `shafikulnayem10` | Farmer, login and registration, shared UI, notifications, assistant chat | `src/app/farmer`, `src/features/farmer`, `src/app/login`, `src/app/register`, `src/app/notifications`, `src/app/assistant`, `src/components` |
 | Tajmun Nahar | `tajmunnahartisha` | Public pages and Buyer | `src/app/page.tsx`, `src/app/marketplace`, `src/features/buyer` |
-| MD Salauddin | `MdSalauddin-01` | Transporter | `src/app/transporter`, `src/features/transporter` |
-| MD. Naif Mahmud | `naifmahmud` | Admin | `src/app/admin`, `src/features/admin` |
+| MD Salauddin | `MdSalauddin-01` | Transporter, documents, optimization | `src/app/transporter`, `src/features/transporter` |
+| MD. Naif Mahmud | `naifmahmud` | Admin, testing, deployment | `src/app/admin`, `src/features/admin` |
 
 If a folder does not exist yet, its owner creates it.
 
@@ -288,7 +288,7 @@ For a sidebar and bottom tabs, look at `src/features/farmer/FarmerShell.tsx`. Fo
 
 ## 7. Your issues and where to start
 
-This list is from 1 January 2027. The Issues page is always the current one.
+This list is from 2 January 2027. The Issues page is always the current one.
 
 ### MD. Naif Mahmud (Admin, pages start at `/admin`)
 
@@ -306,6 +306,12 @@ Do them in this order:
 
 Issue #39 depends on the shared UI components (#4, Nayem). You can start the layout now with the theme classes.
 
+- Testing: #120 final testing round, #50 end-to-end order, #51 phone layout and Bangla, #52 automated tests, #53 accessibility and speed, #37 demo accounts and data
+- Deployment: #54 deploy the frontend, #63 automatic deployment, #55 rehearsal on the live system
+- Also #57 form validation
+
+Repository secrets and the hosting connection need the repository owner (Nayem).
+
 ### Tajmun Nahar (Buyer, pages start at `/marketplace`)
 
 - Start with #22 home and marketplace, then #23 product and farmer pages
@@ -318,6 +324,8 @@ Issue #39 depends on the shared UI components (#4, Nayem). You can start the lay
 - #33 vehicle, availability and verification states
 - #34 jobs, #35 delivery, #36 earnings
 - #62 transporter dashboard
+- Also #10 README, #56 documentation, #60 optimization, #65 API mapping, #66 project report
+- Do the transporter issues first
 
 Issue #33 depends on login and registration (#6, Nayem).
 
@@ -326,9 +334,7 @@ Issue #33 depends on login and registration (#6, Nayem).
 - **Do these first, because others need them:** #4 shared UI components, #6 login and registration, #7 system states
 - Also shared: #5 public header and navigation, #8 change password, #11 login redirect bug
 - Farmer screens: #17 dashboard, #18 analytics and reviews, #19 reports, #20 subscription
-- Also #47 notifications, #48 assistant chat, #57 form validation, #58 custom hooks
-- Testing and release: #37, #50, #51, #52, #53, #54, #55, #60, #63
-- Documents: #10, #56, #65, #66
+- Also #47 notifications, #48 assistant chat, #58 custom hooks
 
 ## 8. Common problems
 
