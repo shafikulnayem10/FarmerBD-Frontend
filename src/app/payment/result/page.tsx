@@ -5,6 +5,7 @@ import { LuWallet } from "react-icons/lu";
 import { EmptyState } from "@/components/EmptyState";
 import { RequireRole } from "@/components/RequireRole";
 import { BuyerShell } from "@/features/buyer/BuyerShell";
+import { PaymentResult } from "@/features/buyer/PaymentResult";
 import { FarmerShell } from "@/features/farmer/FarmerShell";
 import { SubscriptionResult } from "@/features/farmer/SubscriptionResult";
 import { ROLE_HOME, useAuth } from "@/lib/auth";
@@ -15,6 +16,7 @@ function Result() {
   const { t } = useLanguage();
   if (!user) return null;
 
+  if (user.role === "BUYER") return <PaymentResult />;
   if (user.role === "FARMER") {
     return (
       <FarmerShell>

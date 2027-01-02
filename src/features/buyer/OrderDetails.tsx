@@ -35,7 +35,10 @@ function Notice({ order }: Readonly<{ order: BuyerOrder }>) {
   let tone: keyof typeof NOTICE = "info";
   let text = "";
 
-  if (order.status === "PREPARING") {
+  if (order.status === "PAYMENT_PENDING") {
+    tone = "warning";
+    text = t("Pay within 30 minutes or the order is cancelled.", "৩০ মিনিটের মধ্যে পে না করলে অর্ডার বাতিল হবে।");
+  } else if (order.status === "PREPARING") {
     text = t("The farmer is preparing your order.", "কৃষক আপনার অর্ডার প্রস্তুত করছেন।");
   } else if (order.status === "DELIVERED") {
     text = t("Auto-completes 72 hours after delivery.", "পৌঁছানোর ৭২ ঘণ্টা পর স্বয়ংক্রিয়ভাবে সম্পন্ন হয়।");
@@ -51,7 +54,9 @@ function Notice({ order }: Readonly<{ order: BuyerOrder }>) {
             "Cancelled. Your refund is pending — admin will record it.",
             "বাতিল হয়েছে। রিফান্ড বাকি — অ্যাডমিন নথিভুক্ত করবেন।",
           )
-        : t(`Cancelled: “${order.cancellationReason ?? "—"}”.`, `বাতিল হয়েছে: “${order.cancellationReason ?? "—"}”।`);
+        : order.cancellationReason?.startsWith("PAYMENT_") // the system writes a code here, not a sentence
+          ? t("Cancelled because the payment was not completed.", "পেমেন্ট সম্পন্ন না হওয়ায় বাতিল হয়েছে।")
+          : t(`Cancelled: “${order.cancellationReason ?? "—"}”.`, `বাতিল হয়েছে: “${order.cancellationReason ?? "—"}”।`);
   }
   if (!text) return null;
 

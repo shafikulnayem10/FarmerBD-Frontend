@@ -9,8 +9,9 @@ import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { AddressSelect } from "@/features/buyer/AddressSelect";
 import { BuyerShell } from "@/features/buyer/BuyerShell";
 import { DeliveryFeeError, MoneyLine } from "@/features/buyer/MoneyLine";
+import { PaymentChoice } from "@/features/buyer/PaymentChoice";
 import { PlaceOrderBar, usePlaceOrder } from "@/features/buyer/PlaceOrder";
-import type { Cart, DeliveryAddress } from "@/features/buyer/types";
+import type { Cart, DeliveryAddress, PaymentMethod } from "@/features/buyer/types";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
@@ -23,6 +24,7 @@ export function CheckoutView({ startAddressId }: Readonly<{ startAddressId: stri
   const [addressId, setAddressId] = useState(startAddressId);
   const [changing, setChanging] = useState(false);
   const [note, setNote] = useState("");
+  const [method, setMethod] = useState<PaymentMethod>("CASH_ON_DELIVERY");
   const path = `/cart${addressId && `?addressId=${addressId}`}`;
   const { data: cart, loading, error, reload, setData } = useApi<Cart>(path);
   const addresses = useApi<DeliveryAddress[]>("/buyers/me/addresses");
@@ -105,13 +107,7 @@ export function CheckoutView({ startAddressId }: Readonly<{ startAddressId: stri
           )}
         </section>
 
-        <h2 className="text-lg font-semibold">{t("Payment method", "পেমেন্ট পদ্ধতি")}</h2>
-        <div className="rounded-card border border-primary bg-primary-soft p-3">
-          <p className="font-semibold">✓ {t("Cash on delivery", "ক্যাশ অন ডেলিভারি")}</p>
-          <p className="text-xs text-muted">
-            {t("Pay the transporter when produce arrives", "পণ্য পৌঁছালে পরিবহনকারীকে টাকা দিন")}
-          </p>
-        </div>
+        <PaymentChoice value={method} disabled={order.busy} onChange={setMethod} />
 
         <Textarea
           label={t("Note (optional)", "নোট (ঐচ্ছিক)")}
@@ -135,7 +131,7 @@ export function CheckoutView({ startAddressId }: Readonly<{ startAddressId: stri
           onPlace={() =>
             order.place(sameTotal, "/orders/checkout", {
               addressId: cart.addressId,
-              paymentMethod: "CASH_ON_DELIVERY",
+              paymentMethod: method,
               note: note.trim() || undefined,
             })
           }

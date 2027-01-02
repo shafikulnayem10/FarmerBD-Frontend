@@ -16,8 +16,11 @@ export const ORDER_STATUS: Record<OrderStatus, { en: string; bn: string; tone: B
 
 const REFUND_PENDING = { en: "REFUND PENDING", bn: "রিফান্ড বাকি", tone: "warning" } as const;
 
+const PAY_NOW = { en: "PAY NOW", bn: "পে করুন", tone: "warning" } as const;
+
 /** The badge of an order in the list. An open refund is more important than "cancelled". */
 export function listBadge(order: BuyerOrder) {
+  if (order.status === "PAYMENT_PENDING") return PAY_NOW;
   return order.paymentStatus === "REFUND_PENDING" ? REFUND_PENDING : ORDER_STATUS[order.status];
 }
 
