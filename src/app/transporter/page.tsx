@@ -1,45 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { LuCircleX, LuLock } from "react-icons/lu";
-import { buttonClass } from "@/components/Button";
-import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { AvailabilityCard } from "@/features/transporter/AvailabilityCard";
 import { HomeMenu } from "@/features/transporter/HomeMenu";
+import { NotVerified } from "@/features/transporter/NotVerified";
+import { OpenJobsCard } from "@/features/transporter/OpenJobsCard";
 import type { TransporterProfile } from "@/features/transporter/types";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
-
-/** Tells an unverified driver why there are no jobs yet. */
-function NotVerified({ profile }: Readonly<{ profile: TransporterProfile }>) {
-  const { t } = useLanguage();
-  const rejected = profile.verificationStatus === "REJECTED";
-
-  return (
-    <EmptyState
-      size="small"
-      tone={rejected ? "danger" : "warning"}
-      icon={rejected ? <LuCircleX aria-hidden /> : <LuLock aria-hidden />}
-      title={rejected ? t("Verification rejected", "যাচাই বাতিল হয়েছে") : t("Waiting for verification", "যাচাইয়ের অপেক্ষায়")}
-      message={
-        rejected
-          ? profile.rejectionReason ||
-            t("You cannot take jobs. Check your vehicle profile.", "আপনি কাজ নিতে পারবেন না। গাড়ির প্রোফাইল দেখে নিন।")
-          : t("Jobs stay hidden until an admin verifies your vehicle.", "অ্যাডমিন আপনার গাড়ি যাচাই না করা পর্যন্ত কাজ দেখা যাবে না।")
-      }
-      action={
-        <Link href="/transporter/vehicle" className={buttonClass({ className: "w-full" })}>
-          {profile.vehicleNumber
-            ? t("Update vehicle profile", "গাড়ির প্রোফাইল হালনাগাদ করুন")
-            : t("Complete vehicle profile", "গাড়ির প্রোফাইল পূরণ করুন")}
-        </Link>
-      }
-    />
-  );
-}
 
 export default function TransporterHomePage() {
   const { t } = useLanguage();
@@ -71,6 +41,7 @@ export default function TransporterHomePage() {
             </StatusBadge>
           </div>
           <AvailabilityCard available={available} onChange={(availability) => setData({ ...profile, availability })} />
+          <OpenJobsCard />
         </>
       ) : (
         <NotVerified profile={profile} />
