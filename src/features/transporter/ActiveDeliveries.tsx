@@ -73,9 +73,7 @@ export function ActiveDeliveries() {
               <CodeBadge status={delivery.status} />
             </span>
             <span className="flex items-end justify-between gap-3">
-              <span className="min-w-0 break-words text-muted">
-                {[delivery.pickup.address, delivery.drop.address].filter(Boolean).join(" → ")}
-              </span>
+              <span className="min-w-0 break-words text-muted">{delivery.route}</span>
               {delivery.fare !== null && <span className="shrink-0 font-bold text-primary">{formatMoney(delivery.fare)}</span>}
             </span>
           </Link>

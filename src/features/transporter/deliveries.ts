@@ -2,8 +2,6 @@ import type { ProductUnit } from "@/features/farmer/types";
 
 export type DeliveryStatus = "ASSIGNED" | "PICKED_UP" | "IN_TRANSIT" | "DELIVERED" | "FAILED";
 
-export const ACTIVE_STATUSES: DeliveryStatus[] = ["ASSIGNED", "PICKED_UP", "IN_TRANSIT"];
-
 interface DeliveryFields {
   orderNumber?: string;
   fareAmount?: number | string;
@@ -38,6 +36,9 @@ interface DeliveryFields {
 export interface DeliveryAnswer extends DeliveryFields {
   id: string;
   status: DeliveryStatus;
+  assignedAt?: string | null;
+  pickedUpAt?: string | null;
+  deliveredAt?: string | null;
   order?: DeliveryFields | null;
 }
 
@@ -55,11 +56,20 @@ export interface Delivery {
   distanceKm: number | null;
   pickup: Stop;
   drop: Stop;
+  /** The drop without the house address, for a delivery that is over. */
+  dropArea: string;
+  /** "Paba → Boalia" */
+  route: string;
   items: { productName: string; unit: ProductUnit; quantity: number | string }[];
   /** "cash" when the driver collects the order total, "paid" when there is nothing to collect. */
   payment: "cash" | "paid" | null;
   total: number | null;
   failureReason: string;
+  assignedAt: string;
+  pickedUpAt: string;
+  deliveredAt: string;
+  /** The newest of the three moments above. */
+  date: string;
 }
 
 const join = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(", ");
@@ -68,6 +78,8 @@ const number = (value?: number | string | null) => (value === undefined || value
 export function readDelivery(answer: DeliveryAnswer): Delivery {
   const row = { ...answer.order, ...answer };
   const { shipping } = row;
+  const dropUpazila = row.dropUpazila ?? shipping?.upazila;
+  const dropDistrict = row.dropDistrict ?? shipping?.district;
   const isCash = row.paymentMethod === "CASH_ON_DELIVERY" && row.paymentStatus !== "PAID";
 
   return {
@@ -79,12 +91,18 @@ export function readDelivery(answer: DeliveryAnswer): Delivery {
     pickup: { name: row.farmName ?? "", address: join(row.pickupUpazila, row.pickupDistrict), phone: row.farmerPhone ?? "" },
     drop: {
       name: shipping?.recipientName ?? "",
-      address: join(shipping?.addressLine, row.dropUpazila ?? shipping?.upazila, row.dropDistrict ?? shipping?.district),
+      address: join(shipping?.addressLine, dropUpazila, dropDistrict),
       phone: shipping?.phone ?? "",
     },
+    dropArea: join(dropUpazila, dropDistrict),
+    route: [row.pickupUpazila ?? row.pickupDistrict, dropUpazila ?? dropDistrict].filter(Boolean).join(" → "),
     items: row.items ?? [],
     payment: row.paymentMethod ? (isCash ? "cash" : "paid") : null,
     total: number(row.totalAmount),
     failureReason: row.failureReason ?? "",
+    assignedAt: row.assignedAt ?? "",
+    pickedUpAt: row.pickedUpAt ?? "",
+    deliveredAt: row.deliveredAt ?? "",
+    date: row.deliveredAt ?? row.pickedUpAt ?? row.assignedAt ?? "",
   };
 }

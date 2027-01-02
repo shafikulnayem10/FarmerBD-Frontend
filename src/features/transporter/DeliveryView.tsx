@@ -12,8 +12,9 @@ import { showToast } from "@/components/Toast";
 import { CodeBadge } from "@/features/admin/CodeBadge";
 import { usePageTitle } from "@/features/admin/pageTitle";
 import { UNITS } from "@/features/farmer/ProductCard";
-import { ACTIVE_STATUSES, readDelivery, type DeliveryAnswer, type DeliveryStatus } from "@/features/transporter/deliveries";
+import { readDelivery, type DeliveryAnswer, type DeliveryStatus } from "@/features/transporter/deliveries";
 import { DeliveryReasonDialog } from "@/features/transporter/DeliveryReasonDialog";
+import { PastDelivery } from "@/features/transporter/PastDelivery";
 import { StopCard } from "@/features/transporter/StopCard";
 import { api, type ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
@@ -31,12 +32,16 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
   const router = useRouter();
   const path = `/deliveries/${encodeURIComponent(id)}`;
   const { data, loading, error, reload } = useApi<DeliveryAnswer>(path);
+  const [justDelivered, setJustDelivered] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [dialog, setDialog] = useState<"decline" | "fail" | null>(null);
 
   const delivery = data && readDelivery(data);
-  usePageTitle(delivery ? `${t("Delivery", "ডেলিভারি")} ${delivery.orderNumber}` : "");
+  const next = delivery && NEXT_STEP[delivery.status]; // empty when the delivery is over
+  const showDelivered = justDelivered && delivery?.status === "DELIVERED";
+  const isPast = delivery && !next && !showDelivered;
+  usePageTitle(delivery ? (isPast ? delivery.orderNumber : `${t("Delivery", "ডেলিভারি")} ${delivery.orderNumber}`) : "");
 
   /** Sends one change. A 409 means the delivery has already moved on, so the page loads it again. */
   async function send(change: () => Promise<unknown>, onDone: () => void) {
@@ -69,12 +74,6 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
     );
   }
 
-  const findNext = (
-    <Link href="/transporter/jobs" className={buttonClass({ className: "w-full" })}>
-      {t("Find next job", "পরের কাজ খুঁজুন")}
-    </Link>
-  );
-
   if (error) {
     return (
       <ErrorState message={error} onRetry={reload}>
@@ -95,7 +94,7 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
     );
   }
 
-  if (delivery.status === "DELIVERED") {
+  if (showDelivered) {
     const fare = delivery.fare === null ? "" : formatMoney(delivery.fare);
     return (
       <EmptyState
@@ -108,7 +107,9 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
         }
         action={
           <>
-            {findNext}
+            <Link href="/transporter/jobs" className={buttonClass({ className: "w-full" })}>
+              {t("Find next job", "পরের কাজ খুঁজুন")}
+            </Link>
             <Link href="/transporter/earnings" className={buttonClass({ variant: "ghost", className: "w-full" })}>
               {t("See earnings", "আয় দেখুন")}
             </Link>
@@ -118,8 +119,8 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
     );
   }
 
-  const active = ACTIVE_STATUSES.includes(delivery.status);
-  const next = NEXT_STEP[delivery.status];
+  if (!next) return <PastDelivery delivery={delivery} />;
+
   const waiting = busy || loading;
   const summary = [
     delivery.distanceKm !== null && `${delivery.distanceKm} ${t("km", "কিমি")}`,
@@ -129,7 +130,7 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
   return (
     <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_200px] lg:grid-cols-[minmax(0,1fr)_312px]">
       {/* The space at the bottom keeps the last card above the fixed buttons on a phone. */}
-      <div className={`flex min-w-0 flex-col gap-3 ${next ? "pb-28 md:pb-0" : ""}`}>
+      <div className="flex min-w-0 flex-col gap-3 pb-28 md:pb-0">
         <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
           <CodeBadge status={delivery.status} />
           {summary.join(" · ")}
@@ -140,14 +141,9 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
             {failure}
           </p>
         )}
-        {delivery.failureReason && (
-          <p className="break-words rounded-control bg-warning-soft px-3 py-3 text-sm text-warning">
-            {t("Reason", "কারণ")}: {delivery.failureReason}
-          </p>
-        )}
 
-        <StopCard label={t("Pickup", "পিকআপ")} stop={delivery.pickup} showPhone={active} />
-        <StopCard label={t("Drop", "পৌঁছানো")} stop={delivery.drop} showPhone={active} />
+        <StopCard label={t("Pickup", "পিকআপ")} stop={delivery.pickup} />
+        <StopCard label={t("Drop", "পৌঁছানো")} stop={delivery.drop} />
 
         <section className="flex flex-col gap-2 rounded-card border border-border bg-white p-3 text-sm">
           {delivery.items.map((item, index) => (
@@ -158,46 +154,50 @@ export function DeliveryView({ id }: Readonly<{ id: string }>) {
               </span>
             </p>
           ))}
-          {active && delivery.payment === "cash" && (
+          {delivery.payment === "cash" && (
             <p className="flex justify-between gap-3 text-base font-bold">
               <span>{t("Collect cash", "নগদ নিন")}</span>
               <span className="shrink-0">{delivery.total === null ? "—" : formatMoney(delivery.total)}</span>
             </p>
           )}
-          {active && delivery.payment === "paid" && (
+          {delivery.payment === "paid" && (
             <p className="font-semibold text-primary">{t("Paid online. Do not collect cash.", "অনলাইনে পরিশোধিত। নগদ নেবেন না।")}</p>
           )}
         </section>
-
-        {!active && findNext}
       </div>
 
-      {next && (
-        // The side space of the second button keeps it clear of the floating assistant button on a phone.
-        <div className="fixed inset-x-0 bottom-16 z-10 flex flex-col gap-3 border-t border-border bg-white p-3 md:sticky md:bottom-auto md:top-6 md:rounded-card md:border">
+      {/* The side space of the second button keeps it clear of the floating assistant button on a phone. */}
+      <div className="fixed inset-x-0 bottom-16 z-10 flex flex-col gap-3 border-t border-border bg-white p-3 md:sticky md:bottom-auto md:top-6 md:rounded-card md:border">
+        <Button
+          loading={waiting && !dialog}
+          disabled={waiting}
+          onClick={() =>
+            send(
+              () => api.patch(`${path}/status`, { status: next.status }),
+              () => {
+                setJustDelivered(next.status === "DELIVERED");
+                reload();
+              },
+            )
+          }
+          className="w-full"
+        >
+          {t(next.en, next.bn)}
+        </Button>
+        <div className="px-16 md:px-0">
           <Button
-            loading={waiting && !dialog}
+            variant="ghost"
             disabled={waiting}
-            onClick={() => send(() => api.patch(`${path}/status`, { status: next.status }), reload)}
+            onClick={() => {
+              setFailure("");
+              setDialog(delivery.status === "ASSIGNED" ? "decline" : "fail");
+            }}
             className="w-full"
           >
-            {t(next.en, next.bn)}
+            {delivery.status === "ASSIGNED" ? t("Decline job", "কাজটি ছেড়ে দিন") : t("Report failure", "ব্যর্থতা জানান")}
           </Button>
-          <div className="px-16 md:px-0">
-            <Button
-              variant="ghost"
-              disabled={waiting}
-              onClick={() => {
-                setFailure("");
-                setDialog(delivery.status === "ASSIGNED" ? "decline" : "fail");
-              }}
-              className="w-full"
-            >
-              {delivery.status === "ASSIGNED" ? t("Decline job", "কাজটি ছেড়ে দিন") : t("Report failure", "ব্যর্থতা জানান")}
-            </Button>
-          </div>
         </div>
-      )}
+      </div>
 
       {dialog && (
         <DeliveryReasonDialog
