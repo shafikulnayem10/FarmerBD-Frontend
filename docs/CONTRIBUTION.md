@@ -320,7 +320,7 @@ Also #57 form validation.
 - #33 vehicle, availability and verification states
 - #34 jobs, #35 delivery, #36 earnings
 - #62 transporter dashboard
-- Also #10 README, #56 documentation, #60 optimization, #65 API mapping, #66 project report
+- Also #10 README, #56 documentation, #60 optimization, #65 API mapping
 - Do the transporter issues first
 
 Issue #33 depends on login and registration (#6, Nayem).
@@ -332,6 +332,7 @@ Issue #33 depends on login and registration (#6, Nayem).
 - Farmer screens: #17 dashboard, #18 analytics and reviews, #19 reports, #20 subscription
 - Also #47 notifications, #48 assistant chat, #58 custom hooks
 - Testing and release: #37, #50, #51, #52, #53, #54, #55, #63, #120
+- Project report: #66, at the very end
 
 ## 8. Common problems
 
