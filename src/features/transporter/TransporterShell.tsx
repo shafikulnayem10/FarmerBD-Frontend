@@ -58,7 +58,7 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
           <Logo onDark />
           {t("FarmerBD Transporter", "FarmerBD পরিবহন")}
         </Link>
-        <nav className="flex flex-col gap-1">
+        <nav aria-label={t("Transporter menu", "পরিবহনকারী মেনু")} className="flex flex-col gap-1">
           {sideLinks.map((link) => {
             const active = section === link.key;
             return (
@@ -104,10 +104,10 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
           {isHome && (
             <Link
               href="/notifications"
-              aria-label={t("Notifications", "নোটিফিকেশন")}
               className="relative flex h-11 w-11 shrink-0 items-center justify-center md:text-primary"
             >
               <LuBell className="h-6 w-6" aria-hidden />
+              <span className="sr-only">{t("Notifications", "নোটিফিকেশন")}</span>
               <UnreadBadge />
             </Link>
           )}
@@ -121,7 +121,7 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
       </div>
 
       {!backHref && (
-        <nav className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
+        <nav aria-label={t("Transporter tabs", "পরিবহনকারী ট্যাব")} className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
           {tabs.map((tab) => {
             const active = section === tab.key;
             return (

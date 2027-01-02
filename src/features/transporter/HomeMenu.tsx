@@ -6,13 +6,14 @@ import { Button } from "@/components/Button";
 import { VEHICLES, type TransporterProfile } from "@/features/transporter/types";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 export function HomeMenu({ profile }: Readonly<{ profile: TransporterProfile }>) {
   const { t } = useLanguage();
   const { logout } = useAuth();
 
   const vehicle = VEHICLES[profile.vehicleType ?? ""];
-  const summary = [vehicle && t(vehicle.en, vehicle.bn), profile.serviceDistricts?.join(", ")].filter(Boolean).join(" · ");
+  const summary = [vehicle && t(vehicle.en, vehicle.bn), profile.serviceDistricts?.map((name) => t(name, placeBn(name))).join(", ")].filter(Boolean).join(" · ");
 
   const items = [
     { href: "/", icon: LuGlobe, label: t("Website home", "ওয়েবসাইটের হোম") },

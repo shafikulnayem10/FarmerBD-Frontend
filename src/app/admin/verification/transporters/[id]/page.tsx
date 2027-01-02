@@ -8,6 +8,7 @@ import { usePageTitle } from "@/features/admin/pageTitle";
 import { useAdminRecord } from "@/features/admin/useAdminList";
 import { VerificationDetail } from "@/features/admin/Verification";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 export default function AdminTransporterPage() {
   const { id } = useParams<{ id: string }>();
@@ -33,7 +34,7 @@ export default function AdminTransporterPage() {
         [t("Vehicle", "গাড়ি"), `${vehicle ? t(vehicle.en, vehicle.bn) : driver?.vehicleType} · ${number(driver?.capacityKg ?? 0)} ${t("kg", "কেজি")}`],
         [t("Vehicle number", "গাড়ির নম্বর"), driver?.vehicleNumber],
         [t("Licence", "লাইসেন্স"), driver?.licenseNumber],
-        [t("Districts", "জেলাসমূহ"), driver?.serviceDistricts.join(", ")],
+        [t("Districts", "জেলাসমূহ"), driver?.serviceDistricts.map((name) => t(name, placeBn(name))).join(", ")],
         ...(driver?.rejectionReason ? [[t("Rejected because", "প্রত্যাখ্যানের কারণ"), driver.rejectionReason] as [string, string]] : []),
       ]}
     />

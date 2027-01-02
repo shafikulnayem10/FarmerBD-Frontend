@@ -13,6 +13,7 @@ import type { DeliveryAddress } from "@/features/buyer/types";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 const fullAddress = (address: DeliveryAddress) =>
   [address.addressLine, address.upazila, address.district].join(", ");
@@ -82,7 +83,7 @@ export function AddressList() {
                 <h3 className="min-w-0 text-sm font-bold break-words">{address.label}</h3>
                 {address.isDefault && <StatusBadge tone="primary">{t("DEFAULT", "ডিফল্ট")}</StatusBadge>}
               </div>
-              <p className="text-sm break-words text-muted">{fullAddress(address)}</p>
+              <p className="text-sm break-words text-muted">{t(fullAddress(address), placeBn(fullAddress(address)))}</p>
               <div className="flex gap-2">
                 <Link
                   href={`/account/addresses/${address.id}`}

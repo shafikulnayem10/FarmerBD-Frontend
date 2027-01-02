@@ -10,7 +10,7 @@ import { VEHICLES } from "@/features/admin/labels";
 import { transporterSchema, type TransporterFormValues } from "@/features/admin/transporterSchema";
 import { api, type ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
-import { BD_LOCATIONS } from "@/lib/locations";
+import { BD_LOCATIONS, placeBn } from "@/lib/locations";
 
 const DISTRICTS = Object.values(BD_LOCATIONS).flat().sort();
 
@@ -79,7 +79,7 @@ export function AddTransporterDialog({ onClose, onDone }: Readonly<{ onClose: ()
           <Input label={t("Licence number", "লাইসেন্স নম্বর")} placeholder={t("Licence", "লাইসেন্স")} {...field("licenseNumber")} />
           <Select label={t("Base district", "মূল জেলা")} {...field("baseDistrict")}>
             <option value="">{t("Select", "বাছাই করুন")}</option>
-            {DISTRICTS.map((district) => <option key={district}>{district}</option>)}
+            {DISTRICTS.map((district) => <option key={district} value={district}>{t(district, placeBn(district))}</option>)}
           </Select>
           <Select
             label={t("Service districts", "সেবার জেলা")}
@@ -88,9 +88,9 @@ export function AddTransporterDialog({ onClose, onDone }: Readonly<{ onClose: ()
             hint={t("Choose again to add or remove.", "যোগ বা বাদ দিতে আবার বাছাই করুন।")}
             onChange={(event) => toggleDistrict(event.target.value)}
           >
-            <option value="" disabled>{serviceDistricts.join(", ") || t("Select", "বাছাই করুন")}</option>
+            <option value="" disabled>{serviceDistricts.map((name) => t(name, placeBn(name))).join(", ") || t("Select", "বাছাই করুন")}</option>
             {DISTRICTS.map((district) => (
-              <option key={district} value={district}>{serviceDistricts.includes(district) ? `✓ ${district}` : district}</option>
+              <option key={district} value={district}>{serviceDistricts.includes(district) ? `✓ ${t(district, placeBn(district))}` : t(district, placeBn(district))}</option>
             ))}
           </Select>
         </div>

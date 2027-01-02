@@ -13,6 +13,7 @@ import { readDelivery, type DeliveryAnswer, type DeliveryStatus } from "@/featur
 import { useLanguage } from "@/lib/language";
 import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 /** The backend filters by one status at a time. */
 const listPath = (status: DeliveryStatus) => `/transporters/me/deliveries?page=1&limit=50&status=${status}`;
@@ -73,7 +74,7 @@ export function ActiveDeliveries() {
               <CodeBadge status={delivery.status} />
             </span>
             <span className="flex items-end justify-between gap-3">
-              <span className="min-w-0 break-words text-muted">{delivery.route}</span>
+              <span className="min-w-0 break-words text-muted">{t(delivery.route, placeBn(delivery.route))}</span>
               {delivery.fare !== null && <span className="shrink-0 font-bold text-primary">{formatMoney(delivery.fare)}</span>}
             </span>
           </Link>

@@ -14,6 +14,7 @@ import { readDelivery, type DeliveryAnswer } from "@/features/transporter/delive
 import { useLanguage } from "@/lib/language";
 import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 /** Every delivery of the driver. The backend cannot filter this list by date, so the period does not change it. */
 export function DeliveryHistory() {
@@ -62,7 +63,7 @@ export function DeliveryHistory() {
                   {delivery.orderNumber}
                   {delivery.date && ` · ${formatDate(delivery.date, lang)}`}
                 </span>
-                <span className="break-words text-xs text-muted">{delivery.route}</span>
+                <span className="break-words text-xs text-muted">{t(delivery.route, placeBn(delivery.route))}</span>
               </span>
               {delivery.status === "DELIVERED" ? (
                 <span className="shrink-0 text-sm font-semibold">{delivery.fare === null ? "—" : formatMoney(delivery.fare)}</span>

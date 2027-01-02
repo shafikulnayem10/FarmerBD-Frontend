@@ -10,7 +10,7 @@ import { VEHICLES, type TransporterProfile } from "@/features/transporter/types"
 import { vehicleSchema, type VehicleFormValues } from "@/features/transporter/vehicleSchema";
 import { api, type ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
-import { BD_LOCATIONS } from "@/lib/locations";
+import { BD_LOCATIONS, placeBn } from "@/lib/locations";
 
 const DISTRICTS = Object.values(BD_LOCATIONS).flat().sort();
 
@@ -70,7 +70,7 @@ export function VehicleForm({ profile }: Readonly<{ profile: TransporterProfile 
         <Select label={t("Base district", "মূল জেলা")} {...field("baseDistrict")}>
           <option value="">{t("Select", "বাছাই করুন")}</option>
           {DISTRICTS.map((district) => (
-            <option key={district}>{district}</option>
+            <option key={district} value={district}>{t(district, placeBn(district))}</option>
           ))}
         </Select>
 
@@ -82,12 +82,12 @@ export function VehicleForm({ profile }: Readonly<{ profile: TransporterProfile 
                 key={district}
                 type="button"
                 onClick={() => setDistricts(serviceDistricts.filter((item) => item !== district))}
-                aria-label={`${t("Remove", "বাদ দিন")}: ${district}`}
+                aria-label={`${t("Remove", "বাদ দিন")}: ${t(district, placeBn(district))}`}
                 className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   district === baseDistrict ? "border-primary bg-primary text-white" : "border-border bg-white"
                 }`}
               >
-                {district}
+                {t(district, placeBn(district))}
                 <LuX className="h-4 w-4" aria-hidden />
               </button>
             ))}
@@ -106,7 +106,7 @@ export function VehicleForm({ profile }: Readonly<{ profile: TransporterProfile 
                   {t("Select", "বাছাই করুন")}
                 </option>
                 {DISTRICTS.filter((district) => !serviceDistricts.includes(district)).map((district) => (
-                  <option key={district}>{district}</option>
+                  <option key={district} value={district}>{t(district, placeBn(district))}</option>
                 ))}
               </select>
             </span>

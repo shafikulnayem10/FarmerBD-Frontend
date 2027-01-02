@@ -3,6 +3,7 @@ import { LuChevronRight, LuLeaf } from "react-icons/lu";
 import { formatDate, formatMoney, formatQuantity, UNIT_LABELS } from "@/features/buyer/format";
 import { T } from "@/features/buyer/T";
 import type { ProductDetails } from "@/features/buyer/types";
+import { placeBn } from "@/lib/locations";
 
 
 export function ProductInfo({ product }: Readonly<{ product: ProductDetails }>) {
@@ -61,7 +62,10 @@ export function ProductInfo({ product }: Readonly<{ product: ProductDetails }>) 
               {farmer.farmName ?? <T en="Farm" bn="খামার" />}
             </span>
             <span className="block text-xs text-muted">
-              {[farmer.district, farmer.upazila].filter(Boolean).join(", ")}
+              <T
+                en={[farmer.district, farmer.upazila].filter(Boolean).join(", ")}
+                bn={placeBn([farmer.district, farmer.upazila].filter(Boolean).join(", "))}
+              />
               {farmer.verified && <T en=" · Verified farmer" bn=" · যাচাইকৃত কৃষক" />}
             </span>
           </span>

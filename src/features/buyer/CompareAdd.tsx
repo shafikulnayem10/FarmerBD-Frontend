@@ -5,6 +5,7 @@ import { formatMoney, UNIT_LABELS } from "@/features/buyer/format";
 import { serverGet } from "@/features/buyer/server";
 import { T } from "@/features/buyer/T";
 import type { PublicProduct } from "@/features/buyer/types";
+import { placeBn } from "@/lib/locations";
 
 /** Similar products that can be added to the table. Streamed after the table. */
 export async function CompareAdd({ ids }: Readonly<{ ids: string[] }>) {
@@ -39,7 +40,9 @@ export async function CompareAdd({ ids }: Readonly<{ ids: string[] }>) {
             <h3 className="text-sm font-semibold break-words">{product.name}</h3>
             <p className="text-xs text-muted">
               {formatMoney(product.pricePerUnit)} / <T {...UNIT_LABELS[product.unit]} />
-              {product.farmer?.district && ` · ${product.farmer.district}`}
+              {product.farmer?.district && (
+                <T en={` · ${product.farmer.district}`} bn={` · ${placeBn(product.farmer.district)}`} />
+              )}
             </p>
           </div>
           <Link

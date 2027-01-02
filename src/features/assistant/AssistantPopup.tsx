@@ -25,10 +25,15 @@ interface Props {
 export function AssistantPopup({ open, time, signedIn, raised, onClose }: Readonly<Props>) {
   const { t } = useLanguage();
   const end = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (open) box.current?.focus();
+  }, [open]);
 
   const schema = z.object({
     content: z
@@ -95,10 +100,12 @@ export function AssistantPopup({ open, time, signedIn, raised, onClose }: Readon
 
   return (
     <div
+      ref={box}
+      tabIndex={-1}
       role="dialog"
       aria-label={t("FarmerBD Assistant", "FarmerBD সহায়ক")}
       hidden={!open}
-      className={`fixed ${raised ? "bottom-52" : "bottom-36"} right-3.5 z-30 w-[min(328px,calc(100vw-1.75rem))] overflow-hidden rounded-panel border border-border bg-white text-text shadow-[0_16px_40px_rgba(15,26,8,0.25)] md:bottom-26.5 md:right-7 md:w-90`}
+      className={`fixed ${raised ? "bottom-52" : "bottom-36"} right-3.5 z-30 w-[min(328px,calc(100vw-1.75rem))] overflow-hidden rounded-panel border border-border bg-white text-text outline-none shadow-[0_16px_40px_rgba(15,26,8,0.25)] md:bottom-26.5 md:right-7 md:w-90`}
     >
       <div className={`flex ${raised ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-10rem)]"} flex-col md:max-h-[calc(100dvh-8rem)]`}>
         <div className="flex shrink-0 items-center gap-3 bg-primary px-4 py-3.5 text-white">

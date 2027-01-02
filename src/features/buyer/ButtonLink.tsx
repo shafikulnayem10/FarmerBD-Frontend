@@ -3,7 +3,7 @@ import Link from "next/link";
 const STYLES = {
   primary: "bg-primary text-white hover:bg-primary-deep",
   outline: "border border-border bg-white text-primary hover:bg-primary-soft",
-  sun: "bg-sun text-text hover:bg-sun-soft",
+  sun: "bg-sun text-black hover:bg-sun-soft hover:text-text",
 };
 
 interface ButtonLinkProps {

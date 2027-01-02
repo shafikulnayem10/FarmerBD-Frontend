@@ -6,6 +6,7 @@ import { useBackLink } from "@/features/transporter/backLink";
 import type { Delivery } from "@/features/transporter/deliveries";
 import { useLanguage } from "@/lib/language";
 import { formatMoney } from "@/lib/money";
+import { placeBn } from "@/lib/locations";
 
 /** A delivery that is over: delivered or failed. It has no phone numbers. */
 export function PastDelivery({ delivery }: Readonly<{ delivery: Delivery }>) {
@@ -13,8 +14,8 @@ export function PastDelivery({ delivery }: Readonly<{ delivery: Delivery }>) {
   useBackLink("/transporter/earnings");
 
   const rows = [
-    { label: t("Pickup", "পিকআপ"), value: delivery.pickup.address },
-    { label: t("Drop", "পৌঁছানো"), value: delivery.drop.address },
+    { label: t("Pickup", "পিকআপ"), value: t(delivery.pickup.address, placeBn(delivery.pickup.address)) },
+    { label: t("Drop", "পৌঁছানো"), value: t(delivery.drop.address, placeBn(delivery.drop.address)) },
   ];
   const steps = [
     { label: t("Assigned", "দায়িত্ব পেয়েছেন"), at: delivery.assignedAt },

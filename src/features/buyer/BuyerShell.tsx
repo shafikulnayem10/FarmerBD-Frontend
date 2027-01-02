@@ -117,10 +117,10 @@ export function BuyerShell({
           {user && (
             <Link
               href="/notifications"
-              aria-label={t("Notifications", "নোটিফিকেশন")}
               className="relative -mr-2 flex h-11 w-11 items-center justify-center"
             >
               <LuBell className="h-[22px] w-[22px]" aria-hidden />
+              <span className="sr-only">{t("Notifications", "নোটিফিকেশন")}</span>
               <UnreadBadge />
             </Link>
           )}
@@ -144,7 +144,7 @@ export function BuyerShell({
       <SiteFooter />
 
       {showTabs && (
-        <nav className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
+        <nav aria-label={t("Buyer tabs", "ক্রেতা ট্যাব")} className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
           {tabs.map((tab) => {
             const active = pathname.startsWith(tab.href);
             return (

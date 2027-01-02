@@ -18,6 +18,7 @@ import type { Cart, DeliveryAddress } from "@/features/buyer/types";
 import { api, ApiError, type ApiResult } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 const CARD = "rounded-card border border-border bg-white p-3";
 
@@ -121,7 +122,7 @@ export function CartView() {
                 <div>
                   <h2 className="text-sm font-bold break-words">{group.farmName ?? t("Farm", "খামার")}</h2>
                   <p className="text-xs text-muted">
-                    {group.farmerDistrict}
+                    {group.farmerDistrict && t(group.farmerDistrict, placeBn(group.farmerDistrict))}
                     {group.deliveryDistanceKm !== null &&
                       ` · ${group.deliveryDistanceKm} ${t("km", "কিমি")}`}
                   </p>

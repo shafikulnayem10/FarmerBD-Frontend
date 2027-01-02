@@ -35,7 +35,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav>
+          <nav aria-label={t("Quick links", "দ্রুত লিংক")}>
             <p className="mb-2 hidden font-bold md:block">{t("Quick links", "দ্রুত লিংক")}</p>
             <ul className="flex gap-5 md:flex-col md:gap-2">
               {links.map((link) => (

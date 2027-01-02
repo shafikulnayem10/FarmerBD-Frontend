@@ -15,6 +15,7 @@ import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 
 const NEXT_ACTION: Partial<Record<OrderStatus, { en: string; bn: string; path: string; body?: object }>> = {
@@ -137,7 +138,7 @@ export default function FarmerOrderPage() {
         <p className="text-xs text-muted">{t("Buyer", "ক্রেতা")}</p>
         <p className="font-semibold">{shipping.recipientName}</p>
         <p className="text-sm text-muted">
-          {shipping.upazila}, {shipping.district}, {shipping.division}
+          {shipping.upazila}, {t(shipping.district, placeBn(shipping.district))}, {t(shipping.division, placeBn(shipping.division))}
         </p>
         {item.note && <p className="mt-2 text-sm">{t("Note", "নোট")}: {item.note}</p>}
       </section>

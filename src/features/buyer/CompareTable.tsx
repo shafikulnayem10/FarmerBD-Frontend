@@ -3,6 +3,7 @@ import { buttonClass } from "@/components/Button";
 import { formatDate, formatMoney, formatQuantity, UNIT_LABELS } from "@/features/buyer/format";
 import { T } from "@/features/buyer/T";
 import type { PublicProduct } from "@/features/buyer/types";
+import { placeBn } from "@/lib/locations";
 
 /** The address of the compare page. The ids are in the address, so it can be shared. */
 export const compareLink = (ids: string[]) => `/compare?ids=${ids.join(",")}`;
@@ -60,7 +61,7 @@ export function CompareTable({ products }: Readonly<{ products: PublicProduct[] 
       value: (product) =>
         product.ratingCount > 0 ? `★ ${product.ratingAvg.toFixed(1)} (${product.ratingCount})` : "—",
     },
-    { en: "District", bn: "জেলা", value: (product) => product.farmer?.district ?? "—" },
+    { en: "District", bn: "জেলা", value: ({ farmer }) => (farmer?.district ? <T en={farmer.district} bn={placeBn(farmer.district)} /> : "—") },
     {
       en: "Harvest",
       bn: "সংগ্রহ",

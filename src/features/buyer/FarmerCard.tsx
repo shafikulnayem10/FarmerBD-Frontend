@@ -5,13 +5,14 @@ import { LuCheck, LuStar } from "react-icons/lu";
 import type { ProductFarmer, PublicFarmer } from "@/features/buyer/types";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 export function FarmerCard({ farmer }: Readonly<{ farmer: ProductFarmer }>) {
   const { t } = useLanguage();
   const { data: profile } = useApi<PublicFarmer>(`/farmers/${farmer.id}/public-profile`);
 
   const name = farmer.farmName ?? t("Farm", "খামার");
-  const place = [farmer.district, farmer.upazila].filter(Boolean).join(", ");
+  const place = [farmer.district && t(farmer.district, placeBn(farmer.district)), farmer.upazila].filter(Boolean).join(", ");
 
   return (
     <Link

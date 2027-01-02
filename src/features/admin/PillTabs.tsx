@@ -11,7 +11,7 @@ interface PillTabsProps {
 export function PillTabs({ tabs, current }: Readonly<PillTabsProps>) {
   const { t } = useLanguage();
   return (
-    <nav className="flex flex-wrap gap-2">
+    <nav aria-label={t("Sections", "বিভাগসমূহ")} className="flex flex-wrap gap-2">
       {tabs.map((tab) => (
         <Link
           key={tab.key}

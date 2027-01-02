@@ -10,6 +10,7 @@ import { useSave } from "@/features/admin/useSave";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 interface DialogProps {
   order: AdminOrder;
@@ -41,7 +42,7 @@ export function AssignTransporterDialog({ order, onClose, onDone }: Readonly<Dia
       <p className="text-sm text-muted">
         {t(
           `Verified and available drivers in ${order.pickupDistrict}.`,
-          `${order.pickupDistrict} জেলার যাচাইকৃত ও সক্রিয় চালক।`,
+          `${placeBn(order.pickupDistrict)} জেলার যাচাইকৃত ও সক্রিয় চালক।`,
         )}
       </p>
       {drivers.error && (

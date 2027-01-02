@@ -9,6 +9,7 @@ import { MarketplaceSkeleton } from "@/features/buyer/MarketplaceResults";
 import { ServerError } from "@/features/buyer/PageStates";
 import { loadFarmer } from "@/features/buyer/publicData";
 import { T } from "@/features/buyer/T";
+import { placeBn } from "@/lib/locations";
 
 interface FarmerPageProps {
   params: Promise<{ id: string }>;
@@ -52,7 +53,7 @@ export default async function FarmerPage({ params, searchParams }: Readonly<Farm
           <div className="min-w-0">
             <h2 className="text-xl font-bold break-words">{farmer.farmName ?? <T en="Farm" bn="খামার" />}</h2>
             <p className="text-sm text-muted">
-              {place}
+              <T en={place} bn={placeBn(place)} />
               {farmer.ratingAvg !== null && ` · ★ ${farmer.ratingAvg.toFixed(1)} (${farmer.reviewCount})`}
             </p>
             {farmer.verified && (

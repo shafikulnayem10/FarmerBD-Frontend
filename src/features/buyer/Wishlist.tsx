@@ -17,6 +17,7 @@ import type { WishlistItem } from "@/features/buyer/types";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
+import { placeBn } from "@/lib/locations";
 
 const GRID = "grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4";
 
@@ -66,7 +67,7 @@ function WishlistCard({ item, onRemoved }: Readonly<{ item: WishlistItem; onRemo
               {formatMoney(details.pricePerUnit)} / {t(UNIT_LABELS[details.unit].en, UNIT_LABELS[details.unit].bn)}
             </p>
             <p className="truncate text-xs text-muted">
-              {[details.farmer.farmName, details.farmer.district].filter(Boolean).join(" · ")}
+              {[details.farmer.farmName, details.farmer.district && t(details.farmer.district, placeBn(details.farmer.district))].filter(Boolean).join(" · ")}
             </p>
           </>
         ) : (
@@ -78,7 +79,7 @@ function WishlistCard({ item, onRemoved }: Readonly<{ item: WishlistItem; onRemo
           type="button"
           onClick={remove}
           disabled={busy}
-          aria-label={`${t("Remove from saved", "সেভ থেকে সরান")}: ${name}`}
+          aria-label={`${t("Saved · Remove", "সেভ করা · সরান")}: ${name}`}
           className="relative mt-auto self-start py-1 text-xs font-medium after:absolute after:-inset-x-2 after:-inset-y-1.5 hover:underline disabled:text-muted"
         >
           <span aria-hidden>♥ </span>

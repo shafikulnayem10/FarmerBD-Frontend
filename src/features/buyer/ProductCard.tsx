@@ -6,6 +6,7 @@ import { LuArrowRight, LuCheck, LuLeaf, LuStar } from "react-icons/lu";
 import { formatMoney, UNIT_LABELS } from "@/features/buyer/format";
 import type { PublicProduct } from "@/features/buyer/types";
 import { useLanguage } from "@/lib/language";
+import { placeBn } from "@/lib/locations";
 
 interface ProductCardProps {
   product: PublicProduct;
@@ -16,7 +17,8 @@ interface ProductCardProps {
 export function ProductCard({ product, eager = false }: Readonly<ProductCardProps>) {
   const { t } = useLanguage();
   const unit = UNIT_LABELS[product.unit];
-  const place = [product.farmer?.farmName, product.farmer?.district].filter(Boolean).join(" · ");
+  const district = product.farmer?.district;
+  const place = [product.farmer?.farmName, district && t(district, placeBn(district))].filter(Boolean).join(" · ");
 
   return (
     <Link
