@@ -75,7 +75,11 @@ export function OrderActions({ order, onChanged }: Readonly<OrderActionsProps>) 
     setOpen(true);
   }
 
-  if (order.status !== "REJECTED" && !canCancel && !canConfirm) return null;
+  const canReview = order.status === "COMPLETED";
+  const reviewLink =
+    order.items.length === 1 ? `/orders/${order.id}/review?item=${order.items[0].id}` : "/account/reviews";
+
+  if (order.status !== "REJECTED" && !canCancel && !canConfirm && !canReview) return null;
 
   return (
     <div className="-mx-4 -mb-4 flex justify-center border-t border-border bg-white p-3 md:m-0 md:rounded-card md:border md:p-4">
@@ -85,6 +89,12 @@ export function OrderActions({ order, onChanged }: Readonly<OrderActionsProps>) 
           className={buttonClass({ className: "min-w-45" })}
         >
           {t("Find similar produce", "একই ধরনের পণ্য খুঁজুন")}
+        </Link>
+      )}
+
+      {canReview && (
+        <Link href={reviewLink} className={buttonClass({ className: "min-w-45" })}>
+          {t("Write a review", "রিভিউ লিখুন")}
         </Link>
       )}
 

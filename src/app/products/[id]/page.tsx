@@ -10,6 +10,7 @@ import { ProductGallery } from "@/features/buyer/ProductGallery";
 import { ProductInfo } from "@/features/buyer/ProductInfo";
 import { ProductReviews, ReviewsSkeleton } from "@/features/buyer/ProductReviews";
 import { loadProduct } from "@/features/buyer/publicData";
+import { ReportProduct } from "@/features/buyer/ReportProduct";
 import { T } from "@/features/buyer/T";
 
 interface ProductPageProps {
@@ -38,14 +39,16 @@ export default async function ProductPage({ params }: Readonly<ProductPageProps>
 
   return (
     <BuyerShell title={TITLE} desktopTitle={false} cartIcon>
-      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[499px_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-8">
-        <div className="lg:row-span-2">
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[499px_1fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8">
+        <div className="lg:row-span-3">
           <ProductGallery name={product.name} images={product.images} />
         </div>
         <ProductInfo product={product} />
-        {}
         <div className="order-last md:order-none">
           <AddToCart product={product} />
+        </div>
+        <div className="order-1 md:order-none">
+          <ReportProduct productId={product.id} />
         </div>
         <section className="flex flex-col gap-3 lg:col-span-2">
           <h2 className="text-lg font-semibold">

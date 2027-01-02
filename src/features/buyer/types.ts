@@ -181,6 +181,43 @@ export interface BuyerOrder {
   createdAt: string;
 }
 
+/** One item of GET /buyers/me/reviewable-items */
+export interface ReviewableItem {
+  orderItemId: string;
+  productName: string;
+  orderId: string;
+  orderNumber: string;
+}
+
+/** One item of GET /buyers/me/reviews */
+export interface MyReview {
+  id: string;
+  productId: string;
+  productName: string | null;
+  rating: number;
+  comment: string | null;
+  status: "VISIBLE" | "HIDDEN";
+  createdAt: string;
+}
+
+export type ReportReason =
+  | "INCORRECT_INFO"
+  | "MISLEADING_PRICE"
+  | "FAKE_OR_DUPLICATE"
+  | "SUSPICIOUS_SELLER"
+  | "INAPPROPRIATE_CONTENT"
+  | "QUALITY_CONCERN"
+  | "OTHER";
+
+/** One item of GET /buyers/me/product-reports */
+export interface ProductReport {
+  id: string;
+  productName: string | null;
+  reason: ReportReason;
+  status: "PENDING" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED";
+  createdAt: string;
+}
+
 /** One item of GET /orders/:id/timeline */
 export interface OrderEvent {
   toStatus: OrderStatus;

@@ -76,6 +76,8 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     throw new ApiError("Cannot reach the server. Please try again.", 0);
   }
 
+  if (response.status === 204) return { data: undefined as T }; // deleted, the answer has no body
+
   const json = await response.json().catch(() => null);
 
   if (!response.ok || !json?.success) throw failure(response.status, json);
