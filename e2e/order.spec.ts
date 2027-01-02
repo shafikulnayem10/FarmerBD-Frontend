@@ -75,12 +75,11 @@ test.describe.serial("one order across all four roles", () => {
   test("admin logs in and sets the diesel price", async () => {
     const page = pages.admin;
     await logIn(page, ADMIN.email, ADMIN.password);
-    const loaded = page.waitForResponse(
-      (response) => response.url().includes("/api/admin/fuel-prices") && response.request().method() === "GET",
-    );
-    await page.goto("/admin/settings?tab=fuel");
-    const prices = (await (await loaded).json()) as { data: unknown[] };
+    const response = await page.request.get("/api/admin/fuel-prices");
+    expect(response.ok()).toBe(true);
+    const prices = (await response.json()) as { data: unknown[] };
     if (prices.data.length > 0) return;
+    await page.goto("/admin/settings?tab=fuel");
     await page.getByLabel("Price per liter (৳)").fill("110");
     await button(page, "Save price").click();
     await expect(page.getByText("Price saved")).toBeVisible();
