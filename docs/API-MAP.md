@@ -231,4 +231,4 @@ How to read the tables:
 | `GET /auth/me` | Any logged-in user | Login and registration already return the user, and the login session keeps it. | No |
 | `GET /products/{id}/reviews/summary` | Public | The product answer already has the average rating and the number of ratings, and the product page shows both. | Optional: a count for each star on the product page (issue 23) |
 | `GET /fuel-prices/current` | Public | Buyers need the delivery fee, not the fuel price. The backend calculates the fee and the cart and Buy now show it. Admins see fuel prices in `/admin/settings`. | No |
-| `POST /admin/subscription-plans` | Admin | Issue 41 asked only to list and edit plans, because the plans already exist in the backend. | Optional: an "Add plan" button in `/admin/settings`. The dialog text there already says "Create or edit a plan" |
+| `POST /admin/subscription-plans` | Admin | Issue 41 lists only the endpoints to show and edit plans. Nobody has asked for new plans. | Optional: an "Add plan" button in `/admin/settings`. The dialog text there already says "Create or edit a plan" |
