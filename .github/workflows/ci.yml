@@ -12,7 +12,7 @@ jobs:
   check:
     name: Lint, typecheck and build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       # Placeholder values only so that the build runs. Not real secrets.
       BETTER_AUTH_SECRET: ci-only-placeholder-not-a-real-secret-0000
@@ -27,6 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm test
 
   auto-merge:
     name: Open and merge pull request
