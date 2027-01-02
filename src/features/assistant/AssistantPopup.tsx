@@ -18,10 +18,11 @@ interface Props {
   open: boolean;
   time: string;
   signedIn: boolean;
+  raised: boolean;
   onClose: () => void;
 }
 
-export function AssistantPopup({ open, time, signedIn, onClose }: Readonly<Props>) {
+export function AssistantPopup({ open, time, signedIn, raised, onClose }: Readonly<Props>) {
   const { t } = useLanguage();
   const end = useRef<HTMLDivElement>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -97,9 +98,9 @@ export function AssistantPopup({ open, time, signedIn, onClose }: Readonly<Props
       role="dialog"
       aria-label={t("FarmerBD Assistant", "FarmerBD সহায়ক")}
       hidden={!open}
-      className="fixed bottom-36 right-3.5 z-30 w-[min(328px,calc(100vw-1.75rem))] overflow-hidden rounded-panel border border-border bg-white text-text shadow-[0_16px_40px_rgba(15,26,8,0.25)] md:bottom-26.5 md:right-7 md:w-90"
+      className={`fixed ${raised ? "bottom-52" : "bottom-36"} right-3.5 z-30 w-[min(328px,calc(100vw-1.75rem))] overflow-hidden rounded-panel border border-border bg-white text-text shadow-[0_16px_40px_rgba(15,26,8,0.25)] md:bottom-26.5 md:right-7 md:w-90`}
     >
-      <div className="flex max-h-[calc(100dvh-10rem)] flex-col md:max-h-[calc(100dvh-8rem)]">
+      <div className={`flex ${raised ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-10rem)]"} flex-col md:max-h-[calc(100dvh-8rem)]`}>
         <div className="flex shrink-0 items-center gap-3 bg-primary px-4 py-3.5 text-white">
           <span className="flex h-10.5 w-10.5 shrink-0 items-center justify-center rounded-full bg-primary-deep">
             <LuMessageSquareText className="h-5 w-5" aria-hidden />
