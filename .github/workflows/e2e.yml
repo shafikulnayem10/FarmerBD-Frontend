@@ -1,0 +1,77 @@
+name: End-to-end
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  order:
+    name: One order across all four roles
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: farmerbd_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      E2E_ADMIN_EMAIL: admin@farmerbd-e2e.com
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Make throwaway secrets for this run
+        run: |
+          echo "E2E_ADMIN_PASSWORD=Aa1$(openssl rand -hex 12)" >> "$GITHUB_ENV"
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - name: Start the real backend with an empty database
+        env:
+          NODE_ENV: development
+          PORT: 3000
+          FRONTEND_URL: http://localhost:3200
+          BACKEND_PUBLIC_URL: http://localhost:3000
+          DATABASE_HOST: localhost
+          DATABASE_PORT: 5432
+          DATABASE_USERNAME: postgres
+          DATABASE_PASSWORD: postgres
+          DATABASE_NAME: farmerbd_e2e
+          DATABASE_SSL: "false"
+          ADMIN_NAME: E2E Admin
+          ADMIN_PHONE: "01700000001"
+          CHAT_ENABLED: "false"
+          THROTTLE_DISABLED: "true"
+        run: |
+          git clone --depth 1 https://github.com/shafikulnayem10/FarmerBD-Backend.git "$RUNNER_TEMP/backend"
+          cd "$RUNNER_TEMP/backend"
+          export ADMIN_EMAIL="$E2E_ADMIN_EMAIL" ADMIN_PASSWORD="$E2E_ADMIN_PASSWORD"
+          npm ci
+          npm run build
+          node dist/database/scripts/migrate.js run
+          nohup node dist/main > "$RUNNER_TEMP/backend.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/health && break
+            sleep 2
+          done
+          curl -sf http://localhost:3000/api/health || { cat "$RUNNER_TEMP/backend.log"; exit 1; }
+      - run: npm ci
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-report
+          path: playwright-report/e2e
+          retention-days: 14
