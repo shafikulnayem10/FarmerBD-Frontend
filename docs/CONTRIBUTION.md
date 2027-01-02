@@ -12,10 +12,10 @@ Read this once from top to bottom before you write any code.
 
 | Member | GitHub | Module | Your folders |
 |---|---|---|---|
-| Shafiqul Islam Nayem | `shafikulnayem10` | Farmer, login and registration, shared UI, notifications, assistant chat | `src/app/farmer`, `src/features/farmer`, `src/app/login`, `src/app/register`, `src/app/notifications`, `src/app/assistant`, `src/components` |
+| Shafiqul Islam Nayem | `shafikulnayem10` | Farmer, login and registration, shared UI, notifications, assistant chat, testing, deployment | `src/app/farmer`, `src/features/farmer`, `src/app/login`, `src/app/register`, `src/app/notifications`, `src/app/assistant`, `src/components` |
 | Tajmun Nahar | `tajmunnahartisha` | Public pages and Buyer | `src/app/page.tsx`, `src/app/marketplace`, `src/features/buyer` |
 | MD Salauddin | `MdSalauddin-01` | Transporter, documents, optimization | `src/app/transporter`, `src/features/transporter` |
-| MD. Naif Mahmud | `naifmahmud` | Admin, testing, deployment | `src/app/admin`, `src/features/admin` |
+| MD. Naif Mahmud | `naifmahmud` | Admin | `src/app/admin`, `src/features/admin` |
 
 If a folder does not exist yet, its owner creates it.
 
@@ -306,11 +306,7 @@ Do them in this order:
 
 Issue #39 depends on the shared UI components (#4, Nayem). You can start the layout now with the theme classes.
 
-- Testing: #120 final testing round, #50 end-to-end order, #51 phone layout and Bangla, #52 automated tests, #53 accessibility and speed, #37 demo accounts and data
-- Deployment: #54 deploy the frontend, #63 automatic deployment, #55 rehearsal on the live system
-- Also #57 form validation
-
-Repository secrets and the hosting connection need the repository owner (Nayem).
+Also #57 form validation.
 
 ### Tajmun Nahar (Buyer, pages start at `/marketplace`)
 
@@ -335,6 +331,7 @@ Issue #33 depends on login and registration (#6, Nayem).
 - Also shared: #5 public header and navigation, #8 change password, #11 login redirect bug
 - Farmer screens: #17 dashboard, #18 analytics and reviews, #19 reports, #20 subscription
 - Also #47 notifications, #48 assistant chat, #58 custom hooks
+- Testing and release: #37, #50, #51, #52, #53, #54, #55, #63, #120
 
 ## 8. Common problems
 
