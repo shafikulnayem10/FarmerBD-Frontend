@@ -26,6 +26,7 @@ test("buyer goes to the marketplace after login", async ({ page }) => {
   await logIn(page, "buyer@test.com");
 
   await expect(page).toHaveURL(/\/marketplace$/);
+  await expect(page.getByText("Himsagar Mango")).toBeVisible();
 });
 
 test("farmer goes to the farmer home and stays logged in after reload", async ({ page }) => {
@@ -35,7 +36,8 @@ test("farmer goes to the farmer home and stays logged in after reload", async ({
   await page.reload();
 
   await expect(page).toHaveURL(/\/farmer$/);
-  await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Orders by product" })).toBeVisible();
+  await expect(page.getByText("FBD-1001")).toBeVisible();
 });
 
 test("signed-out visitor is sent from a farmer page to login", async ({ page }) => {
