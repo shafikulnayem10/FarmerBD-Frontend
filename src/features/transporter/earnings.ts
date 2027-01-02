@@ -1,3 +1,5 @@
+import { formatMoney } from "@/lib/money";
+
 /**
  * GET /transporters/me/earnings?from=
  * The API document does not list these fields. The names come from the delivery report,
@@ -22,3 +24,7 @@ export function readEarnings(answer: EarningsAnswer & { summary?: EarningsAnswer
     completed: number(row.delivered ?? row.completedDeliveries ?? row.deliveries),
   };
 }
+
+/** "৳ 12,480", with paisa only when there is any. A dash when the amount is not known. */
+export const formatEarnings = (amount?: number | null) =>
+  amount === null || amount === undefined ? "—" : formatMoney(amount, { whole: Number.isInteger(amount) });

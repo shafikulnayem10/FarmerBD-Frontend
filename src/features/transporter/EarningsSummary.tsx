@@ -5,9 +5,8 @@ import { ErrorState } from "@/components/ErrorState";
 import { Skeleton, SkeletonGroup } from "@/components/Skeleton";
 import { PERIODS, periodRange } from "@/features/buyer/purchases";
 import { Chips, Figure } from "@/features/farmer/AnalyticsParts";
-import { readEarnings, type EarningsAnswer } from "@/features/transporter/earnings";
+import { formatEarnings, readEarnings, type EarningsAnswer } from "@/features/transporter/earnings";
 import { useLanguage } from "@/lib/language";
-import { formatMoney } from "@/lib/money";
 import { useApi } from "@/lib/useApi";
 
 export function EarningsSummary() {
@@ -38,7 +37,7 @@ export function EarningsSummary() {
         <div className="grid grid-cols-2 gap-2">
           <Figure
             label={t("Earnings", "আয়")}
-            value={totals.earnings === null ? "—" : formatMoney(totals.earnings, { whole: Number.isInteger(totals.earnings) })}
+            value={formatEarnings(totals.earnings)}
             note={t(period.last.en, period.last.bn)}
           />
           <Figure label={t("Deliveries", "ডেলিভারি")} value={totals.completed ?? "—"} note={t("completed", "সম্পন্ন")} />
