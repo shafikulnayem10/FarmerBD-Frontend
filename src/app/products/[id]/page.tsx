@@ -11,6 +11,7 @@ import { ProductGallery } from "@/features/buyer/ProductGallery";
 import { ProductInfo } from "@/features/buyer/ProductInfo";
 import { ProductReviews, ReviewsSkeleton } from "@/features/buyer/ProductReviews";
 import { loadProduct } from "@/features/buyer/publicData";
+import { RelatedProducts } from "@/features/buyer/RelatedProducts";
 import { ReportProduct } from "@/features/buyer/ReportProduct";
 import { SaveButton } from "@/features/buyer/SaveButton";
 import { T } from "@/features/buyer/T";
@@ -71,6 +72,9 @@ export default async function ProductPage({ params }: Readonly<ProductPageProps>
             <ProductReviews productId={product.id} />
           </Suspense>
         </section>
+        <Suspense>
+          <RelatedProducts productId={product.id} />
+        </Suspense>
       </div>
     </BuyerShell>
   );
