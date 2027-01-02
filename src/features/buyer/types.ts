@@ -145,18 +145,22 @@ export type OrderStatus =
   | "CANCELLED"
   | "REJECTED";
 
+/** The two ways a buyer can choose */
+export type PaymentMethod = "CASH_ON_DELIVERY" | "STRIPE";
+
 export type OrderPaymentStatus = "UNPAID" | "PENDING" | "PAID" | "FAILED" | "REFUND_PENDING" | "REFUNDED";
 
 /** GET /orders/:id, and one item of GET /buyers/me/orders */
 export interface BuyerOrder {
   id: string;
   orderNumber: string;
+  checkoutGroupId: string;
   status: OrderStatus;
   farmName: string | null;
   deliveryFee: number;
   deliveryDistanceKm: number | null;
   totalAmount: number;
-  paymentMethod: "CASH_ON_DELIVERY" | "STRIPE" | "SSLCOMMERZ";
+  paymentMethod: PaymentMethod | "SSLCOMMERZ";
   paymentStatus: OrderPaymentStatus;
   rejectionReason: string | null;
   cancellationReason: string | null;
@@ -225,10 +229,26 @@ export interface OrderEvent {
   at: string;
 }
 
+/** One item of GET /buyers/me/checkout-groups */
+export interface CheckoutGroup {
+  id: string;
+  groupNumber: string;
+  paymentMethod: PaymentMethod | "SSLCOMMERZ";
+  paymentStatus: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXPIRED";
+  grandTotal: number;
+}
+
+/** POST /checkout-groups/:id/pay. gatewayUrl is the Stripe page, or null if Stripe did not answer. */
+export interface PaymentStart {
+  gatewayUrl: string | null;
+}
+
 /** One checkout makes one order for every farmer. */
 export interface CheckoutResult {
-  checkoutGroup: { id: string; groupNumber: string };
+  checkoutGroup: CheckoutGroup;
   orders: BuyerOrder[];
+  /** The newest try to pay online. null for cash on delivery. */
+  payment: (PaymentStart & { status: string; onHold?: boolean }) | null;
 }
 
 /** GET /reports/me/purchases */

@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Input } from "@/components/FormFields";
 import { showToast } from "@/components/Toast";
 import { errorText } from "@/features/buyer/accountSchema";
+import { PayNow } from "@/features/buyer/PayNow";
 import type { BuyerOrder } from "@/features/buyer/types";
 import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
@@ -79,10 +80,14 @@ export function OrderActions({ order, onChanged }: Readonly<OrderActionsProps>) 
   const reviewLink =
     order.items.length === 1 ? `/orders/${order.id}/review?item=${order.items[0].id}` : "/account/reviews";
 
-  if (order.status !== "REJECTED" && !canCancel && !canConfirm && !canReview) return null;
+  const mustPay = order.status === "PAYMENT_PENDING";
+
+  if (order.status !== "REJECTED" && !mustPay && !canCancel && !canConfirm && !canReview) return null;
 
   return (
     <div className="-mx-4 -mb-4 flex justify-center border-t border-border bg-white p-3 md:m-0 md:rounded-card md:border md:p-4">
+      {mustPay && <PayNow groupId={order.checkoutGroupId} onChanged={onChanged} />}
+
       {order.status === "REJECTED" && (
         <Link
           href={`/marketplace?search=${encodeURIComponent(order.items[0]?.productName ?? "")}`}

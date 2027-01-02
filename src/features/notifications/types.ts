@@ -19,6 +19,7 @@ export function notificationLink({ resourceType, resourceId }: AppNotification, 
     if (resourceType === "SUBSCRIPTION") return "/farmer/subscription";
   }
   if (role === "BUYER" && resourceType === "ORDER" && resourceId) return `/orders/${resourceId}`;
+  if (role === "BUYER" && resourceType === "CHECKOUT_GROUP" && resourceId) return `/payment/result?id=${resourceId}`;
   if (role === "ADMIN") {
     if (resourceType === "ORDER" && resourceId) return `/admin/orders/${resourceId}`;
     if (resourceType === "PRODUCT_REPORT" && resourceId) return `/admin/product-reports/${resourceId}`;

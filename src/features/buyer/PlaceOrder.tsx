@@ -10,7 +10,7 @@ import type { CheckoutResult } from "@/features/buyer/types";
 import { api, ApiError } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 
-/** Sends one order and opens the "Order placed" page. */
+/** Sends one order, then opens the "Order placed" page or the Stripe page. */
 export function usePlaceOrder() {
   const { t } = useLanguage();
   const router = useRouter();
@@ -37,7 +37,11 @@ export function usePlaceOrder() {
       }
       sent = true;
       const { data } = await api.post<CheckoutResult>(path, body);
-      router.replace(`/checkout/placed/${data.checkoutGroup.id}`); // stays busy until the new page opens
+      const { id, paymentMethod } = data.checkoutGroup;
+      // All of these stay busy until the new page opens. "replace" keeps the back button away from this finished checkout.
+      if (paymentMethod === "CASH_ON_DELIVERY") router.replace(`/checkout/placed/${id}`);
+      else if (data.payment?.gatewayUrl) window.location.replace(data.payment.gatewayUrl);
+      else router.replace(`/payment/result?id=${id}`); // Stripe did not answer, the buyer can try again there
     } catch (reason) {
       const noAnswer = !(reason instanceof ApiError) || reason.status === 0 || reason.status >= 500;
       setUnsure(sent && noAnswer);

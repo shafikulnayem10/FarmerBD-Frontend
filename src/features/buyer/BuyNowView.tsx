@@ -13,7 +13,7 @@ import { formatMoney, formatQuantity, UNIT_LABELS } from "@/features/buyer/forma
 import { DeliveryFeeError, MoneyLine } from "@/features/buyer/MoneyLine";
 import { PlaceOrderBar, usePlaceOrder } from "@/features/buyer/PlaceOrder";
 import { quantitySchema } from "@/features/buyer/quantitySchema";
-import type { DeliveryAddress, ProductDetails } from "@/features/buyer/types";
+import type { DeliveryAddress, PaymentMethod, ProductDetails } from "@/features/buyer/types";
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/language";
 import { useApi } from "@/lib/useApi";
@@ -38,6 +38,7 @@ interface BuyNowOrderProps {
 function BuyNowOrder({ product, quantity, address, onProduct, children }: Readonly<BuyNowOrderProps>) {
   const { t } = useLanguage();
   const [note, setNote] = useState("");
+  const [method, setMethod] = useState<PaymentMethod>("CASH_ON_DELIVERY");
   const order = usePlaceOrder();
 
   const farePath = `/deliveries/fare-estimate?from=${encodeURIComponent(product.farmer?.district ?? "")}&to=${encodeURIComponent(address.district)}`;
@@ -91,8 +92,14 @@ function BuyNowOrder({ product, quantity, address, onProduct, children }: Readon
 
       {children}
 
-      <Select label={t("Payment method", "পেমেন্ট পদ্ধতি")} defaultValue="CASH_ON_DELIVERY">
+      <Select
+        label={t("Payment method", "পেমেন্ট পদ্ধতি")}
+        value={method}
+        disabled={order.busy}
+        onChange={(event) => setMethod(event.target.value as PaymentMethod)}
+      >
         <option value="CASH_ON_DELIVERY">{t("Cash on delivery", "ক্যাশ অন ডেলিভারি")}</option>
+        <option value="STRIPE">{t("Online card payment (Stripe)", "অনলাইন কার্ড পেমেন্ট (Stripe)")}</option>
       </Select>
       <Textarea
         label={t("Note (optional)", "নোট (ঐচ্ছিক)")}
@@ -110,7 +117,7 @@ function BuyNowOrder({ product, quantity, address, onProduct, children }: Readon
             productId: product.id,
             quantity,
             addressId: address.id,
-            paymentMethod: "CASH_ON_DELIVERY",
+            paymentMethod: method,
             note: note.trim() || undefined,
           })
         }
