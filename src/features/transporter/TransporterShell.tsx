@@ -8,6 +8,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { Logo } from "@/components/Logo";
 import { PageTitleContext } from "@/features/admin/pageTitle";
 import { UnreadBadge } from "@/features/notifications/UnreadBadge";
+import { BackLinkContext } from "@/features/transporter/backLink";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language";
 
@@ -17,10 +18,13 @@ const SIDE_ROW =
 export function TransporterShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const { t } = useLanguage();
   const { user, logout } = useAuth();
-  const section = usePathname().split("/")[2] ?? "";
+  const [backLink, setBackLink] = useState(""); // set by a page that was opened from another tab
+  const pathname = usePathname();
+  const section = (backLink || pathname).split("/")[2] ?? "";
   const [pageTitle, setPageTitle] = useState(""); // set by a page, for example "Delivery FBD-1042"
   const isHome = section === "";
-  const isSubPage = section === "vehicle" || section === "password"; // opened from Home, no bottom tabs
+  const isSubPage = section === "vehicle" || section === "password"; // opened from Home
+  const backHref = backLink || (isSubPage ? "/transporter" : ""); // a page with Back has no bottom tabs
 
   const titles: Record<string, string> = {
     "": user?.fullName ?? "FarmerBD",
@@ -82,9 +86,9 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
             isHome ? "bg-primary-deep text-white" : "border-b border-border bg-white text-text"
           }`}
         >
-          {isSubPage && (
+          {backHref && (
             <Link
-              href="/transporter"
+              href={backHref}
               className="relative flex items-center gap-1 py-2 text-sm font-semibold after:absolute after:-inset-x-3 after:-inset-y-1 md:text-primary"
             >
               <LuChevronLeft className="h-5 w-5" aria-hidden />
@@ -106,11 +110,13 @@ export function TransporterShell({ children }: Readonly<{ children: React.ReactN
         </header>
 
         <main className="w-full max-w-[1048px] flex-1 p-4 pb-24 md:p-6">
-          <PageTitleContext value={setPageTitle}>{children}</PageTitleContext>
+          <PageTitleContext value={setPageTitle}>
+            <BackLinkContext value={setBackLink}>{children}</BackLinkContext>
+          </PageTitleContext>
         </main>
       </div>
 
-      {!isSubPage && (
+      {!backHref && (
         <nav className="fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-border bg-white md:hidden">
           {tabs.map((tab) => {
             const active = section === tab.key;
