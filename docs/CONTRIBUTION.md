@@ -12,9 +12,9 @@ Read this once from top to bottom before you write any code.
 
 | Member | GitHub | Module | Your folders |
 |---|---|---|---|
-| Shafiqul Islam Nayem | `shafikulnayem10` | Farmer, login and registration, shared UI, notifications, assistant chat, testing, deployment | `src/app/farmer`, `src/features/farmer`, `src/app/login`, `src/app/register`, `src/app/notifications`, `src/app/assistant`, `src/components` |
+| Shafiqul Islam Nayem | `shafikulnayem10` | Farmer, login and registration, shared UI, notifications, assistant chat, testing, deployment, README and documentation | `src/app/farmer`, `src/features/farmer`, `src/app/login`, `src/app/register`, `src/app/notifications`, `src/app/assistant`, `src/components` |
 | Tajmun Nahar | `tajmunnahartisha` | Public pages and Buyer | `src/app/page.tsx`, `src/app/marketplace`, `src/features/buyer` |
-| MD Salauddin | `MdSalauddin-01` | Transporter, documents, optimization | `src/app/transporter`, `src/features/transporter` |
+| MD Salauddin | `MdSalauddin-01` | Transporter, optimization | `src/app/transporter`, `src/features/transporter` |
 | MD. Naif Mahmud | `naifmahmud` | Admin | `src/app/admin`, `src/features/admin` |
 
 If a folder does not exist yet, its owner creates it.
@@ -320,7 +320,7 @@ Also #57 form validation.
 - #33 vehicle, availability and verification states
 - #34 jobs, #35 delivery, #36 earnings
 - #62 transporter dashboard
-- Also #10 README, #56 documentation, #60 optimization, #65 API mapping
+- Also #60 optimization, #65 API mapping
 - Do the transporter issues first
 
 Issue #33 depends on login and registration (#6, Nayem).
@@ -332,7 +332,7 @@ Issue #33 depends on login and registration (#6, Nayem).
 - Farmer screens: #17 dashboard, #18 analytics and reviews, #19 reports, #20 subscription
 - Also #47 notifications, #48 assistant chat, #58 custom hooks
 - Testing and release: #37, #50, #51, #52, #53, #54, #55, #63, #120
-- Project report: #66, at the very end
+- Documentation: #10 README, #56 update the documents; project report: #66, at the very end
 
 ## 8. Common problems
 
